@@ -242,21 +242,14 @@ var S = {
 
   q_type: ['What did you do on this day?', 'इस दिन आपने क्या किया?', 'या दिवशी तुम्ही काय केले?', 'ಈ ದಿನ ನೀವು ಏನು ಮಾಡಿದಿರಿ?'],
   h_type: ['Press one button. Choose the truth: the office checks leave and visit records.', 'एक बटन दबाएँ। सच चुनें: ऑफ़िस छुट्टी और विज़िट का रिकॉर्ड जाँचता है।', 'एक बटण दाबा. खरे तेच निवडा: ऑफिस रजा आणि भेटींची नोंद तपासते.', 'ಒಂದು ಬಟನ್ ಒತ್ತಿ. ನಿಜವಾದುದನ್ನೇ ಆರಿಸಿ: ಕಚೇರಿ ರಜೆ ಮತ್ತು ಭೇಟಿ ದಾಖಲೆ ಪರಿಶೀಲಿಸುತ್ತದೆ.'],
-  q_travel: ['Did you travel by your vehicle?', 'क्या आपने अपनी गाड़ी से सफ़र किया?', 'तुम्ही स्वतःच्या गाडीने प्रवास केला का?', 'ನೀವು ನಿಮ್ಮ ವಾಹನದಲ್ಲಿ ಪ್ರಯಾಣ ಮಾಡಿದಿರಾ?'],
-  h_travel: ['Press Yes only if you want money for kilometres.', 'किलोमीटर का पैसा चाहिए तभी "हाँ" दबाएँ।', 'किलोमीटरचे पैसे हवे असतील तरच "होय" दाबा.', 'ಕಿಲೋಮೀಟರ್ ಹಣ ಬೇಕಿದ್ದರೆ ಮಾತ್ರ "ಹೌದು" ಒತ್ತಿ.'],
   q_place: ['Where did you go?', 'आप कहाँ गए?', 'तुम्ही कुठे गेलात?', 'ನೀವು ಎಲ್ಲಿಗೆ ಹೋದಿರಿ?'],
   h_place: ['Write the name of the town or area. Example: from Pune to Daund.', 'शहर या इलाके का नाम लिखें। उदाहरण: पुणे से दौंड।', 'गाव किंवा भागाचे नाव लिहा. उदाहरण: पुणे ते दौंड.', 'ಊರು ಅಥವಾ ಪ್ರದೇಶದ ಹೆಸರು ಬರೆಯಿರಿ. ಉದಾಹರಣೆ: ಹುಬ್ಬಳ್ಳಿಯಿಂದ ಧಾರವಾಡ.'],
   from: ['From (start place)', 'कहाँ से (शुरू की जगह)', 'कुठून (सुरुवातीचे ठिकाण)', 'ಎಲ್ಲಿಂದ (ಹೊರಟ ಸ್ಥಳ)'],
   to: ['To (place you went)', 'कहाँ तक (जहाँ गए)', 'कुठे (गेलेले ठिकाण)', 'ಎಲ್ಲಿಗೆ (ಹೋದ ಸ್ಥಳ)'],
   q_km: ['How many km did you travel today, in total?', 'आज आपने कुल कितने किमी यात्रा की?', 'आज तुम्ही एकूण किती किमी प्रवास केला?', 'ಇಂದು ನೀವು ಒಟ್ಟು ಎಷ್ಟು ಕಿಮೀ ಪ್ರಯಾಣಿಸಿದಿರಿ?'],
   h_km: ['Going and coming back together. Example: the place is 40 km away and you came back, so write 80. The office checks every trip on Google Maps.', 'जाना और वापस आना, दोनों मिलाकर। उदाहरण: जगह 40 किमी दूर है और आप वापस आए, तो 80 लिखें। ऑफ़िस हर यात्रा गूगल मैप्स पर जाँचता है।', 'जाणे आणि परत येणे, दोन्ही मिळून. उदाहरण: ठिकाण 40 किमी दूर आहे आणि तुम्ही परत आलात, तर 80 लिहा. ऑफिस प्रत्येक प्रवास गूगल मॅप्सवर तपासते.', 'ಹೋಗುವುದು ಮತ್ತು ವಾಪಸ್ ಬರುವುದು ಸೇರಿಸಿ. ಉದಾಹರಣೆ: ಸ್ಥಳ 40 ಕಿಮೀ ದೂರ ಮತ್ತು ನೀವು ವಾಪಸ್ ಬಂದಿರಿ, ಆದರೆ 80 ಬರೆಯಿರಿ. ಕಚೇರಿ ಪ್ರತಿಯೊಂದು ಪ್ರಯಾಣವನ್ನು ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.'],
+  h_kmMaybe: ['Going and coming back together, by your own vehicle. Did not use your vehicle today? Leave it empty and press Next.', 'अपनी गाड़ी से जाना और वापस आना, दोनों मिलाकर। आज गाड़ी नहीं चलाई? खाली छोड़ें और आगे दबाएँ।', 'स्वतःच्या गाडीने जाणे आणि परत येणे, दोन्ही मिळून. आज गाडी वापरली नाही? रिकामे ठेवा आणि पुढे दाबा.', 'ನಿಮ್ಮ ವಾಹನದಲ್ಲಿ ಹೋಗುವುದು ಮತ್ತು ವಾಪಸ್ ಬರುವುದು ಸೇರಿಸಿ. ಇಂದು ವಾಹನ ಬಳಸಲಿಲ್ಲವೇ? ಖಾಲಿ ಬಿಡಿ ಮತ್ತು ಮುಂದೆ ಒತ್ತಿ.'],
   totalKmDay: ['Total km today', 'आज के कुल किमी', 'आजचे एकूण किमी', 'ಇಂದಿನ ಒಟ್ಟು ಕಿಮೀ'],
-  q_odo: ['Read your vehicle meter', 'गाड़ी का मीटर पढ़ें', 'गाडीचा मीटर वाचा', 'ವಾಹನದ ಮೀಟರ್ ಓದಿ'],
-  h_odo: ['Write the big number on the speedometer: first when you started, then when you finished. Example: 12450 and 12532. A photo of the meter is also good.', 'स्पीडोमीटर की बड़ी संख्या लिखें: पहले शुरू करते समय की, फिर ख़त्म करते समय की। उदाहरण: 12450 और 12532। मीटर की फ़ोटो भी अच्छी है।', 'स्पीडोमीटरवरील मोठा आकडा लिहा: आधी निघतानाचा, मग पोहोचल्यावरचा. उदाहरण: 12450 आणि 12532. मीटरचा फोटोही चांगला.', 'ಸ್ಪೀಡೋಮೀಟರ್‌ನ ದೊಡ್ಡ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ: ಮೊದಲು ಹೊರಟಾಗಿನದು, ನಂತರ ಮುಗಿದಾಗಿನದು. ಉದಾಹರಣೆ: 12450 ಮತ್ತು 12532. ಮೀಟರ್ ಫೋಟೋ ಕೂಡ ಒಳ್ಳೆಯದು.'],
-  odoStart: ['Meter at start', 'शुरू में मीटर', 'सुरुवातीचा मीटर', 'ಆರಂಭದ ಮೀಟರ್'],
-  odoEnd: ['Meter at end', 'आख़िर में मीटर', 'शेवटचा मीटर', 'ಕೊನೆಯ ಮೀಟರ್'],
-  lastOdo: ['Your last saved end reading', 'पिछली बार का आख़िरी मीटर', 'मागच्या वेळचा शेवटचा मीटर', 'ಕಳೆದ ಬಾರಿಯ ಕೊನೆಯ ಮೀಟರ್'],
-  meterPhoto: ['Photo of meter (if you can)', 'मीटर की फ़ोटो (हो सके तो)', 'मीटरचा फोटो (शक्य असल्यास)', 'ಮೀಟರ್ ಫೋಟೋ (ಸಾಧ್ಯವಾದರೆ)'],
   q_time: ['What time did you leave and return?', 'आप कब निकले और कब लौटे?', 'तुम्ही कधी निघालात आणि कधी परतलात?', 'ನೀವು ಯಾವಾಗ ಹೊರಟಿರಿ, ಯಾವಾಗ ವಾಪಸ್ ಬಂದಿರಿ?'],
   h_time: ['Press the box and choose the time. Example: left 9:30 morning, back 6:45 evening.', 'डिब्बे को दबाकर समय चुनें। उदाहरण: सुबह 9:30 निकले, शाम 6:45 लौटे।', 'चौकट दाबून वेळ निवडा. उदाहरण: सकाळी 9:30 निघालो, संध्याकाळी 6:45 परतलो.', 'ಬಾಕ್ಸ್ ಒತ್ತಿ ಸಮಯ ಆರಿಸಿ. ಉದಾಹರಣೆ: ಬೆಳಿಗ್ಗೆ 9:30 ಹೊರಟೆ, ಸಂಜೆ 6:45 ಬಂದೆ.'],
   left: ['Time you left', 'निकलने का समय', 'निघण्याची वेळ', 'ಹೊರಟ ಸಮಯ'],
@@ -320,9 +313,6 @@ var S = {
   e_need_to: ['Write the place you went to.', 'जहाँ गए उस जगह का नाम लिखें।', 'गेलेल्या ठिकाणाचे नाव लिहा.', 'ನೀವು ಹೋದ ಸ್ಥಳ ಬರೆಯಿರಿ.'],
   e_need_from: ['Write the place you started from.', 'जहाँ से निकले वह जगह लिखें।', 'निघालेले ठिकाण लिहा.', 'ನೀವು ಹೊರಟ ಸ್ಥಳ ಬರೆಯಿರಿ.'],
   e_need_km: ['Write the km, between 1 and 600.', 'किलोमीटर लिखें, 1 से 600 के बीच।', 'किलोमीटर लिहा, 1 ते 600 दरम्यान.', '1 ರಿಂದ 600 ರೊಳಗೆ ಕಿಮೀ ಬರೆಯಿರಿ.'],
-  e_need_odo: ['Write both meter numbers (no dot).', 'मीटर की दोनों संख्याएँ लिखें (बिना बिंदु)।', 'मीटरचे दोन्ही आकडे लिहा (पूर्णांक).', 'ಮೀಟರ್‌ನ ಎರಡೂ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ (ದಶಮಾಂಶ ಬೇಡ).'],
-  e_odo_backwards: ['The end meter number is smaller than the start. Check it.', 'आख़िर का मीटर शुरू से कम है। जाँचें।', 'शेवटचा मीटर सुरुवातीपेक्षा कमी आहे. तपासा.', 'ಕೊನೆಯ ಮೀಟರ್ ಆರಂಭಕ್ಕಿಂತ ಕಡಿಮೆ ಇದೆ. ಪರಿಶೀಲಿಸಿ.'],
-  e_km_over_odo: ['Your km is more than the meter shows. Check the km and the meter.', 'आपके किलोमीटर मीटर से ज़्यादा हैं। किमी और मीटर जाँचें।', 'तुमचे किलोमीटर मीटरपेक्षा जास्त आहेत. किमी आणि मीटर तपासा.', 'ನಿಮ್ಮ ಕಿಮೀ ಮೀಟರ್ ತೋರಿಸುವುದಕ್ಕಿಂತ ಹೆಚ್ಚು. ಕಿಮೀ ಮತ್ತು ಮೀಟರ್ ಪರಿಶೀಲಿಸಿ.'],
   e_need_times: ['Choose both times.', 'दोनों समय चुनें।', 'दोन्ही वेळा निवडा.', 'ಎರಡೂ ಸಮಯ ಆರಿಸಿ.'],
   e_time_order: ['The return time must be after the leaving time. Check morning / evening.', 'लौटने का समय निकलने के बाद का होना चाहिए। सुबह / शाम जाँचें।', 'परतण्याची वेळ निघण्याच्या वेळेनंतरची हवी. सकाळ / संध्याकाळ तपासा.', 'ವಾಪಸ್ ಸಮಯ ಹೊರಟ ಸಮಯದ ನಂತರ ಇರಬೇಕು. ಬೆಳಿಗ್ಗೆ / ಸಂಜೆ ಪರಿಶೀಲಿಸಿ.'],
   e_too_fast: ['So many km in so little time is not possible. Check km and times.', 'इतने कम समय में इतने किलोमीटर मुमकिन नहीं। किमी और समय जाँचें।', 'इतक्या कमी वेळेत इतके किलोमीटर शक्य नाही. किमी आणि वेळ तपासा.', 'ಇಷ್ಟು ಕಡಿಮೆ ಸಮಯದಲ್ಲಿ ಇಷ್ಟು ಕಿಮೀ ಸಾಧ್ಯವಿಲ್ಲ. ಕಿಮೀ ಮತ್ತು ಸಮಯ ಪರಿಶೀಲಿಸಿ.'],
@@ -442,13 +432,15 @@ function login(newCode) {
 }
 
 /* ── the day questions ─────────────────────────────────────────────────────────────────────────────── */
-function travels(d) { return d.type === 'ex' || ((d.type === 'work' || d.type === 'half' || d.type === 'out') && d.travelled === true); }
+/** Days that may have km: the employee types the km of the day, or leaves it empty when they did not use their vehicle. */
+var KM_TYPES = ['work', 'ex', 'out', 'half'];
+function travels(d) { return KM_TYPES.indexOf(d.type) >= 0 && Number(d.totalKm) > 0; }
 
 function daySteps(d) {
   var steps = ['type'], k = d.type;
-  if (k === 'work' || k === 'half' || k === 'out') steps.push('travel');
+  if (KM_TYPES.indexOf(k) >= 0) steps.push('km');
   if (k === 'ex' || k === 'out' || travels(d)) steps.push('place');
-  if (travels(d)) steps.push('km', 'odo', 'time');
+  if (travels(d)) steps.push('time');
   if (k === 'work' || k === 'half' || k === 'ex' || k === 'out') steps.push('calls');
   if (k === 'out') steps.push('stay');
   if (WORKED.indexOf(k) >= 0) steps.push('remarks');
@@ -469,17 +461,13 @@ function money(d) {
 function dayProblem(step, d) {
   var blank = function (v) { return String(v == null ? '' : v).trim() === ''; };
   if (step === 'type' && !d.type) return 'need_type';
-  if (step === 'travel' && d.travelled === undefined) return 'need_type';
   if (step === 'place') {
     if (travels(d) && blank(d.from)) return 'need_from';
     if (blank(d.to)) return 'need_to';
   }
-  if (step === 'km' && !(Number(d.totalKm) > 0 && Number(d.totalKm) <= 1200)) return 'need_km';
-  if (step === 'odo') {
-    var a = Number(d.odoStart), b = Number(d.odoEnd);
-    if (blank(d.odoStart) || blank(d.odoEnd) || a % 1 !== 0 || b % 1 !== 0 || a < 0 || b < 0) return 'need_odo';
-    if (b < a) return 'odo_backwards';
-    if (totalKm(d) > (b - a) * 1.02 + 1) return 'km_over_odo';
+  if (step === 'km') {
+    var km = blank(d.totalKm) ? 0 : Number(d.totalKm);
+    if (!(km >= 0 && km <= 1200) || (d.type === 'ex' && !(km > 0))) return 'need_km';
   }
   if (step === 'time') {
     if (!d.left || !d.back) return 'need_times';
@@ -500,7 +488,7 @@ function openDay(date) {
   var saved = m.days[date], d = {};
   if (saved) {
     Object.keys(saved).forEach(function (k) { d[k] = saved[k]; });
-    d.travelled = saved.totalKm > 0;
+    if (!saved.totalKm) d.totalKm = '';
   } else {
     try { d = JSON.parse(store('draft.' + code + '.' + date)) || {}; } catch (e) { d = {}; }
   }
@@ -603,9 +591,6 @@ function question(q, h) { return '<h1>' + esc(t(q)) + '</h1>' + sayButton() + (h
 function field(id, label, type, value, extra) {
   return '<label for="f_' + id + '">' + esc(label) + '</label><input id="f_' + id + '" data-f="' + id + '" type="' + type + '" value="' + esc(value) + '" ' + (extra || '') + '>';
 }
-function yesNo(f, value, yes) {
-  return big('pick', '✅', t('yes'), '', value === yes[0] ? 'on' : '', f + ':yes') + big('pick', '❌', t('no'), '', value === yes[1] ? 'on' : '', f + ':no');
-}
 function stepper(id, label) {
   return '<label for="f_' + id + '">' + esc(label) + '</label><div class="stepper"><button type="button" data-act="minus" data-v="' + id + '" aria-label="-">−</button>' +
     '<input id="f_' + id + '" data-f="' + id + '" type="number" inputmode="numeric" min="0" max="80" value="' + esc(wiz.d[id] || 0) + '">' +
@@ -628,15 +613,6 @@ function recentPlaces() {
   });
   return seen.slice(0, 6);
 }
-function lastOdometer(before) {
-  var best = '', value = '';
-  data.months.forEach(function (m) {
-    Object.keys(m.days).forEach(function (date) {
-      if (date < before && date > best && m.days[date].odoEnd !== '') { best = date; value = m.days[date].odoEnd; }
-    });
-  });
-  return value;
-}
 
 function stepHtml(step) {
   var d = wiz.d;
@@ -645,19 +621,12 @@ function stepHtml(step) {
     if (isSunday(wiz.date)) kinds.unshift('sun');
     return question('q_type', 'h_type') + kinds.map(function (k) { return big('type', TYPE_ICONS[k], t('t_' + k), t('d_' + k), d.type === k ? 'on' : '', k); }).join('');
   }
-  if (step === 'travel') return question('q_travel', 'h_travel') + yesNo('travelled', d.travelled, [true, false]);
   if (step === 'place') {
     var chips = recentPlaces().map(function (p) { return '<button type="button" data-act="place" data-v="' + esc(p) + '">' + esc(p) + '</button>'; }).join('');
     return question('q_place', 'h_place') + (travels(d) ? field('from', t('from'), 'text', d.from, 'maxlength="40"') : '') +
       field('to', t('to'), 'text', d.to, 'maxlength="40"') + (chips ? '<div class="chips">' + chips + '</div>' : '');
   }
-  if (step === 'km') return question('q_km', 'h_km') + field('totalKm', t('totalKmDay'), 'number', d.totalKm || '', 'inputmode="decimal" min="1" max="1200"');
-  if (step === 'odo') {
-    var last = lastOdometer(wiz.date);
-    return question('q_odo', 'h_odo') + (last !== '' ? '<p>' + esc(t('lastOdo')) + ': <b>' + esc(last) + '</b></p>' : '') +
-      field('odoStart', t('odoStart'), 'number', d.odoStart, 'inputmode="numeric" min="0"') + photoField('photoStart', t('meterPhoto')) +
-      field('odoEnd', t('odoEnd'), 'number', d.odoEnd, 'inputmode="numeric" min="0"') + photoField('photoEnd', t('meterPhoto'));
-  }
+  if (step === 'km') return question('q_km', d.type === 'ex' ? 'h_km' : 'h_kmMaybe') + field('totalKm', t('totalKmDay'), 'number', d.totalKm || '', 'inputmode="decimal" min="0" max="1200"');
   if (step === 'time') return question('q_time', 'h_time') + field('left', t('left'), 'time', d.left) + field('back', t('backAt'), 'time', d.back);
   if (step === 'calls') return question('q_calls', 'h_calls') + stepper('dr', t('doctors')) + stepper('ch', t('chemists'));
   if (step === 'stay') return question('q_stay', 'h_stay') + field('stay', t('stay'), 'text', d.stay, 'maxlength="40"');
@@ -666,7 +635,7 @@ function stepHtml(step) {
     var m = money(d), worked = WORKED.indexOf(d.type) >= 0, trip = travels(d);
     return question('q_check', 'h_check') + '<div class="card">' + row(t('dayKind'), t('t_' + d.type)) +
       (worked && (trip || d.type === 'ex' || d.type === 'out') ? row(t('from'), trip ? d.from : '') + row(t('to'), d.to) : '') +
-      (trip ? row(t('km'), totalKm(d)) + row(t('odoStart'), d.odoStart) + row(t('odoEnd'), d.odoEnd) + row(t('left'), d.left) + row(t('backAt'), d.back) : '') +
+      (trip ? row(t('km'), totalKm(d)) + row(t('left'), d.left) + row(t('backAt'), d.back) : '') +
       (worked && d.type !== 'meet' ? row(t('doctors'), d.dr || 0) + row(t('chemists'), d.ch || 0) : '') +
       (d.type === 'out' ? row(t('stay'), d.stay) : '') + (worked ? row(t('remarks'), d.remarks) : '') + '</div>' +
       '<div class="card">' + row(t('fare'), rs(m.fare)) + row(t('allowance'), rs(m.allowance)) + '<div class="center">' + esc(t('dayMoney')) + '<div class="money">' + rs(m.total) + '</div></div></div>' + notice();
@@ -828,13 +797,8 @@ var actions = {
   home: function () { go('home'); },
   back: function () { move(-1); },
   next: function () { move(1); },
-  type: function (v) { wiz.d.type = v; if (v === 'meet') wiz.d.travelled = false; move(1); },
+  type: function (v) { wiz.d.type = v; move(1); },
   cat: function (v) { wiz.d.category = v; move(1); },
-  pick: function (v) {
-    var parts = v.split(':'), yes = parts[1] === 'yes';
-    wiz.d[parts[0]] = parts[0] === 'travelled' ? yes : yes ? 'Yes' : 'No';
-    move(1);
-  },
   plus: function (v) { wiz.d[v] = Math.min(80, Number(wiz.d[v] || 0) + 1); document.getElementById('f_' + v).value = wiz.d[v]; },
   minus: function (v) { wiz.d[v] = Math.max(0, Number(wiz.d[v] || 0) - 1); document.getElementById('f_' + v).value = wiz.d[v]; },
   place: function (v) { wiz.d.to = v; document.getElementById('f_to').value = v; },

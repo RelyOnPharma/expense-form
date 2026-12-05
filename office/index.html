@@ -116,7 +116,7 @@
 <div class="bar" id="bar" hidden></div>
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbwUG2FQkIE6V0KhIDyUraaDW6d9pL2f8FoKvY7ZHFKrgOLKSi1uHk7mqMYDL304eJM/exec';
-var STATUS = { '': ['New', 'new'], 'In review': ['Started in the sheet', 'sheet'], 'Waiting for approval': ['Reviewed · waiting for MD', 'wait'], 'Approved': ['Approved', 'done'] };
+var STATUS = { '': ['New', 'new'], 'In review': ['Sent back by MD', 'bad'], 'Waiting for approval': ['Reviewed · waiting for MD', 'wait'], 'Approved': ['Approved', 'done'] };
 var ERRORS = {
   bad_code: 'This office code is not known or is switched off. Ask the sheet owner for your review desk link.',
   not_found: 'This claim is no longer in the Sent list (it may have been reopened for the employee). Go back to the list.',
@@ -330,7 +330,7 @@ function claimHtml() {
     (c.reviewedAt ? '<span><b>Reviewed</b> ' + esc(c.reviewedAt) + ' by ' + esc(c.reviewedBy) + '</span>' : '') +
     (c.approvedAt ? '<span><b>Approved</b> ' + esc(c.approvedAt) + '</span>' : '') + '</div>' +
     '<div class="rates"><span>Per km ' + rs(r.perKm) + '</span><span>HQ / ex-station day ' + rs(r.hq) + '</span><span>Out-station day ' + rs(r.out) + '</span><span>Meeting day ' + rs(r.meeting) + '</span><span>Mobile up to ' + rs(r.mobile) + ' a month</span></div></div>' +
-    (c.review === 'In review' ? '<div class="okmsg noprint" style="background:var(--warn-bg);color:var(--warn)">Someone started this claim in the sheet (tab "Claim ' + esc(c.reference) + '"). Finishing here is fine; that tab is then out of date and can be deleted.</div>' : '') +
+    (c.review === 'In review' ? '<div class="error noprint">The MD / director sent this claim back. Change what is needed and finish the review again.</div>' : '') +
     '<div class="card"><div class="tools">' + (readOnly() ? '<span class="small">Approved claims cannot be changed.</span>' :
       (over ? '<button class="btn ghost" data-act="allmaps">Pay Google Maps km on the ' + over + ' line(s) above the limit</button>' : '<span class="small">No trip is above Google Maps by more than the allowed margin.</span>') +
       '<button class="btn ghost" data-act="reset">Back to what was claimed</button>') + '</div>' +
