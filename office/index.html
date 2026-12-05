@@ -285,7 +285,8 @@ function input(id, field, value, attrs) {
 function dayRow(l) {
   var d = dec[l.id], p = (problems[l.id] || []).concat(lineProblem(l)).filter(function (x, i, a) { return a.indexOf(x) === i; });
   var off = !l.km && !l.allowance;
-  var trip = l.km ? (l.from || '?') + ' → ' + (l.to || '?') : (l.to || '');
+  // the whole trip as the employee entered it: start, every stop, and back to the start when they came back
+  var trip = l.km ? [l.from || '?', l.to || '?'].concat(l.ret === 'Yes' ? [l.from || '?'] : []).join(' → ') : (l.to || '');
   var detail = [];
   if (l.km) {
     if (l.odoStart !== '' && l.odoEnd !== '') detail.push('Meter ' + l.odoStart + ' → ' + l.odoEnd + ' (' + (Number(l.odoEnd) - Number(l.odoStart)) + ' km)');
