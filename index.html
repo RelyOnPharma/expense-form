@@ -203,6 +203,7 @@ var S = {
   toBePaid: ['Amount that will be paid', 'मिलने वाली रकम', 'मिळणारी रक्कम', 'ಸಿಗುವ ಮೊತ್ತ'],
   eachDay: ['Each day: claimed → paid', 'हर दिन: क्लेम → भुगतान', 'प्रत्येक दिवस: क्लेम → पेमेंट', 'ಪ್ರತಿ ದಿನ: ಕ್ಲೇಮ್ → ಪಾವತಿ'],
   cutNote: ['Yellow lines are paid less than claimed. The office reason is written under them.', 'पीली लाइनों में क्लेम से कम भुगतान है। ऑफ़िस का कारण उनके नीचे लिखा है।', 'पिवळ्या ओळींमध्ये क्लेमपेक्षा कमी पेमेंट आहे. ऑफिसचे कारण त्यांच्या खाली लिहिले आहे.', 'ಹಳದಿ ಸಾಲುಗಳಲ್ಲಿ ಕ್ಲೇಮ್‌ಗಿಂತ ಕಡಿಮೆ ಪಾವತಿ ಇದೆ. ಕಚೇರಿಯ ಕಾರಣ ಅವುಗಳ ಕೆಳಗೆ ಬರೆದಿದೆ.'],
+  askedLimit: ['Asked {a}, limit {b}', 'माँगा {a}, सीमा {b}', 'मागितले {a}, मर्यादा {b}', 'ಕೇಳಿದ್ದು {a}, ಮಿತಿ {b}'],
   printIt: ['Print or save as PDF', 'प्रिंट करें या PDF सेव करें', 'प्रिंट करा किंवा PDF सेव्ह करा', 'ಪ್ರಿಂಟ್ ಮಾಡಿ ಅಥವಾ PDF ಉಳಿಸಿ'],
   reference: ['Reference number', 'रेफ़रेंस नंबर', 'संदर्भ क्रमांक', 'ರೆಫರೆನ್ಸ್ ಸಂಖ್ಯೆ'],
   back: ['Back', 'पीछे', 'मागे', 'ಹಿಂದೆ'],
@@ -247,11 +248,9 @@ var S = {
   h_place: ['Write the name of the town or area. Example: from Pune to Daund.', 'शहर या इलाके का नाम लिखें। उदाहरण: पुणे से दौंड।', 'गाव किंवा भागाचे नाव लिहा. उदाहरण: पुणे ते दौंड.', 'ಊರು ಅಥವಾ ಪ್ರದೇಶದ ಹೆಸರು ಬರೆಯಿರಿ. ಉದಾಹರಣೆ: ಹುಬ್ಬಳ್ಳಿಯಿಂದ ಧಾರವಾಡ.'],
   from: ['From (start place)', 'कहाँ से (शुरू की जगह)', 'कुठून (सुरुवातीचे ठिकाण)', 'ಎಲ್ಲಿಂದ (ಹೊರಟ ಸ್ಥಳ)'],
   to: ['To (place you went)', 'कहाँ तक (जहाँ गए)', 'कुठे (गेलेले ठिकाण)', 'ಎಲ್ಲಿಗೆ (ಹೋದ ಸ್ಥಳ)'],
-  q_km: ['How far is it, one side?', 'एक तरफ़ की दूरी कितनी है?', 'एका बाजूचे अंतर किती?', 'ಒಂದು ಕಡೆಯ ದೂರ ಎಷ್ಟು?'],
-  h_km: ['Only going, not coming back. Example: if the place is 40 km away, write 40. The office checks every trip on Google Maps.', 'सिर्फ़ जाने की दूरी, वापसी की नहीं। उदाहरण: जगह 40 किमी दूर है तो 40 लिखें। ऑफ़िस हर यात्रा गूगल मैप्स पर जाँचता है।', 'फक्त जाण्याचे अंतर, परतीचे नाही. उदाहरण: ठिकाण 40 किमी दूर असेल तर 40 लिहा. ऑफिस प्रत्येक प्रवास गूगल मॅप्सवर तपासते.', 'ಹೋಗುವ ದೂರ ಮಾತ್ರ, ವಾಪಸ್ ಸೇರಿಸಬೇಡಿ. ಉದಾಹರಣೆ: ಸ್ಥಳ 40 ಕಿಮೀ ದೂರವಿದ್ದರೆ 40 ಬರೆಯಿರಿ. ಕಚೇರಿ ಪ್ರತಿಯೊಂದು ಪ್ರಯಾಣವನ್ನು ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.'],
-  oneWay: ['Km, one side', 'किमी, एक तरफ़', 'किमी, एका बाजूचे', 'ಕಿಮೀ, ಒಂದು ಕಡೆ'],
-  q_ret: ['Did you come back the same day?', 'क्या आप उसी दिन वापस आए?', 'तुम्ही त्याच दिवशी परत आलात का?', 'ನೀವು ಅದೇ ದಿನ ವಾಪಸ್ ಬಂದಿರಾ?'],
-  h_ret: ['If Yes, the kilometres are counted both ways.', '"हाँ" हो तो दोनों तरफ़ के किलोमीटर गिने जाएँगे।', '"होय" असेल तर दोन्ही बाजूंचे किलोमीटर धरले जातील.', '"ಹೌದು" ಆದರೆ ಎರಡೂ ಕಡೆಯ ಕಿಲೋಮೀಟರ್ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ.'],
+  q_km: ['How many km did you travel today, in total?', 'आज आपने कुल कितने किमी यात्रा की?', 'आज तुम्ही एकूण किती किमी प्रवास केला?', 'ಇಂದು ನೀವು ಒಟ್ಟು ಎಷ್ಟು ಕಿಮೀ ಪ್ರಯಾಣಿಸಿದಿರಿ?'],
+  h_km: ['Going and coming back together. Example: the place is 40 km away and you came back, so write 80. The office checks every trip on Google Maps.', 'जाना और वापस आना, दोनों मिलाकर। उदाहरण: जगह 40 किमी दूर है और आप वापस आए, तो 80 लिखें। ऑफ़िस हर यात्रा गूगल मैप्स पर जाँचता है।', 'जाणे आणि परत येणे, दोन्ही मिळून. उदाहरण: ठिकाण 40 किमी दूर आहे आणि तुम्ही परत आलात, तर 80 लिहा. ऑफिस प्रत्येक प्रवास गूगल मॅप्सवर तपासते.', 'ಹೋಗುವುದು ಮತ್ತು ವಾಪಸ್ ಬರುವುದು ಸೇರಿಸಿ. ಉದಾಹರಣೆ: ಸ್ಥಳ 40 ಕಿಮೀ ದೂರ ಮತ್ತು ನೀವು ವಾಪಸ್ ಬಂದಿರಿ, ಆದರೆ 80 ಬರೆಯಿರಿ. ಕಚೇರಿ ಪ್ರತಿಯೊಂದು ಪ್ರಯಾಣವನ್ನು ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.'],
+  totalKmDay: ['Total km today', 'आज के कुल किमी', 'आजचे एकूण किमी', 'ಇಂದಿನ ಒಟ್ಟು ಕಿಮೀ'],
   q_odo: ['Read your vehicle meter', 'गाड़ी का मीटर पढ़ें', 'गाडीचा मीटर वाचा', 'ವಾಹನದ ಮೀಟರ್ ಓದಿ'],
   h_odo: ['Write the big number on the speedometer: first when you started, then when you finished. Example: 12450 and 12532. A photo of the meter is also good.', 'स्पीडोमीटर की बड़ी संख्या लिखें: पहले शुरू करते समय की, फिर ख़त्म करते समय की। उदाहरण: 12450 और 12532। मीटर की फ़ोटो भी अच्छी है।', 'स्पीडोमीटरवरील मोठा आकडा लिहा: आधी निघतानाचा, मग पोहोचल्यावरचा. उदाहरण: 12450 आणि 12532. मीटरचा फोटोही चांगला.', 'ಸ್ಪೀಡೋಮೀಟರ್‌ನ ದೊಡ್ಡ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ: ಮೊದಲು ಹೊರಟಾಗಿನದು, ನಂತರ ಮುಗಿದಾಗಿನದು. ಉದಾಹರಣೆ: 12450 ಮತ್ತು 12532. ಮೀಟರ್ ಫೋಟೋ ಕೂಡ ಒಳ್ಳೆಯದು.'],
   odoStart: ['Meter at start', 'शुरू में मीटर', 'सुरुवातीचा मीटर', 'ಆರಂಭದ ಮೀಟರ್'],
@@ -404,9 +403,17 @@ function monthData(m) { return data.months.filter(function (x) { return x.month 
 
 /* ── server ────────────────────────────────────────────────────────────────────────────────────────── */
 /** Plain text, no cookies: Google answers it like a stranger's request, whatever accounts the phone is signed in to. */
-function call(name, args) {
+function call(name, args, tries) {
+  tries = tries || 0;
   return fetch(API, { method: 'POST', body: JSON.stringify({ fn: name, args: args }), credentials: 'omit', redirect: 'follow' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (text) {
+      try { return JSON.parse(text); } catch (e) {
+        // Google now and then answers with its own page instead of ours: ask again, twice at most
+        if (tries >= 2) throw new Error('not JSON');
+        return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return call(name, args, tries + 1); });
+      }
+    });
 }
 
 /** Sends a change; on success the fresh state replaces ours. The entry stays on screen if the network fails. */
@@ -441,7 +448,7 @@ function daySteps(d) {
   var steps = ['type'], k = d.type;
   if (k === 'work' || k === 'half' || k === 'out') steps.push('travel');
   if (k === 'ex' || k === 'out' || travels(d)) steps.push('place');
-  if (travels(d)) { steps.push('km'); if (k !== 'ex') steps.push('ret'); steps.push('odo', 'time'); }
+  if (travels(d)) steps.push('km', 'odo', 'time');
   if (k === 'work' || k === 'half' || k === 'ex' || k === 'out') steps.push('calls');
   if (k === 'out') steps.push('stay');
   if (WORKED.indexOf(k) >= 0) steps.push('remarks');
@@ -449,7 +456,8 @@ function daySteps(d) {
   return steps;
 }
 
-function totalKm(d) { return travels(d) ? Math.round(Number(d.oneWay || 0) * (d.type === 'ex' || d.ret !== 'No' ? 2 : 1) * 100) / 100 : 0; }
+/** The km of the day, as the employee typed it: going and coming back together. */
+function totalKm(d) { return travels(d) ? Math.round(Number(d.totalKm || 0) * 100) / 100 : 0; }
 function money(d) {
   var r = data.rate, k = d.type;
   var allowance = k === 'work' || k === 'ex' ? r.hq : k === 'out' ? r.out : k === 'meet' ? r.meeting : 0;
@@ -466,8 +474,7 @@ function dayProblem(step, d) {
     if (travels(d) && blank(d.from)) return 'need_from';
     if (blank(d.to)) return 'need_to';
   }
-  if (step === 'km' && !(Number(d.oneWay) > 0 && Number(d.oneWay) <= 600)) return 'need_km';
-  if (step === 'ret' && !d.ret) return 'need_type';
+  if (step === 'km' && !(Number(d.totalKm) > 0 && Number(d.totalKm) <= 1200)) return 'need_km';
   if (step === 'odo') {
     var a = Number(d.odoStart), b = Number(d.odoEnd);
     if (blank(d.odoStart) || blank(d.odoEnd) || a % 1 !== 0 || b % 1 !== 0 || a < 0 || b < 0) return 'need_odo';
@@ -478,7 +485,7 @@ function dayProblem(step, d) {
     if (!d.left || !d.back) return 'need_times';
     var mins = function (v) { return +v.slice(0, 2) * 60 + +v.slice(3, 5); };
     var hours = (mins(d.back) - mins(d.left)) / 60;
-    if (hours <= 0 && (d.type === 'ex' || d.ret !== 'No')) return 'time_order';
+    if (hours <= 0 && d.type !== 'out') return 'time_order';
     if (hours > 0 && totalKm(d) / hours > 70) return 'too_fast';
   }
   if (step === 'calls' && (totalKm(d) > 0 || d.type === 'ex' || d.type === 'out') && !(Number(d.dr || 0) + Number(d.ch || 0))) return 'need_calls';
@@ -644,8 +651,7 @@ function stepHtml(step) {
     return question('q_place', 'h_place') + (travels(d) ? field('from', t('from'), 'text', d.from, 'maxlength="40"') : '') +
       field('to', t('to'), 'text', d.to, 'maxlength="40"') + (chips ? '<div class="chips">' + chips + '</div>' : '');
   }
-  if (step === 'km') return question('q_km', 'h_km') + field('oneWay', t('oneWay'), 'number', d.oneWay, 'inputmode="decimal" min="1" max="600"');
-  if (step === 'ret') return question('q_ret', 'h_ret') + yesNo('ret', d.ret, ['Yes', 'No']);
+  if (step === 'km') return question('q_km', 'h_km') + field('totalKm', t('totalKmDay'), 'number', d.totalKm || '', 'inputmode="decimal" min="1" max="1200"');
   if (step === 'odo') {
     var last = lastOdometer(wiz.date);
     return question('q_odo', 'h_odo') + (last !== '' ? '<p>' + esc(t('lastOdo')) + ': <b>' + esc(last) + '</b></p>' : '') +
@@ -729,8 +735,9 @@ function reviewHtml(m) {
     if (!claimed && !paid) return '';
     return line(fmtDate(date) + ' · ' + t('t_' + d.type), d.totalKm ? t('km') + ': ' + d.totalKm + ' → ' + q.km : '', claimed, paid, paid < claimed || q.km < d.totalKm, q.reason);
   }).join('') + m.bills.map(function (x) {
-    var q = p.bills[x.id] || { pay: 0, reason: '' };
-    return line(t('c_' + x.category) + ' · ' + fmtDate(x.date), '', x.amount, q.pay, q.pay < x.amount, q.reason);
+    // what counts as claimed is the allowed amount (the mobile bill at its monthly limit), the same figure as in the totals
+    var q = p.bills[x.id] || { pay: 0, reason: '' }, asked = x.amount > x.allowed ? t('askedLimit').replace('{a}', rs(x.amount)).replace('{b}', rs(x.allowed)) : '';
+    return line(t('c_' + x.category) + ' · ' + fmtDate(x.date), asked, x.allowed, q.pay, q.pay < x.allowed, q.reason);
   }).join('');
   return h + '<div class="card"><div class="card-title">' + esc(t('eachDay')) + '</div><p class="note">' + esc(t('cutNote')) + '</p>' + lines + '</div>' +
     '<p class="center"><button type="button" class="link" data-act="print">🖨️ ' + esc(t('printIt')) + '</button></p>';
