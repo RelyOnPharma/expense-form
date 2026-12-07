@@ -841,11 +841,11 @@ function legsTip(l) {
 function openRoute(id) {
   var l = claim && claim.lines.filter(function (x) { return x.id === id; })[0];
   if (!l || !l.legs || !l.legs.length) return;
-  var key = claim.reference + '|' + id;
+  var ref = claim.inProgress ? 'P:' + claim.key + ':' + claim.month : claim.reference, key = ref + '|' + id;
   routeOf = { id: id, image: mapPictures[key] || '', error: '' };
   renderRoute();
   if (routeOf.image) return;
-  call('office_routeMap', [code, claim.reference, id]).then(function (res) {
+  call('office_routeMap', [code, ref, id]).then(function (res) {
     if (!routeOf || routeOf.id !== id) return;
     if (res && res.ok) { mapPictures[key] = res.image; routeOf.image = res.image; }
     else routeOf.error = res && res.errors && res.errors[0] === 'map_failed' ? 'Google Maps could not draw this route (a place it does not know?). The legs below still show what it found.' : 'The map could not be loaded. Try again.';
