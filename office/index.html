@@ -5,113 +5,313 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0B0C0E">
+<meta name="theme-color" content="#F2F4F8">
 <title>Review desk · Expense claims</title>
 <link rel="icon" href="data:image/webp;base64,UklGRrIFAABXRUJQVlA4IKYFAABQIgCdASrAAMAAPmEwlEckIyIhJzUIoIAMCWNu3V/FqF8l7ZjHfTPyj5r3ebwTy5aHPSz2V/E9JjzAP0//TLrL+Yv9Sf2397L0AegB/N+oA9Bby2PZJ/u3nDZqd2J/56u0305YAMvMd8eP1Rv/P3AE98uodMozxxph6ZRnjjTD0yjO/nqhQQe/1n0YipVALUkEVE2qrzVyVhKPBuC6LdqmmFC4lh1is55GBZ+J7vzIwerWL8kM0lOVxkwc1cy6UXk7/hctQAr3X8LUt8IJFYVlzKAHwCsIZuV8APd3rvzwcaNw9w52ohcAj4IZc89PlB0MFz746zlLHMa0PvUHbUtuRwcFw2ji2PfVXuNCl7BjPsIXLbG+XUOmUZkAAP7vKh/zy7KtEKP/TFPJZ+SzIsvt//TxCyQprT7XhtC4oho4WEYsOCS3hmtfCe/QtQ8NTbooFU+S/6/+lG9WnLGCwnJ76iPoQDqYCJGm2vrvXZF9NCuQwRW5s7G0mA/u/DfJz993tZ3KZSXYj41c2j39wy9tsbG/Q/kkGOY1OFCwOIEAFd53PnADC0HH7gcJQ4N4+iH9SCW9n3nGhgfeghKsKxXW1ogcEIAQykOMTIwO29ylc0q9kwKXMrDL6HqL8GvKbhIAA/aCsiVIDs5sJLVQlD4+LkHIyq1/km3YDsqro9GuPORxp79Am1nHn5TZrfHfreSzr/ldNHmyB7sqsgudAajXgrkrgmCmUEFkJdZJz5g17i/Bkmqks2Ls/0NVukOXN0SscP18tAyurEb/st610i6FZKF4RdG97u9HD+fce7q7g0TKRQvlaBzjDZkzFCg25fleodd44qeKyfAYcZAwAJsh5kWX4Ft+iHAchjZRFCy0LkG4+6GNX/gB9oSgf7O6Va6PLeAvuPFLmuARPJ3rbUsITBJKgWaFq5/X6v+CesXvs1k9tIVhFhuIqdQcy/queHrL6ltk4WBjWu4h42brhvFHxQwX5FsllePUniLJJLDcC8of/5+eyUV1m1uAP1tHTQ4GHNewxakvt0sJM7Z7JXfs7OkpfhIbgdfUQUMeZXuKpNb4rUQaNlTlVttcLVhhpO+3CpVrrNyYotA1+DtYj/FxVxwYPP8Jp90NfbbpZ7dOQtpHOuvHkbyfMOGC223BoORWCJld1sJwCN2lP9E/PigRkhi1wssehP4k44r4g+yMLeYusKtJUPvxnWFF8jB6Kh+AO4sUGALaki5sUIIv7s55bON7d1rXcxQOSjyQ6IYLyA1NUsU8qav24csCQutZSCUCkp1fxg09Nd7/pSoQMW7lnkM4IF9HLTmv+jF7Izv3OL/q3kTmJ8UzCFP3LamzqQcbQ9skDjvSTGLrs7F4lzAtFMTs4SJ8Ivo5c7sKwtZMkHBPJJXqAn88ZAvNP+L//llXRPg9Z6bJQY4tD4Q+lMWpyC25CrJBd7L414d0bgzduqAwa2h+T5KEIMgB7W/uzWUdu/kJW8ckSLDjrJ5HTCMs5CTXgPG2WCNFAI8ZXsr52d96mZ+Kne/pGmbReKNZeomnkB9OLY9LQTxWisT4//IH8dclYJNZ+59SjCZRWD2GVNW5f/dApW4ViF//zhLU8ineR4Lm/wdGnD/+mijLP+dfFyLoPM1Zkn3E/CSoPrp5UNWyGh73ZrZbhhxHb/JiWdLyDEKX60ooPGoWQx/okKklynUxZ2mC/eVwuk44sEmXXvWT6z5eYQBP/+LN7fYKDbeadpRn6AWZfFuigQ6ViC601x6uutYvwrcMTt+BKVxUgAocupDd9Ot4sg3PS15t/aYL8fVpbdNGEOOLFYx289cH459dpOckXOoM8XQDvXOZaFHifeavkrlbHIXABWeIEOsIus8EC0XKriOO8tq9n8uO9MslM81queociqbywuJKU2lBAnySCywoBHV73XL8brWiM+JwAAA=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
+  /* Rely On · review desk — the same fintech look as the employee form */
   :root {
-    --brand:#0A74C4; --brand-2:#075C9E; --brand-tint:#E8F2FB;
-    --black:#0B0C0E; --ink:#121821; --muted:#5D6877; --bg:#EEF2F6; --card:#fff; --line:#DDE3EA;
-    --ok:#12804A; --ok-bg:#E4F4EB; --bad:#B42318; --bad-bg:#FDECEA; --warn:#8A5A00; --warn-bg:#FFF4D6;
-    --shadow:0 1px 2px #1218210d, 0 6px 20px #1218210f; --r:14px;
+    --bg:#F2F4F8; --card:#fff; --line:#E8EBF1; --line-2:#D5DAE3; --soft:#F5F7FA;
+    --ink:#0E1525; --ink-2:#2A3347; --muted:#6B7385;
+    --brand:#0F62D8; --brand-2:#0A47A8; --brand-3:#082E70; --brand-tint:#EAF1FD; --brand-ring:#0F62D82E; --c3:#7DB1FF;
+    --ok:#12805C; --ok-bg:#E6F5EE; --bad:#D03B2F; --bad-bg:#FDECEA; --warn:#8A5A00; --warn-bg:#FFF4DB;
+    --shadow:0 1px 2px #0E15250A, 0 8px 24px -12px #0E152526; --shadow-lg:0 24px 48px -24px #0A47A8A0; --r:20px;
+    --head:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='.55' stroke-opacity='.16'%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(0 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(7.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(15 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(22.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(30 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(37.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(45 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(52.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(60 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(67.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(75 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(82.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(90 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(97.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(105 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(112.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(120 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(127.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(135 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(142.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(150 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(157.5 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(165 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='64' transform='rotate(172.5 200 200)'/%3E%3C/g%3E%3Cg fill='none' stroke='%23D8BF8E' stroke-width='.4' stroke-opacity='.5' stroke-dasharray='2 3'%3E%3Ccircle cx='200' cy='200' r='20'/%3E%3Ccircle cx='200' cy='200' r='34'/%3E%3Ccircle cx='200' cy='200' r='48'/%3E%3Ccircle cx='200' cy='200' r='62'/%3E%3Ccircle cx='200' cy='200' r='76'/%3E%3Ccircle cx='200' cy='200' r='90'/%3E%3Ccircle cx='200' cy='200' r='104'/%3E%3Ccircle cx='200' cy='200' r='118'/%3E%3C/g%3E%3C/svg%3E");
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font:14.5px/1.5 var(--sans); -webkit-font-smoothing:antialiased; }
   button, input, select, textarea { font:inherit; color:inherit; }
   button { cursor:pointer; }
-  a { color:var(--brand-2); }
-  header { position:sticky; top:0; z-index:5; background:var(--black); color:#fff; padding:10px 20px; display:flex; align-items:center; gap:12px; }
-  header .mark { width:34px; height:34px; border-radius:8px; }
-  header h1 { font-size:17px; margin:0; font-weight:650; letter-spacing:.2px; }
-  header small { color:#AEB7C2; display:block; font-size:12px; font-weight:400; }
-  header .who { margin-left:auto; display:flex; gap:10px; align-items:center; font-size:13px; color:#D6DCE3; }
-  header .who button { background:#ffffff1a; border:1px solid #ffffff33; color:#fff; border-radius:8px; padding:5px 10px; }
-  main { max-width:1280px; margin:0 auto; padding:20px 20px 120px; }
-  .card { background:var(--card); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-bottom:16px; }
-  .login { max-width:420px; margin:60px auto; }
-  .login h2 { margin:0 0 6px; }
-  label { display:block; font-weight:600; font-size:13px; margin:12px 0 4px; }
+  a { color:var(--brand-2); text-underline-offset:2px; }
+  ::selection { background:#CFE0FB; }
+  @keyframes rise { from { transform:translateY(8px); } to { transform:none; } }
+  @keyframes growx { from { transform:scaleX(0); } to { transform:none; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+  main > * { animation:rise .3s cubic-bezier(.2,.8,.2,1); }
+
+  header { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:10px max(20px, calc((100% - 1320px) / 2));
+    background:#FFFFFFE6; backdrop-filter:saturate(1.6) blur(16px); -webkit-backdrop-filter:saturate(1.6) blur(16px); border-bottom:1px solid var(--line); }
+  header .mark { width:36px; height:36px; border-radius:11px; }
+  header h1 { font-family:var(--head); font-size:18px; margin:0; font-weight:700; letter-spacing:-.02em; line-height:1.15; }
+  header small { color:var(--muted); display:block; font-family:var(--sans); font-size:11.5px; font-weight:500; letter-spacing:0; }
+  header .who { margin-left:auto; display:flex; gap:10px; align-items:center; font-size:13.5px; font-weight:600; }
+  header .who button { background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; }
+  header .who button:hover { border-color:var(--brand); color:var(--brand); }
+
+  main { max-width:1320px; margin:0 auto; padding:24px 20px 140px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:18px 20px; margin-bottom:16px; }
+  .eyebrow { margin:0 0 2px; font-size:13px; font-weight:500; color:var(--muted); }
+  .small { font-size:12.5px; color:var(--muted); }
+  .empty { text-align:center; color:var(--muted); padding:36px 20px; }
+  .empty b { display:block; font-family:var(--head); font-size:18px; color:var(--ink); font-weight:700; margin-bottom:4px; }
+
+  /* sign in */
+  .login { max-width:420px; margin:9vh auto; padding:0 0 26px; overflow:hidden; }
+  .login > * { margin-left:28px; margin-right:28px; }
+  .login::before { content:''; display:block; height:120px; margin-bottom:22px; background:var(--wave) right -140px top -180px / 420px no-repeat, linear-gradient(135deg,var(--brand),var(--brand-2) 58%,var(--brand-3)); }
+  .login h2 { font-family:var(--head); font-size:26px; font-weight:800; margin:2px 28px 6px; letter-spacing:-.025em; }
+  label { display:block; font-weight:600; font-size:13px; color:var(--ink-2); margin:14px 0 6px; }
   input[type=text], input[type=password], input[type=number], input[type=search], select, textarea {
-    border:1px solid #C8D1DB; border-radius:8px; padding:7px 9px; background:#fff; width:100%; }
-  input:focus, select:focus, textarea:focus { outline:2px solid var(--brand); outline-offset:0; border-color:var(--brand); }
-  .btn { background:var(--brand); color:#fff; border:0; border-radius:9px; padding:9px 16px; font-weight:600; }
-  .btn:hover { background:var(--brand-2); }
-  .btn.ghost { background:#fff; color:var(--ink); border:1px solid #C8D1DB; }
+    border:1px solid var(--line-2); border-radius:12px; padding:9px 12px; background:#fff; width:100%; transition:border-color .15s, box-shadow .15s; }
+  input:focus, select:focus, textarea:focus { outline:0; border-color:var(--brand); box-shadow:0 0 0 4px var(--brand-ring); }
+  button:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  .btn { background:var(--brand); color:#fff; border:1px solid transparent; border-radius:12px; padding:9px 18px; font-weight:600; transition:transform .1s, box-shadow .15s, background .15s; }
+  .btn:hover { box-shadow:0 10px 20px -12px var(--brand); }
+  .btn:active { transform:scale(.98); }
+  .btn.ghost { background:var(--card); color:var(--ink); border-color:var(--line-2); }
+  .btn.ghost:hover { border-color:var(--brand); color:var(--brand); box-shadow:none; }
   .btn.ok { background:var(--ok); }
   .btn.warn { background:var(--bad); }
   .btn:disabled { opacity:.5; cursor:default; }
-  .small { font-size:12.5px; color:var(--muted); }
-  .error { background:var(--bad-bg); color:var(--bad); border-radius:9px; padding:10px 12px; margin:12px 0; }
-  .okmsg { background:var(--ok-bg); color:var(--ok); border-radius:9px; padding:10px 12px; margin:12px 0; }
-  .filters { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
-  .filters > div { min-width:160px; }
+  .error { background:var(--bad-bg); color:var(--bad); border-radius:14px; padding:11px 14px; margin:0 0 16px; font-weight:500; }
+  .okmsg { background:var(--ok-bg); color:var(--ok); border-radius:14px; padding:11px 14px; margin:0 0 16px; font-weight:500; }
+
+  /* the list: stat tiles, balance card + chart, then the table */
+  .pagehead { margin:0 0 16px; }
+  .pagehead h2 { font-family:var(--head); font-size:28px; font-weight:800; letter-spacing:-.03em; margin:0; line-height:1.15; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+  .kpi { display:flex; align-items:center; gap:12px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px; box-shadow:var(--shadow); transition:border-color .15s, transform .12s, box-shadow .15s; }
+  .kpi i { font-style:normal; width:44px; height:44px; flex:none; border-radius:14px; background:var(--brand-tint); display:grid; place-items:center; font-size:20px; }
+  .kpi span { font-size:13px; color:var(--muted); font-weight:500; line-height:1.3; }
+  .kpi span b { display:block; font-family:var(--head); font-size:24px; font-weight:800; color:var(--ink); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .kpi:hover { border-color:#C9DBF8; transform:translateY(-1px); }
+  .kpi.on { border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-ring), var(--shadow); }
+  .kpi.on i { background:var(--brand); }
+  .dash { display:grid; grid-template-columns:minmax(320px,400px) 1fr; gap:16px; margin-bottom:16px; align-items:stretch; }
+  .dash .card { margin:0; }
+  .balance { position:relative; overflow:hidden; color:#fff; border-radius:24px; padding:20px 22px; box-shadow:var(--shadow-lg);
+    background:var(--wave) right -170px top -170px / 440px no-repeat, linear-gradient(135deg,var(--brand),var(--brand-2) 58%,var(--brand-3)); }
+  .balance::before { content:''; position:absolute; top:0; right:0; bottom:0; width:34%; background:#0000001f; pointer-events:none; }
+  .balance > * { position:relative; }
+  .balance p { margin:0; color:#FFFFFFbf; font-size:13.5px; }
+  .balance .big { display:block; font-family:var(--head); font-size:38px; font-weight:800; letter-spacing:-.03em; margin:6px 0 18px; font-variant-numeric:tabular-nums; }
+  .bal-chips { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .bal-chips span { background:#FFFFFF1c; border:1px solid #FFFFFF26; border-radius:14px; padding:8px 10px; font-size:11.5px; color:#FFFFFFc6; line-height:1.3; }
+  .bal-chips b { display:block; font-family:var(--head); font-size:16px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
+  .topchart .ct { display:flex; justify-content:space-between; align-items:center; font-family:var(--head); font-weight:700; font-size:16px; margin-bottom:6px; }
+  .ct small { font-family:var(--sans); font-size:12px; font-weight:600; color:var(--muted); background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:2px 10px; }
+  .tc-row { display:flex; align-items:center; gap:12px; width:100%; background:none; border:0; border-radius:12px; padding:6px 8px; margin:0 -8px; text-align:left; width:calc(100% + 16px); }
+  .tc-row:hover { background:var(--soft); }
+  .tc-row .av { width:32px; height:32px; font-size:11.5px; }
+  .tc-name { flex:1; min-width:0; font-weight:600; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tc-bar { display:block; height:8px; border-radius:999px; background:var(--soft); margin-top:5px; overflow:hidden; }
+  .tc-bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--brand),var(--c3)); transform-origin:left; animation:growx .6s cubic-bezier(.2,.8,.2,1) both; }
+  .tc-row > b { font-family:var(--head); font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; min-width:84px; text-align:right; }
+  .filters { display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin-bottom:6px; }
+  .filters > div { min-width:170px; }
   .filters > div.grow { flex:1; }
   .filters label { margin-top:0; }
-  .counts { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 4px; }
-  .counts button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px; font-size:13px; }
-  .counts button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
   table { border-collapse:collapse; width:100%; }
-  th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); font-weight:600; padding:8px; border-bottom:1px solid var(--line); white-space:nowrap; }
-  td { padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
-  .r { text-align:right; }
+  th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; padding:11px 10px; background:var(--soft); white-space:nowrap; }
+  th:first-child { border-radius:10px 0 0 10px; } th:last-child { border-radius:0 10px 10px 0; }
+  td { padding:12px 10px; border-bottom:1px solid #F0F2F6; vertical-align:middle; }
+  tbody tr:last-child td { border-bottom:0; }
+  .r { text-align:right; font-variant-numeric:tabular-nums; }
   .nowrap { white-space:nowrap; }
-  tr.click { cursor:pointer; }
-  tr.click:hover td { background:#F6F9FC; }
-  .tag { display:inline-block; border-radius:999px; padding:2px 9px; font-size:12px; font-weight:600; white-space:nowrap; }
+  tr.click { cursor:pointer; transition:background .12s; }
+  tr.click:hover td { background:#F7F9FD; }
+  .who-cell { display:flex; gap:10px; align-items:center; }
+  .av { width:38px; height:38px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--brand-tint); color:var(--brand-2); font-size:12.5px; font-weight:700; }
+  .av.big { width:54px; height:54px; font-family:var(--head); font-size:19px; background:#FFFFFF24; color:#fff; border:1px solid #FFFFFF40; }
+  .tag { display:inline-block; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:600; white-space:nowrap; }
   .tag.new { background:var(--brand-tint); color:var(--brand-2); }
-  .tag.sheet { background:#EEE; color:#444; }
+  .tag.sheet { background:#EEF0F4; color:#444; }
   .tag.wait { background:var(--warn-bg); color:var(--warn); }
   .tag.done { background:var(--ok-bg); color:var(--ok); }
   .tag.bad { background:var(--bad-bg); color:var(--bad); }
-  .tag.late { background:#F2E9FF; color:#5B2A9E; }
-  .head { display:flex; flex-wrap:wrap; gap:8px 28px; align-items:baseline; }
-  .head h2 { margin:0; font-size:21px; }
-  .facts { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:8px; font-size:13.5px; }
-  .facts b { font-weight:600; }
-  .rates { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-  .rates span { background:var(--bg); border-radius:8px; padding:4px 10px; font-size:13px; }
-  .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:4px 0 12px; }
-  .lines td { font-size:14px; }
-  .lines input[type=number] { width:86px; text-align:right; padding:5px 7px; }
-  .lines input[type=text] { min-width:170px; padding:5px 7px; }
-  .lines tr.cut td { background:#FFFBEB; }
+  .tag.late { background:#F1ECFB; color:#5B2A9E; }
+
+  /* one claim: the blue card on top */
+  .claimhead { position:relative; overflow:hidden; color:#fff; border:0; box-shadow:var(--shadow-lg); padding:18px 22px 20px; border-radius:24px;
+    background:var(--wave) right -170px top -190px / 460px no-repeat, linear-gradient(135deg,var(--brand),var(--brand-2) 58%,var(--brand-3)); }
+  .claimhead .headtop { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .claimhead .btn.ghost { background:#FFFFFF1c; color:#fff; border-color:#FFFFFF33; }
+  .claimhead .btn.ghost:hover { background:#FFFFFF2e; }
+  .btn.sendback { background:#fff; color:var(--bad); border-color:#fff; }
+  .btn.sendback:hover { background:var(--bad); color:#fff; border-color:var(--bad); box-shadow:none; }
+  .head { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .head h2 { margin:0; font-family:var(--head); font-size:28px; font-weight:800; letter-spacing:-.025em; line-height:1.15; }
+  .claimhead .eyebrow { color:#FFFFFFbf; }
+  .claimhead .tag { background:#fff; }
+  .facts { display:flex; flex-wrap:wrap; gap:6px 26px; margin-top:16px; padding-top:14px; border-top:1px solid #FFFFFF2a; font-size:13.5px; color:#FFFFFFc6; }
+  .facts b { font-weight:600; color:#fff; margin-right:4px; }
+  .rates { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .rates span { background:#FFFFFF1c; border:1px solid #FFFFFF26; border-radius:999px; padding:4px 12px; font-size:12.5px; color:#fff; }
+  .backbox { border-color:#F5C3BD; box-shadow:0 0 0 4px var(--bad-bg), var(--shadow); }
+  .backbox h3 { margin:0 0 4px; font-family:var(--head); font-size:18px; font-weight:700; }
+  .backbox textarea { resize:vertical; }
+  .backacts { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+  .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; }
+  .lines td { font-size:14px; vertical-align:top; }
+  .lines input[type=number] { width:92px; text-align:right; padding:6px 8px; font-variant-numeric:tabular-nums; }
+  .lines input[type=text] { min-width:180px; padding:6px 9px; }
+  .lines tr.cut td { background:#FFF9EC; }
   .lines tr.problem td { background:var(--bad-bg); }
   .lines tr.off td { color:var(--muted); }
   .route { font-weight:600; }
-  .detail { font-size:12.5px; color:var(--muted); margin-top:2px; }
-  .flag { color:var(--bad); font-size:12.5px; font-weight:600; margin-top:3px; }
-  .note { font-size:12.5px; background:var(--brand-tint); border-radius:6px; padding:3px 7px; margin-top:4px; display:inline-block; }
+  .detail { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .flag { color:var(--bad); font-size:12.5px; font-weight:600; margin-top:4px; }
+  .note { font-size:12.5px; background:var(--brand-tint); color:#123C7A; border-radius:8px; padding:3px 8px; margin-top:5px; display:inline-block; font-style:italic; }
   .over { color:var(--bad); font-weight:700; }
-  .mini { border:0; background:none; color:var(--brand-2); padding:2px 0; font-size:12.5px; text-decoration:underline; }
+  .mini { border:0; background:none; color:var(--brand); padding:2px 0; font-size:12.5px; font-weight:600; }
+  .mini:hover { text-decoration:underline; }
   .why { display:block; color:var(--bad); font-size:12px; margin-top:3px; }
-  .bar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); box-shadow:0 -6px 20px #1218210f; z-index:6; }
-  .bar .in { max-width:1280px; margin:0 auto; padding:10px 20px; display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
-  .bar .num { font-size:12px; color:var(--muted); }
-  .bar .num b { display:block; font-size:19px; color:var(--ink); }
+
+  /* totals: a floating bar */
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:6; padding:0 16px calc(14px + env(safe-area-inset-bottom)); pointer-events:none; }
+  .bar .in { max-width:1320px; margin:0 auto; padding:12px 18px; display:flex; gap:26px; align-items:center; flex-wrap:wrap; pointer-events:auto;
+    background:#FFFFFFE6; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--line); border-radius:20px; box-shadow:0 20px 40px -20px #0E152566; }
+  .bar .num { font-size:12px; font-weight:500; color:var(--muted); }
+  .bar .num b { display:block; font-family:var(--head); font-size:21px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; }
   .bar .num b.pay { color:var(--ok); }
   .bar .act { margin-left:auto; display:flex; gap:8px; }
-  .empty { text-align:center; color:var(--muted); padding:30px; }
   .print-only { display:none; }
   .sign { display:none; gap:40px; margin-top:40px; }
   .sign div { flex:1; border-top:1px solid #000; padding-top:4px; font-size:12px; }
+
+  /* tablets and small laptops */
+  @media screen and (max-width:1100px) {
+    main { padding:18px 14px 160px; }
+    .card { overflow-x:auto; }
+    .kpis { grid-template-columns:repeat(2,1fr); }
+  }
+  /* phones and portrait tablets: one column; every table row becomes a card of "label: value" lines */
+  @media screen and (max-width:900px) {
+    body { font-size:14px; }
+    header { padding:8px 12px; gap:8px; }
+    header h1 { font-size:16px; }
+    header small { display:none; }
+    header .who { font-size:12px; gap:6px; }
+    main { padding:14px 12px 210px; }
+    .card { padding:14px; overflow-x:visible; }
+    .dash { grid-template-columns:1fr; }
+    .claimhead { padding:14px 16px 16px; }
+    .pagehead h2 { font-size:24px; }
+    .kpis { gap:10px; }
+    .kpi { padding:11px 12px; gap:10px; }
+    .kpi i { width:38px; height:38px; font-size:17px; }
+    .kpi span b { font-size:20px; }
+    .balance .big { font-size:32px; }
+    .filters > div { min-width:0; flex:1 1 auto; }
+    .filters > div.grow { flex-basis:100%; order:3; }
+    .head h2 { font-size:22px; }
+    .av.big { width:46px; height:46px; font-size:16px; }
+    .tools .btn { width:100%; }
+    table, tbody, tr, td { display:block; width:100%; }
+    thead { display:none; }
+    tbody tr { border:1px solid var(--line); border-radius:16px; padding:4px 12px; margin-bottom:10px; background:#fff; }
+    tr.click:hover td { background:none; }
+    td { border:0; padding:7px 0; text-align:left !important; white-space:normal !important; display:flex; gap:10px; align-items:flex-start; }
+    td + td { border-top:1px dashed #E8EBF1; }
+    td::before { content:attr(data-label); flex:0 0 38%; font-size:12px; color:var(--muted); font-weight:500; padding-top:2px; }
+    td > .v { flex:1; min-width:0; overflow-wrap:anywhere; }
+    td:empty, td[data-label=""], td.blank, td:has(> .v > .why:only-child:empty) { display:none; }
+    .lines tr.cut, .lines tr.problem { border-width:2px; }
+    .lines tr.cut { border-color:#F0CD7A; background:#FFF9EC; }
+    .lines tr.problem { border-color:#F1A7A0; background:var(--bad-bg); }
+    .lines tr.cut td, .lines tr.problem td { background:none; }
+    .lines input[type=number] { width:110px; }
+    .lines input[type=text] { min-width:0; width:100%; }
+    .bar { padding:0 8px calc(8px + env(safe-area-inset-bottom)); }
+    .bar .in { padding:10px 12px; gap:6px 16px; border-radius:18px; }
+    .bar .num b { font-size:17px; }
+    .bar .act { margin-left:0; width:100%; }
+    .bar .act .btn { flex:1; }
+  }
   @media print {
     @page { size:A4 landscape; margin:10mm; }
     body { background:#fff; font-size:11px; }
-    header, .bar, .tools, .noprint, .mini { display:none !important; }
+    header, .bar, .tools, .noprint, .mini, .kpis, .pagehead, .dash { display:none !important; }
     main { padding:0; max-width:none; }
-    .card { box-shadow:none; padding:0; margin-bottom:10px; }
+    main > * { animation:none; }
+    .card { box-shadow:none; border:0; padding:0; margin-bottom:10px; }
+    .claimhead { background:none; color:#000; border:0; box-shadow:none; }
+    .claimhead .eyebrow, .facts, .facts b, .rates span { color:#000; }
+    .rates span { border-color:#999; background:none; }
+    .av { display:none; }
     .print-only { display:block; }
     .sign { display:flex; }
     .lines input { border:0; padding:0; width:auto; min-width:0; text-align:left; background:none; }
-    th { color:#000; border-bottom:2px solid #000; }
+    th { color:#000; background:none; border-bottom:2px solid #000; }
     td { border-bottom:1px solid #999; padding:4px; }
     .lines tr.cut td { background:none; font-weight:bold; }
     a { color:#000; text-decoration:none; }
   }
+
+  /* ── reference elements ── */
+  .vh { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  header .me { display:flex; align-items:center; gap:10px; padding-right:6px; }
+  header .me .av { width:36px; height:36px; font-size:12px; }
+  header .me b { display:block; font-size:13.5px; line-height:1.2; }
+  header .me small { display:block; font-size:11.5px; color:var(--muted); font-weight:500; }
+  /* stat tiles: figure first, icon badge on the right */
+  .kpi { justify-content:space-between; padding:16px 18px; }
+  .kpi span b { font-size:26px; margin-bottom:2px; }
+  .kpi i { border-radius:12px; width:40px; height:40px; font-size:18px; }
+  /* balance card + quick links | statistics */
+  .dash { grid-template-columns:minmax(320px,400px) 1fr; }
+  .dash-a { display:flex; flex-direction:column; gap:16px; }
+  .dash-a .card { margin:0; }
+  .trend { display:inline-block; margin:-10px 0 16px; background:#FFFFFF24; border-radius:999px; padding:3px 10px; font-size:12.5px; font-weight:600; }
+  .ct { display:flex; justify-content:space-between; align-items:center; gap:10px; font-family:var(--head); font-weight:700; font-size:16px; margin-bottom:10px; }
+  .ct .sub { display:block; background:none; border:0; padding:0; font-family:var(--sans); font-weight:450; font-size:12.5px; color:var(--muted); }
+  .ql { display:grid; grid-template-columns:repeat(4,1fr); }
+  .ql button { display:flex; flex-direction:column; align-items:center; gap:7px; background:none; border:0; padding:4px; font-size:12.5px; font-weight:600; color:var(--ink-2); }
+  .ql button + button { border-left:1px solid var(--line); }
+  .ql i { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:var(--brand-tint); color:var(--brand); transition:transform .12s; }
+  .ql svg { width:20px; height:20px; }
+  .ql button:hover i { transform:translateY(-2px); background:var(--brand); color:#fff; }
+  .ql button:disabled { opacity:.4; cursor:default; }
+  .ql button:disabled i { transform:none; background:var(--brand-tint); color:var(--brand); }
+  .statcard { display:flex; flex-direction:column; }
+  .keys { display:flex; gap:14px; font-family:var(--sans); font-size:12.5px; font-weight:500; color:var(--muted); }
+  .keys i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
+  .keys .k1 { background:var(--brand); } .keys .k2 { background:var(--brand-3); }
+  svg.line { width:100%; height:auto; flex:1; min-height:200px; overflow:visible; }
+  svg.line text { font-size:11.5px; fill:var(--muted); font-family:var(--sans); }
+  svg.line .gl { stroke:#E9ECF2; stroke-dasharray:3 4; }
+  svg.line .area { fill:url(#ga); }
+  svg.line .l1, svg.line .l2 { fill:none; stroke-width:2.6; stroke-linecap:round; }
+  svg.line .l1 { stroke:var(--brand); } svg.line .l2 { stroke:var(--brand-3); }
+  svg.line .d1 { fill:#fff; stroke:var(--brand); stroke-width:2.5; } svg.line .d2 { fill:#fff; stroke:var(--brand-3); stroke-width:2.5; }
+  /* claims history | by employee */
+  .lower { display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:start; }
+  .lower .card { margin:0; }
+  .th-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+  .th-row .ct { margin:0; }
+  .th-row .filters { margin:0; }
+  .th-row .filters > div { min-width:150px; }
+  .th-row .filters > div.grow { min-width:240px; }
+  .people .tc-row { flex-wrap:wrap; row-gap:4px; padding:8px; }
+  .people .tc-name small { display:block; font-weight:450; font-size:12px; color:var(--muted); }
+  .people .tc-bar { flex-basis:100%; margin:2px 0 0 44px; }
+  .people .tc-row > b { min-width:0; }
+  @media screen and (max-width:1100px) {
+    .lower { grid-template-columns:1fr; }
+    .ql { grid-template-columns:repeat(4,1fr); }
+  }
+  @media screen and (max-width:900px) {
+    header .me small, header .me span:last-child { display:none; }
+    .dash { grid-template-columns:1fr; }
+    .th-row .filters { width:100%; }
+    .th-row .filters > div, .th-row .filters > div.grow { min-width:0; flex:1 1 140px; order:0; flex-basis:auto; }
+    .kpi { padding:12px 14px; }
+    .kpi span b { font-size:21px; }
+    .ql button { font-size:11.5px; }
+  }
+  @media print { .lower { display:block; } .people, .th-row .filters { display:none !important; } }
+  svg.line .b1 { fill:var(--brand); } svg.line .b2 { fill:var(--brand-3); }
+  svg.line text.bv { fill:var(--ink); font-weight:700; font-size:12px; }
+  .statcard .ct { flex-wrap:wrap; }
 </style>
 </head>
 <body>
-<header><img class="mark" src="data:image/webp;base64,UklGRrIFAABXRUJQVlA4IKYFAABQIgCdASrAAMAAPmEwlEckIyIhJzUIoIAMCWNu3V/FqF8l7ZjHfTPyj5r3ebwTy5aHPSz2V/E9JjzAP0//TLrL+Yv9Sf2397L0AegB/N+oA9Bby2PZJ/u3nDZqd2J/56u0305YAMvMd8eP1Rv/P3AE98uodMozxxph6ZRnjjTD0yjO/nqhQQe/1n0YipVALUkEVE2qrzVyVhKPBuC6LdqmmFC4lh1is55GBZ+J7vzIwerWL8kM0lOVxkwc1cy6UXk7/hctQAr3X8LUt8IJFYVlzKAHwCsIZuV8APd3rvzwcaNw9w52ohcAj4IZc89PlB0MFz746zlLHMa0PvUHbUtuRwcFw2ji2PfVXuNCl7BjPsIXLbG+XUOmUZkAAP7vKh/zy7KtEKP/TFPJZ+SzIsvt//TxCyQprT7XhtC4oho4WEYsOCS3hmtfCe/QtQ8NTbooFU+S/6/+lG9WnLGCwnJ76iPoQDqYCJGm2vrvXZF9NCuQwRW5s7G0mA/u/DfJz993tZ3KZSXYj41c2j39wy9tsbG/Q/kkGOY1OFCwOIEAFd53PnADC0HH7gcJQ4N4+iH9SCW9n3nGhgfeghKsKxXW1ogcEIAQykOMTIwO29ylc0q9kwKXMrDL6HqL8GvKbhIAA/aCsiVIDs5sJLVQlD4+LkHIyq1/km3YDsqro9GuPORxp79Am1nHn5TZrfHfreSzr/ldNHmyB7sqsgudAajXgrkrgmCmUEFkJdZJz5g17i/Bkmqks2Ls/0NVukOXN0SscP18tAyurEb/st610i6FZKF4RdG97u9HD+fce7q7g0TKRQvlaBzjDZkzFCg25fleodd44qeKyfAYcZAwAJsh5kWX4Ft+iHAchjZRFCy0LkG4+6GNX/gB9oSgf7O6Va6PLeAvuPFLmuARPJ3rbUsITBJKgWaFq5/X6v+CesXvs1k9tIVhFhuIqdQcy/queHrL6ltk4WBjWu4h42brhvFHxQwX5FsllePUniLJJLDcC8of/5+eyUV1m1uAP1tHTQ4GHNewxakvt0sJM7Z7JXfs7OkpfhIbgdfUQUMeZXuKpNb4rUQaNlTlVttcLVhhpO+3CpVrrNyYotA1+DtYj/FxVxwYPP8Jp90NfbbpZ7dOQtpHOuvHkbyfMOGC223BoORWCJld1sJwCN2lP9E/PigRkhi1wssehP4k44r4g+yMLeYusKtJUPvxnWFF8jB6Kh+AO4sUGALaki5sUIIv7s55bON7d1rXcxQOSjyQ6IYLyA1NUsU8qav24csCQutZSCUCkp1fxg09Nd7/pSoQMW7lnkM4IF9HLTmv+jF7Izv3OL/q3kTmJ8UzCFP3LamzqQcbQ9skDjvSTGLrs7F4lzAtFMTs4SJ8Ivo5c7sKwtZMkHBPJJXqAn88ZAvNP+L//llXRPg9Z6bJQY4tD4Q+lMWpyC25CrJBd7L414d0bgzduqAwa2h+T5KEIMgB7W/uzWUdu/kJW8ckSLDjrJ5HTCMs5CTXgPG2WCNFAI8ZXsr52d96mZ+Kne/pGmbReKNZeomnkB9OLY9LQTxWisT4//IH8dclYJNZ+59SjCZRWD2GVNW5f/dApW4ViF//zhLU8ineR4Lm/wdGnD/+mijLP+dfFyLoPM1Zkn3E/CSoPrp5UNWyGh73ZrZbhhxHb/JiWdLyDEKX60ooPGoWQx/okKklynUxZ2mC/eVwuk44sEmXXvWT6z5eYQBP/+LN7fYKDbeadpRn6AWZfFuigQ6ViC601x6uutYvwrcMTt+BKVxUgAocupDd9Ot4sg3PS15t/aYL8fVpbdNGEOOLFYx289cH459dpOckXOoM8XQDvXOZaFHifeavkrlbHIXABWeIEOsIus8EC0XKriOO8tq9n8uO9MslM81queociqbywuJKU2lBAnySCywoBHV73XL8brWiM+JwAAA=" alt=""><h1>Review desk<small>Field expense claims · accounts team</small></h1><div class="who" id="who"></div></header>
+<header><img class="mark" src="data:image/webp;base64,UklGRrIFAABXRUJQVlA4IKYFAABQIgCdASrAAMAAPmEwlEckIyIhJzUIoIAMCWNu3V/FqF8l7ZjHfTPyj5r3ebwTy5aHPSz2V/E9JjzAP0//TLrL+Yv9Sf2397L0AegB/N+oA9Bby2PZJ/u3nDZqd2J/56u0305YAMvMd8eP1Rv/P3AE98uodMozxxph6ZRnjjTD0yjO/nqhQQe/1n0YipVALUkEVE2qrzVyVhKPBuC6LdqmmFC4lh1is55GBZ+J7vzIwerWL8kM0lOVxkwc1cy6UXk7/hctQAr3X8LUt8IJFYVlzKAHwCsIZuV8APd3rvzwcaNw9w52ohcAj4IZc89PlB0MFz746zlLHMa0PvUHbUtuRwcFw2ji2PfVXuNCl7BjPsIXLbG+XUOmUZkAAP7vKh/zy7KtEKP/TFPJZ+SzIsvt//TxCyQprT7XhtC4oho4WEYsOCS3hmtfCe/QtQ8NTbooFU+S/6/+lG9WnLGCwnJ76iPoQDqYCJGm2vrvXZF9NCuQwRW5s7G0mA/u/DfJz993tZ3KZSXYj41c2j39wy9tsbG/Q/kkGOY1OFCwOIEAFd53PnADC0HH7gcJQ4N4+iH9SCW9n3nGhgfeghKsKxXW1ogcEIAQykOMTIwO29ylc0q9kwKXMrDL6HqL8GvKbhIAA/aCsiVIDs5sJLVQlD4+LkHIyq1/km3YDsqro9GuPORxp79Am1nHn5TZrfHfreSzr/ldNHmyB7sqsgudAajXgrkrgmCmUEFkJdZJz5g17i/Bkmqks2Ls/0NVukOXN0SscP18tAyurEb/st610i6FZKF4RdG97u9HD+fce7q7g0TKRQvlaBzjDZkzFCg25fleodd44qeKyfAYcZAwAJsh5kWX4Ft+iHAchjZRFCy0LkG4+6GNX/gB9oSgf7O6Va6PLeAvuPFLmuARPJ3rbUsITBJKgWaFq5/X6v+CesXvs1k9tIVhFhuIqdQcy/queHrL6ltk4WBjWu4h42brhvFHxQwX5FsllePUniLJJLDcC8of/5+eyUV1m1uAP1tHTQ4GHNewxakvt0sJM7Z7JXfs7OkpfhIbgdfUQUMeZXuKpNb4rUQaNlTlVttcLVhhpO+3CpVrrNyYotA1+DtYj/FxVxwYPP8Jp90NfbbpZ7dOQtpHOuvHkbyfMOGC223BoORWCJld1sJwCN2lP9E/PigRkhi1wssehP4k44r4g+yMLeYusKtJUPvxnWFF8jB6Kh+AO4sUGALaki5sUIIv7s55bON7d1rXcxQOSjyQ6IYLyA1NUsU8qav24csCQutZSCUCkp1fxg09Nd7/pSoQMW7lnkM4IF9HLTmv+jF7Izv3OL/q3kTmJ8UzCFP3LamzqQcbQ9skDjvSTGLrs7F4lzAtFMTs4SJ8Ivo5c7sKwtZMkHBPJJXqAn88ZAvNP+L//llXRPg9Z6bJQY4tD4Q+lMWpyC25CrJBd7L414d0bgzduqAwa2h+T5KEIMgB7W/uzWUdu/kJW8ckSLDjrJ5HTCMs5CTXgPG2WCNFAI8ZXsr52d96mZ+Kne/pGmbReKNZeomnkB9OLY9LQTxWisT4//IH8dclYJNZ+59SjCZRWD2GVNW5f/dApW4ViF//zhLU8ineR4Lm/wdGnD/+mijLP+dfFyLoPM1Zkn3E/CSoPrp5UNWyGh73ZrZbhhxHb/JiWdLyDEKX60ooPGoWQx/okKklynUxZ2mC/eVwuk44sEmXXvWT6z5eYQBP/+LN7fYKDbeadpRn6AWZfFuigQ6ViC601x6uutYvwrcMTt+BKVxUgAocupDd9Ot4sg3PS15t/aYL8fVpbdNGEOOLFYx289cH459dpOckXOoM8XQDvXOZaFHifeavkrlbHIXABWeIEOsIus8EC0XKriOO8tq9n8uO9MslM81queociqbywuJKU2lBAnySCywoBHV73XL8brWiM+JwAAA=" alt=""><h1>Review Desk<small>Rely On · field expense claims</small></h1><div class="who" id="who"></div></header>
 <main id="app"></main>
 <div class="bar" id="bar" hidden></div>
 <script>
@@ -124,11 +324,13 @@ var ERRORS = {
   approved: 'This claim is already approved, so it cannot be changed here.',
   changed: 'Someone else finished a review of this claim while you were working. Your entries are kept on this computer: press "Load again" to see theirs.',
   rules: 'Some lines need attention (marked in red).',
+  need_reason: 'Write what the employee should correct: they will see it.',
   server: 'The server had a problem. Try again in a minute.',
   network: 'No answer from the server. Check the internet and try again.'
 };
 
 var code = '', me = null, claims = [], claim = null, dec = {}, problems = {}, busy = false, message = null, armed = false;
+var back = null; // the "send back to the employee" box: {text}
 var filter = { month: '', status: 'todo', q: '' };
 
 function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -201,26 +403,97 @@ function listHtml() {
   months.sort().reverse();
   var inMonth = claims.filter(function (c) { return !filter.month || c.month === filter.month; });
   var n = function (f) { return inMonth.filter(f).length; };
+  var total = inMonth.reduce(function (a, c) { return a + c.total; }, 0);
   var tabs = [['todo', 'To review', n(function (c) { return c.review !== 'Waiting for approval' && c.review !== 'Approved'; })],
     ['wait', 'Waiting for MD', n(function (c) { return c.review === 'Waiting for approval'; })],
     ['done', 'Approved', n(function (c) { return c.review === 'Approved'; })], ['all', 'All', inMonth.length]];
   var rows = shown().map(function (c) {
     var st = STATUS[c.review] || [c.review, 'sheet'];
-    return '<tr class="click" data-act="open" data-v="' + esc(c.reference) + '"><td><b>' + esc(c.name) + '</b><div class="small">' + esc(c.reference) + '</div></td>' +
+    return '<tr class="click" data-act="open" data-v="' + esc(c.reference) + '"><td><div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(c.name)) + '</span><div><b>' + esc(c.name) + '</b><div class="small">' + esc(c.reference) + '</div></div></div></td>' +
       '<td class="nowrap">' + esc(fmtMonth(c.month)) + '</td><td class="nowrap">' + esc(String(c.sentAt).slice(0, 10)) + (c.late ? ' <span class="tag late">Late</span>' : '') + '</td>' +
       '<td class="r nowrap">' + rs(c.total) + '</td><td class="r nowrap">' + (c.toBePaid === null ? '<span class="small">—</span>' : '<b>' + rs(c.toBePaid) + '</b>') + '</td>' +
       '<td>' + (c.over ? '<span class="tag bad">' + c.over + ' above Maps</span> ' : '') + (c.checks ? '<span class="small">' + c.checks + ' day(s) marked</span>' : '<span class="small">—</span>') + '</td>' +
       '<td><span class="tag ' + st[1] + '">' + esc(st[0]) + '</span>' + (c.reviewedBy ? '<div class="small">' + esc(c.reviewedBy) + '</div>' : '') + '</td></tr>';
   }).join('');
-  return '<div class="card"><div class="filters">' +
-    '<div><label for="f_month">Month</label><select id="f_month" data-filter="month"><option value="">All months</option>' +
+  var icons = { todo: '🗂️', wait: '⏳', done: '✅', all: '📊' };
+  var pay = inMonth.reduce(function (a, c) { return a + (c.toBePaid || 0); }, 0), over = n(function (c) { return c.over > 0; });
+  var todo = claims.filter(function (c) { return c.review !== 'Waiting for approval' && c.review !== 'Approved'; });
+  // the balance card, with the change against the month before
+  var shownMonth = filter.month || months[0], prevMonth = months[months.indexOf(shownMonth) + 1];
+  var sumOf = function (m) { return claims.filter(function (c) { return c.month === m; }).reduce(function (a, c) { return a + c.total; }, 0); };
+  var trend = '';
+  if (filter.month && prevMonth && sumOf(prevMonth)) {
+    var pct = Math.round((sumOf(shownMonth) - sumOf(prevMonth)) / sumOf(prevMonth) * 1000) / 10;
+    trend = '<span class="trend">' + (pct >= 0 ? '↗ +' : '↘ ') + pct + '% vs ' + esc(fmtMonth(prevMonth)) + '</span>';
+  }
+  var quick = [['next', ICON.next, 'Next claim', todo[0] ? todo[0].reference : ''], ['status', ICON.list, 'To review', 'todo'], ['refresh', ICON.refresh, 'Refresh', ''], ['print', ICON.print, 'Print list', '']];
+  // statistics: claimed and to be paid, month by month (last six months)
+  var ms = months.slice(0, 6).reverse(), series = ms.map(function (m) {
+    var cs = claims.filter(function (c) { return c.month === m; });
+    return { m: m, claimed: cs.reduce(function (a, c) { return a + c.total; }, 0), paid: cs.reduce(function (a, c) { return a + (c.toBePaid || 0); }, 0) };
+  });
+  // by employee
+  var people = {};
+  inMonth.forEach(function (c) { people[c.name] = (people[c.name] || 0) + c.total; });
+  var top = Object.keys(people).sort(function (a, b) { return people[b] - people[a]; }).slice(0, 6), most = top.length ? people[top[0]] || 1 : 1;
+  var widget = top.map(function (name, i) {
+    var ref = inMonth.filter(function (c) { return c.name === name; })[0].reference;
+    return '<button class="tc-row" data-act="open" data-v="' + esc(ref) + '"><span class="av" aria-hidden="true">' + esc(initials(name)) + '</span><span class="tc-name">' + esc(name) +
+      '<small>' + Math.round(people[name] / (total || 1) * 100) + '% of claimed</small></span><b>' + rs(people[name]) + '</b><i class="tc-bar"><i style="width:' + Math.max(3, Math.round(people[name] / most * 100)) + '%;animation-delay:' + (i * 70) + 'ms"></i></i></button>';
+  }).join('');
+  return '<div class="pagehead"><div><p class="eyebrow">Accounts · Review desk</p><h2>Expense claims</h2></div></div>' +
+    '<div class="kpis">' + tabs.map(function (t) { return '<button class="kpi ' + t[0] + (filter.status === t[0] ? ' on' : '') + '" data-act="status" data-v="' + t[0] + '"><span><b>' + t[2] + '</b>' + t[1] + (t[0] === 'all' ? ' claims' : '') + '</span><i aria-hidden="true">' + icons[t[0]] + '</i></button>'; }).join('') + '</div>' +
+    '<div class="dash"><div class="dash-a"><section class="balance"><p>Total claimed · ' + esc(filter.month ? fmtMonth(filter.month) : 'all months') + '</p><b class="big">' + rs(total) + '</b>' + trend +
+    '<div class="bal-chips"><span><b>' + rs(pay) + '</b>To be paid (checked)</span><span><b>' + inMonth.length + '</b>Claims</span><span><b>' + over + '</b>Km above Maps</span></div></section>' +
+    '<div class="card quick"><div class="ct">Quick links</div><div class="ql">' + quick.map(function (q) {
+      return '<button data-act="' + q[0] + '" data-v="' + esc(q[3]) + '"' + (q[0] === 'next' && !q[3] ? ' disabled' : '') + '><i>' + q[1] + '</i>' + q[2] + '</button>'; }).join('') + '</div></div></div>' +
+    '<div class="card statcard"><div class="ct"><span>Statistics<small class="sub">Claimed and to be paid, by month</small></span><span class="keys"><span><i class="k1"></i>Claimed</span><span><i class="k2"></i>To be paid</span></span></div>' + lineChart(series) + '</div></div>' +
+    '<div class="lower"><div class="card tablecard"><div class="th-row"><div class="ct">Claims history</div><div class="filters">' +
+    '<div><label for="f_month" class="vh">Month</label><select id="f_month" data-filter="month"><option value="">All months</option>' +
     months.map(function (m) { return '<option value="' + m + '"' + (m === filter.month ? ' selected' : '') + '>' + esc(fmtMonth(m)) + '</option>'; }).join('') + '</select></div>' +
-    '<div class="grow"><label for="f_q">Search</label><input type="search" id="f_q" data-filter="q" placeholder="Employee name or reference" value="' + esc(filter.q) + '"></div>' +
-    '<div><button class="btn ghost" data-act="refresh">↻ Refresh</button></div></div>' +
-    '<div class="counts">' + tabs.map(function (t) { return '<button data-act="status" data-v="' + t[0] + '" class="' + (filter.status === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + t[2] + '</button>'; }).join('') + '</div></div>' +
-    '<div class="card">' + (rows ? '<table><thead><tr><th>Employee</th><th>Month</th><th>Sent</th><th class="r">Claimed</th><th class="r">To be paid</th><th>Checks</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>'
-      : '<div class="empty">No claims here.</div>') + '</div>';
+    '<div class="grow"><label for="f_q" class="vh">Search</label><input type="search" id="f_q" data-filter="q" placeholder="🔍  Search name or reference" value="' + esc(filter.q) + '"></div></div></div>' +
+    (rows ? '<table><thead><tr><th>Employee</th><th>Month</th><th>Sent</th><th class="r">Claimed</th><th class="r">To be paid</th><th>Checks</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      : '<div class="empty"><b>Nothing here</b>No claims match this month and filter.</div>') + '</div>' +
+    '<div class="card people"><div class="ct">By employee<small>' + esc(filter.month ? fmtMonth(filter.month) : 'All') + '</small></div>' + (widget || '<div class="empty small">No claims yet.</div>') + '</div></div>';
 }
+/** A small two-line chart (SVG) of claimed and to-be-paid amounts per month. */
+function lineChart(series) {
+  if (!series.length) return '<div class="empty small">No claims yet.</div>';
+  var W = window.innerWidth < 600 ? 360 : 640, H = 230, L = 52, R = 14, T = 14, B = 30, max = 0;
+  series.forEach(function (s) { max = Math.max(max, s.claimed, s.paid); });
+  var step = Math.pow(10, Math.floor(Math.log10(max || 1))), top = Math.ceil((max || 1) * 1.1 / step) * step;
+  var x = function (i) { return series.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (series.length - 1); };
+  var y = function (v) { return T + (1 - v / top) * (H - T - B); };
+  var short = function (v) { return v >= 100000 ? '₹' + Math.round(v / 10000) / 10 + 'L' : v >= 1000 ? '₹' + Math.round(v / 100) / 10 + 'k' : '₹' + v; };
+  var grid = [0, 0.25, 0.5, 0.75, 1].map(function (f) { var v = top * f; return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="gl"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + short(v) + '</text>'; }).join('');
+  var path = function (key) {
+    var p = series.map(function (s, i) { return [x(i), y(s[key])]; }), d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 1; i < p.length; i++) { var a = p[i - 1], b = p[i], c = (b[0] - a[0]) / 2; d += ' C' + (a[0] + c) + ' ' + a[1] + ' ' + (b[0] - c) + ' ' + b[1] + ' ' + b[0] + ' ' + b[1]; }
+    return d;
+  };
+  if (series.length < 3) {   // too few months for a line: two bars per month
+    var gw = (W - L - R) / series.length, bw = Math.min(46, gw / 4);
+    var bars = series.map(function (s, i) {
+      var cx = L + gw * (i + 0.5), bar = function (v, dx, cls, what) { var h = Math.max(2, y(0) - y(v)); return '<rect class="' + cls + '" x="' + (cx + dx) + '" y="' + (y(0) - h) + '" width="' + bw + '" height="' + h + '" rx="8"><title>' + esc(fmtMonth(s.m)) + ' · ' + what + ' ' + rs(v) + '</title></rect><text class="bv" x="' + (cx + dx + bw / 2) + '" y="' + (y(0) - h - 7) + '" text-anchor="middle">' + short(v) + '</text>'; };
+      return bar(s.claimed, -bw - 4, 'b1', 'claimed') + bar(s.paid, 4, 'b2', 'to be paid') + '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(fmtMonth(s.m)) + '</text>';
+    }).join('');
+    return '<svg class="line" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Claimed and to be paid by month">' + grid + bars + '</svg>';
+  }
+  var area = series.length > 1 ? '<path class="area" d="' + path('claimed') + ' L' + x(series.length - 1) + ' ' + y(0) + ' L' + x(0) + ' ' + y(0) + 'Z"/>' : '';
+  var dots = series.map(function (s, i) { return '<circle class="d1" cx="' + x(i) + '" cy="' + y(s.claimed) + '" r="4.5"><title>' + esc(fmtMonth(s.m)) + ' · claimed ' + rs(s.claimed) + '</title></circle><circle class="d2" cx="' + x(i) + '" cy="' + y(s.paid) + '" r="4"><title>' + esc(fmtMonth(s.m)) + ' · to be paid ' + rs(s.paid) + '</title></circle>' +
+    '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(fmtMonth(s.m).split(' ')[0].slice(0, 3)) + '</text>'; }).join('');
+  return '<svg class="line" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Claimed and to be paid by month"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F62D8" stop-opacity=".18"/><stop offset="1" stop-color="#0F62D8" stop-opacity="0"/></linearGradient></defs>' +
+    grid + area + (series.length > 1 ? '<path class="l1" d="' + path('claimed') + '"/><path class="l2" d="' + path('paid') + '"/>' : '') + dots + '</svg>';
+}
+var ICON = (function () {
+  var p = {
+    next: '<path d="M5 12h14M13 6l6 6-6 6"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>', print: '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>'
+  }, o = {};
+  Object.keys(p).forEach(function (k) { o[k] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p[k] + '</svg>'; });
+  return o;
+})();
+function initials(name) { return String(name || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
 
 // ── one claim ───────────────────────────────────────────────────────────────────────────────────────────
 function draftKey() { return 'office.draft.' + claim.reference + '.' + (claim.reviewedAt || 'new'); }
@@ -324,13 +597,19 @@ function claimHtml() {
   var days = c.lines.filter(function (l) { return l.kind === 'day'; }), bills = c.lines.filter(function (l) { return l.kind === 'bill'; });
   var over = days.filter(function (l) { return l.over; }).length;
   return '<div class="print-only"><h2 style="margin:0">Expense claim review · ' + esc(e.name) + ' · ' + esc(fmtMonth(c.month)) + '</h2><div class="small">Printed from the review desk. Not yet approved: for the MD / director to sign.</div></div>' +
-    '<div class="card"><div class="head"><button class="btn ghost noprint" data-act="back">← All claims</button><h2>' + esc(e.name) + '</h2><span>' + esc(fmtMonth(c.month)) + '</span>' +
+    '<div class="card claimhead"><div class="headtop noprint"><button class="btn ghost" data-act="back">← All claims</button>' +
+    (readOnly() || back ? '' : '<button class="btn sendback" data-act="sendback">↩ Send back to employee</button>') + '</div>' +
+    '<div class="head"><span class="av big" aria-hidden="true">' + esc(initials(e.name)) + '</span><div><p class="eyebrow">' + esc(fmtMonth(c.month)) + ' · ' + esc(c.reference) + '</p><h2>' + esc(e.name) + '</h2></div>' +
     '<span class="tag ' + st[1] + '">' + esc(st[0]) + '</span>' + (c.late ? '<span class="tag late">Sent late</span>' : '') + '</div>' +
     '<div class="facts"><span><b>Designation</b> ' + esc(e.designation) + '</span><span><b>Head quarter</b> ' + esc(e.hq) + '</span><span><b>Grade</b> ' + esc(e.grade) + '</span>' +
     '<span><b>Reference</b> ' + esc(c.reference) + '</span><span><b>Sent</b> ' + esc(c.sentAt) + '</span>' +
     (c.reviewedAt ? '<span><b>Reviewed</b> ' + esc(c.reviewedAt) + ' by ' + esc(c.reviewedBy) + '</span>' : '') +
     (c.approvedAt ? '<span><b>Approved</b> ' + esc(c.approvedAt) + '</span>' : '') + '</div>' +
     '<div class="rates"><span>Per km ' + rs(r.perKm) + '</span><span>HQ / ex-station day ' + rs(r.hq) + '</span><span>Out-station day ' + rs(r.out) + '</span><span>Meeting day ' + rs(r.meeting) + '</span><span>Mobile up to ' + rs(r.mobile) + ' a month</span></div></div>' +
+    (back ? '<div class="card backbox noprint"><h3>Send this claim back to ' + esc(e.name) + '</h3>' +
+      '<p class="small">They can change the month and must send it again. It leaves this list until then' + (c.reviewedAt ? ', and the review done so far is dropped' : '') + '.</p>' +
+      '<label for="f_back">What should they correct? They will see this.</label><textarea id="f_back" maxlength="200" rows="3" placeholder="For example: 12 Nov, write every town you visited.">' + esc(back.text) + '</textarea>' +
+      '<div class="backacts"><button class="btn ghost" data-act="sendbackcancel">Cancel</button><button class="btn warn" data-act="sendbackgo"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Sending…' : 'Send back') + '</button></div></div>' : '') +
     (c.review === 'In review' ? '<div class="error noprint">The MD / director sent this claim back. Change what is needed and finish the review again.</div>' : '') +
     '<div class="card"><div class="tools">' + (readOnly() ? '<span class="small">Approved claims cannot be changed.</span>' :
       (over ? '<button class="btn ghost" data-act="allmaps">Pay Google Maps km on the ' + over + ' line(s) above the limit</button>' : '<span class="small">No trip is above Google Maps by more than the allowed margin.</span>') +
@@ -363,18 +642,40 @@ function updateLive() {
 
 function render() {
   var app = document.getElementById('app'), bar = document.getElementById('bar'), who = document.getElementById('who');
-  who.innerHTML = me ? esc(me.name) + ' <button data-act="logout">Sign out</button>' : '';
+  who.innerHTML = me ? '<span class="me"><span class="av" aria-hidden="true">' + esc(initials(me.name)) + '</span><span><b>' + esc(me.name) + '</b><small>Accounts team</small></span></span><button data-act="logout">Sign out</button>' : '';
   var msg = message ? '<div class="' + (message.bad ? 'error' : 'okmsg') + '">' + esc(message.text) + '</div>' : '';
   if (!me) {
     bar.hidden = true;
-    app.innerHTML = '<div class="card login"><h2>Review desk</h2><p class="small">For the accounts team. Open your own review desk link, or type the office code from it.</p>' + msg +
+    app.innerHTML = '<div class="card login"><h2>Review Desk</h2><p class="small">For the accounts team. Open your own review desk link, or type the office code from it.</p>' + msg +
       '<form data-form="login"><label for="f_code">Office code</label><input type="password" id="f_code" autocomplete="off" autocapitalize="characters"><p><button class="btn"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Opening…' : 'Open') + '</button></p></form></div>';
     return;
   }
-  if (!claim) { bar.hidden = true; app.innerHTML = msg + (busy && !claims.length ? '<div class="empty">Loading…</div>' : listHtml()); return; }
+  if (!claim) { bar.hidden = true; app.innerHTML = msg + (busy && !claims.length ? '<div class="empty">Loading…</div>' : listHtml()); labelCells(app); return; }
   app.innerHTML = msg + claimHtml();
+  labelCells(app);
   bar.hidden = false;
   updateLive();
+}
+
+/** Gives every cell the name of its column, so on a phone each row can be shown as a card of "label: value". */
+function labelCells(root) {
+  root.querySelectorAll('table').forEach(function (table) {
+    var names = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+      return th.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').trim(); // "Km ₹<br>claimed / pay" → "Km ₹ claimed / pay"
+    });
+    table.querySelectorAll('tbody tr').forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) {
+        if (!names[i]) return;
+        td.setAttribute('data-label', names[i]);
+        if (!td.firstChild) return;
+        // nothing to read or fill in (a rest day's empty trip): no line for it on a phone
+        if (!td.textContent.trim() && !td.querySelector('input, a, button, [data-why], [data-fare]')) { td.classList.add('blank'); return; }
+        var v = document.createElement('div'); v.className = 'v'; // one box for the value, so its lines stay together beside the label
+        while (td.firstChild) v.appendChild(td.firstChild);
+        td.appendChild(v);
+      });
+    });
+  });
 }
 
 // ── what the buttons do ─────────────────────────────────────────────────────────────────────────────────
@@ -405,18 +706,33 @@ function finish() {
   });
 }
 
+/** Sends the claim back to the employee with the reason they will see; it leaves the list until they send it again. */
+function sendBack() {
+  if (!String(back.text).trim()) { message = { bad: true, text: ERRORS.need_reason }; render(); var f = document.getElementById('f_back'); if (f) f.focus(); return; }
+  var name = claim.employee.name, key = draftKey();
+  ask('office_sendBack', [code, claim.reference, back.text], function (res) {
+    store(key, null);
+    claims = res.claims; claim = null; back = null;
+    message = { text: 'Sent back to ' + name + '. They will see your reason; the claim comes back to this list when they send it again.' };
+    window.scrollTo(0, 0);
+  });
+}
+
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest('[data-act]');
   if (!b) return;
   var act = b.getAttribute('data-act'), v = b.getAttribute('data-v');
   if (act !== 'finish' && armed) { armed = false; }
-  if (act === 'open') { message = null; openClaim(v); }
-  else if (act === 'back') { claim = null; message = null; render(); }
+  if (act === 'open' || (act === 'next' && v)) { message = null; back = null; openClaim(v); }
+  else if (act === 'back') { claim = null; back = null; message = null; render(); }
   else if (act === 'refresh') refresh();
   else if (act === 'status') { filter.status = v; render(); }
   else if (act === 'logout') { store('office.code', null); code = ''; me = null; claims = []; claim = null; message = null; render(); }
   else if (act === 'print') window.print();
   else if (act === 'finish') finish();
+  else if (act === 'sendback') { back = { text: '' }; render(); var f = document.getElementById('f_back'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }
+  else if (act === 'sendbackcancel') { back = null; render(); }
+  else if (act === 'sendbackgo') sendBack();
   else if (act === 'maps') { payMaps(claim.lines.filter(function (l) { return l.id === v; })[0]); keepDraft(); render(); }
   else if (act === 'allmaps') { claim.lines.forEach(function (l) { if (l.over && l.mapsKm !== null) payMaps(l); }); keepDraft(); render(); }
   else if (act === 'reset') {
@@ -426,6 +742,7 @@ document.addEventListener('click', function (ev) {
 });
 document.addEventListener('input', function (ev) {
   var el = ev.target;
+  if (el.id === 'f_back' && back) { back.text = el.value; return; }
   if (el.hasAttribute('data-filter')) { filter[el.getAttribute('data-filter')] = el.value; if (el.tagName === 'SELECT') render(); else { var at = el.selectionStart; render(); var q = document.getElementById('f_q'); q.focus(); q.setSelectionRange(at, at); } return; }
   var id = el.getAttribute('data-line');
   if (!id || !dec[id]) return;
