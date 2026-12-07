@@ -390,6 +390,9 @@
 .progress .fillbar{display:block;height:4px;border-radius:4px;background:var(--line,#E4E8F0);margin-top:4px;max-width:120px;overflow:hidden}
 .progress .fillbar i{display:block;height:100%;background:var(--brand,#0F62D8)}
 .progress{margin-bottom:16px}
+.unlocks{margin-bottom:16px}.ureq{display:grid;grid-template-columns:minmax(160px,1fr) 2fr auto;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line,#E4E8F0)}
+.ureq .note{margin-top:4px}.uacts{display:flex;gap:8px}.urefuse textarea{width:100%}.udone{border-top:1px solid var(--line,#E4E8F0);padding-top:10px;display:grid;gap:4px}
+@media (max-width:700px){.ureq{grid-template-columns:1fr}}
 .progressnote{border-left:4px solid #E0A100;background:#FFF9E8}
 </style>
 </head>
@@ -412,11 +415,14 @@ var ERRORS = {
   not_allowed: 'Your desk link does not allow this. Approving is for the MD; changing amounts is for the accounts team.',
   not_reviewed: 'This claim is not reviewed by the accounts team yet, so it cannot be approved.',
   now_sent: 'The employee has just sent this month. Refresh: it is now under "To review".',
+  decided: 'Someone already answered this request. Refresh to see it.',
   server: 'The server had a problem. Try again in a minute.',
   network: 'No answer from the server. Check the internet and try again.'
 };
 
 var progress = []; // months employees are still filling (not sent)
+var unlocks = [];  // requests to open locked days: waiting first, then the last ones answered
+var refusing = null; // {id, text}: the note box of a refusal
 var code = '', me = null, claims = [], claim = null, dec = {}, problems = {}, busy = false, message = null, armed = false;
 var back = null; // the "send back to the employee" box: {text}
 var mdBack = null; // the MD's "send back to accounts" box: {text}
@@ -466,7 +472,7 @@ function login(c) {
   if (code.length < 10) { message = { bad: true, text: 'Type the office code from your review desk link (12 letters and numbers).' }; render(); return; }
   ask('office_login', [code], function (res) {
     store('office.code', code);
-    me = res.me; claims = res.claims; progress = res.progress || [];
+    me = res.me; claims = res.claims; progress = res.progress || []; unlocks = res.unlocks || [];
     if (isMD()) filter.status = 'wait';
     if (!filter.month) filter.month = defaultMonth();
   });
@@ -475,7 +481,7 @@ function defaultMonth() {
   var open = claims.filter(function (c) { return c.review !== 'Approved'; });
   return (open[0] || claims[0] || {}).month || '';
 }
-function refresh() { ask('office_login', [code], function (res) { me = res.me; claims = res.claims; progress = res.progress || []; }); }
+function refresh() { ask('office_login', [code], function (res) { me = res.me; claims = res.claims; progress = res.progress || []; unlocks = res.unlocks || []; }); }
 
 // ── the list of claims ──────────────────────────────────────────────────────────────────────────────────
 function shown() {
@@ -541,7 +547,7 @@ function listHtml() {
     '<div class="card quick"><div class="ct">Quick links</div><div class="ql">' + quick.map(function (q) {
       return '<button data-act="' + q[0] + '" data-v="' + esc(q[3]) + '"' + (q[0] === 'next' && !q[3] ? ' disabled' : '') + '><i>' + q[1] + '</i>' + q[2] + '</button>'; }).join('') + '</div></div></div>' +
     '<div class="card statcard"><div class="ct"><span>Statistics<small class="sub">Claimed and to be paid, by month</small></span><span class="keys"><span><i class="k1"></i>Claimed</span><span><i class="k2"></i>To be paid</span></span></div>' + lineChart(series) + '</div></div>' +
-    progressHtml() +
+    unlocksHtml() + progressHtml() +
     '<div class="lower"><div class="card tablecard"><div class="th-row"><div class="ct">Claims history</div><div class="filters">' +
     '<div><label for="f_month" class="vh">Month</label><select id="f_month" data-filter="month"><option value="">All months</option>' +
     months.map(function (m) { return '<option value="' + m + '"' + (m === filter.month ? ' selected' : '') + '>' + esc(fmtMonth(m)) + '</option>'; }).join('') + '</select></div>' +
@@ -550,6 +556,32 @@ function listHtml() {
       : '<div class="empty"><b>Nothing here</b>No claims match this month and filter.</div>') + '</div>' +
     '<div class="card people"><div class="ct">By employee<small>' + esc(filter.month ? fmtMonth(filter.month) : 'All') + '</small></div>' + (widget || '<div class="empty small">No claims yet.</div>') + '</div></div>';
 }
+/** Requests from employees to open days locked after 7 days. Accounts or MD answer; approved days open for 24 hours. */
+function unlocksHtml() {
+  var waiting = unlocks.filter(function (u) { return u.status === 'Waiting'; }), done = unlocks.filter(function (u) { return u.status !== 'Waiting'; }).slice(0, 5);
+  if (!waiting.length && !done.length) return '';
+  var days = function (u) { return u.days.map(function (d) { return fmtDate(d); }).join(', '); };
+  return '<div class="card tablecard unlocks"><div class="th-row"><div class="ct">Unlock requests' + (waiting.length ? ' <span class="tag bad">' + waiting.length + ' waiting</span>' : '') +
+    '<small class="sub">Days are locked 7 days after their date. Approved days open for 24 hours.</small></div></div>' +
+    waiting.map(function (u) {
+      var r = refusing && refusing.id === u.id;
+      return '<div class="ureq"><div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(u.name)) + '</span><div><b>' + esc(u.name) + '</b><div class="small">' + esc(fmtMonth(u.month)) + ' · asked ' + esc(String(u.askedAt).slice(0, 16)) + '</div></div></div>' +
+        '<div class="udays"><b>' + u.days.length + ' day(s):</b> ' + esc(days(u)) + '<div class="note">“' + esc(u.reason) + '”</div></div>' +
+        (r ? '<div class="urefuse"><label for="f_refuse">Why refused? The employee sees this.</label><textarea id="f_refuse" rows="2" maxlength="200">' + esc(refusing.text) + '</textarea>' +
+          '<div class="backacts"><button class="btn ghost" data-act="refusecancel">Cancel</button><button class="btn warn" data-act="refusego" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Refuse</button></div></div>'
+          : '<div class="uacts"><button class="btn ghost" data-act="refuse" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Refuse</button><button class="btn ok" data-act="unlockok" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Unlock for 24 h</button></div>') + '</div>';
+    }).join('') +
+    (done.length ? '<div class="udone small">' + done.map(function (u) {
+      return '<div>' + (u.status === 'Approved' ? '🔓' : '✖') + ' <b>' + esc(u.name) + '</b> · ' + esc(days(u)) + ' · ' + esc(u.status) + ' by ' + esc(u.by) + (u.note ? ' · “' + esc(u.note) + '”' : '') + (u.status === 'Approved' ? ' · open until ' + esc(String(u.openUntil).slice(0, 16)) : '') + '</div>';
+    }).join('') + '</div>' : '') + '</div>';
+}
+function decideUnlock(id, approve, note) {
+  ask('office_decideUnlock', [code, id, approve, note || ''], function (res) {
+    unlocks = res.unlocks; refusing = null;
+    message = { text: approve ? 'Unlocked for 24 hours. The employee can fill those days now.' : 'Refused. The employee sees your note.' };
+  });
+}
+
 /** Months employees are still filling: to watch before they send. */
 function progressHtml() {
   var list = progress; // every open month, whatever month the claims below show
@@ -732,7 +764,7 @@ function claimHtml() {
     (c.inProgress ? '<div class="card progressnote noprint"><b>Still being filled · not sent yet.</b> You see what ' + esc(e.name) + ' has saved so far' + (c.lines.length ? '' : ' (nothing yet)') + '. Nothing can be decided here: when they send the month it appears under <b>To review</b>, and after your review it goes to the MD.</div>' : '') +
     (isMD() && !c.inProgress ? mdBoxHtml() : '') +
     '<div class="card"><div class="tools">' + (readOnly() ? '<span class="small">' + (c.inProgress ? 'View only while the employee is still filling the month.' : c.review === 'Approved' ? 'Approved' + (c.approvedBy ? ' by ' + esc(c.approvedBy) : '') + '. It cannot be changed.' : 'The amounts are decided by the accounts team. You can approve, or send it back to them with a note.') + '</span>' :
-      (over ? '<button class="btn ghost" data-act="allmaps">Pay Google Maps km on the ' + over + ' line(s) above the limit</button>' : '<span class="small">No trip is above Google Maps by more than the allowed margin.</span>') +
+      (over ? '<button class="btn ghost" data-act="allmaps">Pay Google Maps km on the ' + over + ' line(s) above the limit</button>' : '<span class="small">No trip is above Google Maps.</span>') +
       '<button class="btn ghost" data-act="reset">Back to what was claimed</button>') + '</div>' +
     '<table class="lines"><thead><tr><th>Date</th><th>Trip, note and checks</th><th class="r">Km claimed</th><th class="r">Maps km</th><th class="r">Km to pay</th><th class="r">Km ₹<br>claimed / pay</th><th class="r">Allowance ₹<br>claimed / pay</th><th>Office reason</th></tr></thead><tbody>' +
     days.map(dayRow).join('') + '</tbody></table></div>' +
@@ -874,7 +906,7 @@ function renderRoute() {
     '<div class="rp-map">' + map + '</div>' +
     '<div class="rp-cmp"><div><span>Claimed</span><b>' + l.km + ' km</b></div><div><span>Google Maps</span><b class="' + (l.over ? 'over' : '') + '">' + (l.mapsKm === null ? '—' : l.mapsKm + ' km') + '</b></div>' +
     '<div><span>Difference</span><b class="' + (l.over ? 'over' : '') + '">' + (l.mapsKm === null ? '—' : (l.km - l.mapsKm > 0 ? '+' : '') + Math.round((l.km - l.mapsKm) * 10) / 10 + ' km') + '</b></div></div>' +
-    (l.over ? '<p class="rp-note">Above the allowed margin (15% + 10 km). If a pin is in the wrong town, Maps picked another place with the same name: type the right one-way km in <b>Routes › Office km</b> in the sheet.</p>' : '') +
+    (l.over ? '<p class="rp-note">Above the Google Maps road distance (no margin is allowed). If a pin is in the wrong town, Maps picked another place with the same name: type the right one-way km in <b>Routes › Office km</b> in the sheet.</p>' : '') +
     '<ol class="rp-legs">' + legs + '</ol>' +
     '<div class="rp-acts">' + (canPay ? '<button class="btn" data-act="routepay">Pay Maps km (' + Math.ceil(l.mapsKm) + ')</button>' : '') +
     (l.mapsLink ? '<a class="btn ghost" href="' + esc(l.mapsLink) + '" target="_blank" rel="noopener">Open in Google Maps ↗</a>' : '') + '</div></aside>';
@@ -963,6 +995,10 @@ document.addEventListener('click', function (ev) {
   var act = b.getAttribute('data-act'), v = b.getAttribute('data-v');
   if (act !== 'finish' && act !== 'approve' && armed) { armed = false; }
   if (act === 'route') { openRoute(v); return; }
+  if (act === 'unlockok') { decideUnlock(v, true); return; }
+  if (act === 'refuse') { refusing = { id: v, text: '' }; render(); var rf = document.getElementById('f_refuse'); if (rf) rf.focus(); return; }
+  if (act === 'refusecancel') { refusing = null; render(); return; }
+  if (act === 'refusego') { if (!refusing.text.trim()) { message = { bad: true, text: 'Write why it is refused: the employee sees it.' }; render(); return; } decideUnlock(v, false, refusing.text); return; }
   if (act === 'openprog') { if (busy) return; message = null; back = null; mdBack = null; opening = 'Not sent yet'; openProgress(v, b.getAttribute('data-m')); return; }
   if (act === 'routeclose') { closeRoute(); return; }
   if (act === 'routepay') { var rl = claim.lines.filter(function (x) { return x.id === routeOf.id; })[0]; payMaps(rl); keepDraft(); render(); renderRoute(); return; }
@@ -991,6 +1027,7 @@ document.addEventListener('input', function (ev) {
   var el = ev.target;
   if (el.id === 'f_back' && back) { back.text = el.value; return; }
   if (el.id === 'f_mdback' && mdBack) { mdBack.text = el.value; return; }
+  if (el.id === 'f_refuse' && refusing) { refusing.text = el.value; return; }
   if (el.hasAttribute('data-filter')) { filter[el.getAttribute('data-filter')] = el.value; if (el.tagName === 'SELECT') render(); else { var at = el.selectionStart; render(); var q = document.getElementById('f_q'); q.focus(); q.setSelectionRange(at, at); } return; }
   var id = el.getAttribute('data-line');
   if (!id || !dec[id]) return;
