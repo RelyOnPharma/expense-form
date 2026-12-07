@@ -386,6 +386,11 @@
     .legs-tip { display:none !important; }
   }
   @media print { .route-panel, .legs-tip { display:none !important; } }
+.mdbox{border-left:4px solid var(--brand,#0F62D8)}.mdbox h3{margin:0 0 6px}.mdbox textarea{width:100%;margin-top:6px}
+.progress .fillbar{display:block;height:4px;border-radius:4px;background:var(--line,#E4E8F0);margin-top:4px;max-width:120px;overflow:hidden}
+.progress .fillbar i{display:block;height:100%;background:var(--brand,#0F62D8)}
+.progress{margin-bottom:16px}
+.progressnote{border-left:4px solid #E0A100;background:#FFF9E8}
 </style>
 </head>
 <body>
@@ -395,7 +400,7 @@
 <div id="route" class="route-panel" hidden></div>
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbwUG2FQkIE6V0KhIDyUraaDW6d9pL2f8FoKvY7ZHFKrgOLKSi1uHk7mqMYDL304eJM/exec';
-var STATUS = { '': ['New', 'new'], 'In review': ['Sent back by MD', 'bad'], 'Waiting for approval': ['Reviewed · waiting for MD', 'wait'], 'Approved': ['Approved', 'done'] };
+var STATUS = { 'Filling': ['Still filling · not sent', 'sheet'], '': ['New', 'new'], 'In review': ['Sent back by MD', 'bad'], 'Waiting for approval': ['Reviewed · waiting for MD', 'wait'], 'Approved': ['Approved', 'done'] };
 var ERRORS = {
   bad_code: 'This office code is not known or is switched off. Ask the sheet owner for your review desk link.',
   not_found: 'This claim is no longer in the Sent list (it may have been reopened for the employee). Go back to the list.',
@@ -403,13 +408,19 @@ var ERRORS = {
   approved: 'This claim is already approved, so it cannot be changed here.',
   changed: 'Someone else finished a review of this claim while you were working. Your entries are kept on this computer: press "Load again" to see theirs.',
   rules: 'Some lines need attention (marked in red).',
-  need_reason: 'Write what the employee should correct: they will see it.',
+  need_reason: 'Write the reason: the person it goes back to will see it.',
+  not_allowed: 'Your desk link does not allow this. Approving is for the MD; changing amounts is for the accounts team.',
+  not_reviewed: 'This claim is not reviewed by the accounts team yet, so it cannot be approved.',
+  now_sent: 'The employee has just sent this month. Refresh: it is now under "To review".',
   server: 'The server had a problem. Try again in a minute.',
   network: 'No answer from the server. Check the internet and try again.'
 };
 
+var progress = []; // months employees are still filling (not sent)
 var code = '', me = null, claims = [], claim = null, dec = {}, problems = {}, busy = false, message = null, armed = false;
 var back = null; // the "send back to the employee" box: {text}
+var mdBack = null; // the MD's "send back to accounts" box: {text}
+function isMD() { return !!(me && me.role === 'md'); }
 var opening = null; // the reference of the claim being opened, to show its outline while it loads
 var filter = { month: '', status: 'todo', q: '' };
 
@@ -455,7 +466,8 @@ function login(c) {
   if (code.length < 10) { message = { bad: true, text: 'Type the office code from your review desk link (12 letters and numbers).' }; render(); return; }
   ask('office_login', [code], function (res) {
     store('office.code', code);
-    me = res.me; claims = res.claims;
+    me = res.me; claims = res.claims; progress = res.progress || [];
+    if (isMD()) filter.status = 'wait';
     if (!filter.month) filter.month = defaultMonth();
   });
 }
@@ -463,7 +475,7 @@ function defaultMonth() {
   var open = claims.filter(function (c) { return c.review !== 'Approved'; });
   return (open[0] || claims[0] || {}).month || '';
 }
-function refresh() { ask('office_login', [code], function (res) { me = res.me; claims = res.claims; }); }
+function refresh() { ask('office_login', [code], function (res) { me = res.me; claims = res.claims; progress = res.progress || []; }); }
 
 // ── the list of claims ──────────────────────────────────────────────────────────────────────────────────
 function shown() {
@@ -492,7 +504,7 @@ function listHtml() {
     return '<tr class="click" data-act="open" data-v="' + esc(c.reference) + '"><td><div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(c.name)) + '</span><div><b>' + esc(c.name) + '</b><div class="small">' + esc(c.reference) + '</div></div></div></td>' +
       '<td class="nowrap">' + esc(fmtMonth(c.month)) + '</td><td class="nowrap">' + esc(String(c.sentAt).slice(0, 10)) + (c.late ? ' <span class="tag late">Late</span>' : '') + '</td>' +
       '<td class="r nowrap">' + rs(c.total) + '</td><td class="r nowrap">' + (c.toBePaid === null ? '<span class="small">—</span>' : '<b>' + rs(c.toBePaid) + '</b>') + '</td>' +
-      '<td>' + (c.over ? '<span class="tag bad">' + c.over + ' above Maps</span> ' : '') + (c.checks ? '<span class="small">' + c.checks + ' day(s) marked</span>' : '<span class="small">—</span>') + '</td>' +
+      '<td>' + (c.over ? '<span class="tag bad">' + c.over + ' above Maps</span> ' : '') + (c.dupes ? '<span class="tag bad">' + c.dupes + ' bill(s) look repeated</span> ' : '') + (c.checks ? '<span class="small">' + c.checks + ' day(s) marked</span>' : '<span class="small">—</span>') + '</td>' +
       '<td><span class="tag ' + st[1] + '">' + esc(st[0]) + '</span>' + (c.reviewedBy ? '<div class="small">' + esc(c.reviewedBy) + '</div>' : '') + '</td></tr>';
   }).join('');
   var icons = { todo: '🗂️', wait: '⏳', done: '✅', all: '📊' };
@@ -506,7 +518,8 @@ function listHtml() {
     var pct = Math.round((sumOf(shownMonth) - sumOf(prevMonth)) / sumOf(prevMonth) * 1000) / 10;
     trend = '<span class="trend">' + (pct >= 0 ? '↗ +' : '↘ ') + pct + '% vs ' + esc(fmtMonth(prevMonth)) + '</span>';
   }
-  var quick = [['next', ICON.next, 'Next claim', todo[0] ? todo[0].reference : ''], ['status', ICON.list, 'To review', 'todo'], ['refresh', ICON.refresh, 'Refresh', ''], ['print', ICON.print, 'Print list', '']];
+  if (isMD()) todo = claims.filter(function (c) { return c.review === 'Waiting for approval'; });
+  var quick = [['next', ICON.next, isMD() ? 'Next to approve' : 'Next claim', todo[0] ? todo[0].reference : ''], ['status', ICON.list, isMD() ? 'To approve' : 'To review', isMD() ? 'wait' : 'todo'], ['refresh', ICON.refresh, 'Refresh', ''], ['print', ICON.print, 'Print list', '']];
   // statistics: claimed and to be paid, month by month (last six months)
   var ms = months.slice(0, 6).reverse(), series = ms.map(function (m) {
     var cs = claims.filter(function (c) { return c.month === m; });
@@ -521,13 +534,14 @@ function listHtml() {
     return '<button class="tc-row" data-act="open" data-v="' + esc(ref) + '"><span class="av" aria-hidden="true">' + esc(initials(name)) + '</span><span class="tc-name">' + esc(name) +
       '<small>' + Math.round(people[name] / (total || 1) * 100) + '% of claimed</small></span><b>' + rs(people[name]) + '</b><i class="tc-bar"><i style="width:' + Math.max(3, Math.round(people[name] / most * 100)) + '%;animation-delay:' + (i * 70) + 'ms"></i></i></button>';
   }).join('');
-  return '<div class="pagehead"><div><p class="eyebrow">Accounts · Review desk</p><h2>Expense claims</h2></div></div>' +
+  return '<div class="pagehead"><div><p class="eyebrow">' + (isMD() ? 'MD · Approvals' : 'Accounts · Review desk') + '</p><h2>Expense claims</h2></div></div>' +
     '<div class="kpis">' + tabs.map(function (t) { return '<button class="kpi ' + t[0] + (filter.status === t[0] ? ' on' : '') + '" data-act="status" data-v="' + t[0] + '"><span><b>' + t[2] + '</b>' + t[1] + (t[0] === 'all' ? ' claims' : '') + '</span><i aria-hidden="true">' + icons[t[0]] + '</i></button>'; }).join('') + '</div>' +
     '<div class="dash"><div class="dash-a"><section class="balance"><p>Total claimed · ' + esc(filter.month ? fmtMonth(filter.month) : 'all months') + '</p><b class="big">' + rs(total) + '</b>' + trend +
     '<div class="bal-chips"><span><b>' + rs(pay) + '</b>To be paid (checked)</span><span><b>' + inMonth.length + '</b>Claims</span><span><b>' + over + '</b>Km above Maps</span></div></section>' +
     '<div class="card quick"><div class="ct">Quick links</div><div class="ql">' + quick.map(function (q) {
       return '<button data-act="' + q[0] + '" data-v="' + esc(q[3]) + '"' + (q[0] === 'next' && !q[3] ? ' disabled' : '') + '><i>' + q[1] + '</i>' + q[2] + '</button>'; }).join('') + '</div></div></div>' +
     '<div class="card statcard"><div class="ct"><span>Statistics<small class="sub">Claimed and to be paid, by month</small></span><span class="keys"><span><i class="k1"></i>Claimed</span><span><i class="k2"></i>To be paid</span></span></div>' + lineChart(series) + '</div></div>' +
+    progressHtml() +
     '<div class="lower"><div class="card tablecard"><div class="th-row"><div class="ct">Claims history</div><div class="filters">' +
     '<div><label for="f_month" class="vh">Month</label><select id="f_month" data-filter="month"><option value="">All months</option>' +
     months.map(function (m) { return '<option value="' + m + '"' + (m === filter.month ? ' selected' : '') + '>' + esc(fmtMonth(m)) + '</option>'; }).join('') + '</select></div>' +
@@ -536,6 +550,31 @@ function listHtml() {
       : '<div class="empty"><b>Nothing here</b>No claims match this month and filter.</div>') + '</div>' +
     '<div class="card people"><div class="ct">By employee<small>' + esc(filter.month ? fmtMonth(filter.month) : 'All') + '</small></div>' + (widget || '<div class="empty small">No claims yet.</div>') + '</div></div>';
 }
+/** Months employees are still filling: to watch before they send. */
+function progressHtml() {
+  var list = progress; // every open month, whatever month the claims below show
+  if (!list.length) return '';
+  return '<div class="card tablecard progress"><div class="th-row"><div class="ct">Still filling<small class="sub">Not sent yet: you can look, and review once they send it</small></div></div>' +
+    '<table><thead><tr><th>Employee</th><th>Month</th><th>Days filled</th><th>Last saved</th><th class="r">Claimed so far</th><th>Checks</th><th></th></tr></thead><tbody>' +
+    list.map(function (p) {
+      return '<tr class="click" data-act="openprog" data-v="' + esc(p.key) + '" data-m="' + esc(p.month) + '"><td><div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(p.name)) + '</span><div><b>' + esc(p.name) + '</b>' +
+        (p.sentBack ? '<div class="small">Sent back: ' + esc(p.sentBack) + '</div>' : '') + '</div></div></td>' +
+        '<td class="nowrap">' + esc(fmtMonth(p.month)) + '</td>' +
+        '<td class="nowrap"><b>' + p.days + '</b> of ' + p.upTo + (p.upTo < p.monthDays ? ' so far' : '') + '<i class="fillbar"><i style="width:' + Math.min(100, Math.round(p.days / (p.upTo || 1) * 100)) + '%"></i></i></td>' +
+        '<td class="nowrap small">' + esc(String(p.lastSaved).slice(0, 16)) + '</td>' +
+        '<td class="r nowrap">' + rs(p.claimed) + '<div class="small">' + p.km + ' km · ' + p.bills + ' bill(s)</div></td>' +
+        '<td>' + (p.over ? '<span class="tag bad">' + p.over + ' above Maps</span> ' : '') + (p.checks ? '<span class="small">' + p.checks + ' day(s) marked</span>' : '<span class="small">—</span>') + '</td>' +
+        '<td><span class="tag sheet">👁 View</span></td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+function openProgress(key, month) {
+  ask('office_progressClaim', [code, key, month], function (res) {
+    claim = res.claim; problems = {}; armed = false; dec = {};
+    claim.lines.forEach(function (l) { dec[l.id] = { km: l.kind === 'day' ? l.km : '', allow: l.kind === 'day' ? l.allowance : '', bill: l.kind === 'bill' ? l.bill : '', reason: '' }; });
+    window.scrollTo(0, 0);
+  });
+}
+
 /** A small two-line chart (SVG) of claimed and to-be-paid amounts per month. */
 function lineChart(series) {
   if (!series.length) return '<div class="empty small">No claims yet.</div>';
@@ -595,7 +634,7 @@ function openClaim(ref) {
     window.scrollTo(0, 0);
   });
 }
-function readOnly() { return claim.review === 'Approved'; }
+function readOnly() { return claim.review === 'Approved' || isMD() || !!claim.inProgress; }
 function fareOf(l, d) { var km = num(d.km); return km === l.km ? l.fare : Math.round(km * claim.rate.perKm); }
 function lineMoney(l) {
   var d = dec[l.id];
@@ -667,7 +706,7 @@ function billRow(l) {
   return '<tr data-row="' + esc(l.id) + '" class="' + (p.length && problems[l.id] ? 'problem' : isCut(l) ? 'cut' : '') + '">' +
     '<td class="nowrap"><b>' + esc(fmtDate(l.date)) + '</b></td>' +
     '<td><span class="route">' + esc(l.item) + '</span>' + (l.photo ? ' <a class="noprint" href="' + esc(l.photo) + '" target="_blank" rel="noopener">Bill photo ↗</a>' : '') +
-    (l.note ? '<div class="note">“' + esc(l.note) + '”</div>' : '') + '</td>' +
+    (l.note ? '<div class="note">“' + esc(l.note) + '”</div>' : '') + (l.checks && l.checks.length ? '<div class="flag">⚠ ' + esc(l.checks.join(' · ')) + '</div>' : '') + '</td>' +
     '<td class="r nowrap">' + rs(l.asked) + '</td><td class="r nowrap">' + rs(l.bill) + '</td>' +
     '<td class="r">' + input(l.id, 'bill', d.bill, 'type="number" min="0" step="any"') + '</td>' +
     '<td>' + input(l.id, 'reason', d.reason, 'type="text" maxlength="200" placeholder="Office reason"') + '<span class="why" data-why="' + esc(l.id) + '">' + esc(p.join('; ')) + '</span></td></tr>';
@@ -682,16 +721,17 @@ function claimHtml() {
     '<div class="head"><span class="av big" aria-hidden="true">' + esc(initials(e.name)) + '</span><div><p class="eyebrow">' + esc(fmtMonth(c.month)) + ' · ' + esc(c.reference) + '</p><h2>' + esc(e.name) + '</h2></div>' +
     '<span class="tag ' + st[1] + '">' + esc(st[0]) + '</span>' + (c.late ? '<span class="tag late">Sent late</span>' : '') + '</div>' +
     '<div class="facts"><span><b>Designation</b> ' + esc(e.designation) + '</span><span><b>Head quarter</b> ' + esc(e.hq) + '</span><span><b>Grade</b> ' + esc(e.grade) + '</span>' +
-    '<span><b>Reference</b> ' + esc(c.reference) + '</span><span><b>Sent</b> ' + esc(c.sentAt) + '</span>' +
-    (c.reviewedAt ? '<span><b>Reviewed</b> ' + esc(c.reviewedAt) + ' by ' + esc(c.reviewedBy) + '</span>' : '') +
+    (c.inProgress ? '' : '<span><b>Reference</b> ' + esc(c.reference) + '</span><span><b>Sent</b> ' + esc(c.sentAt) + '</span>') + (c.reviewedAt ? '<span><b>Reviewed</b> ' + esc(c.reviewedAt) + ' by ' + esc(c.reviewedBy) + '</span>' : '') +
     (c.approvedAt ? '<span><b>Approved</b> ' + esc(c.approvedAt) + '</span>' : '') + '</div>' +
     '<div class="rates"><span>Per km ' + rs(r.perKm) + '</span><span>HQ / ex-station day ' + rs(r.hq) + '</span><span>Out-station day ' + rs(r.out) + '</span><span>Meeting day ' + rs(r.meeting) + '</span><span>Mobile up to ' + rs(r.mobile) + ' a month</span></div></div>' +
     (back ? '<div class="card backbox noprint"><h3>Send this claim back to ' + esc(e.name) + '</h3>' +
       '<p class="small">They can change the month and must send it again. It leaves this list until then' + (c.reviewedAt ? ', and the review done so far is dropped' : '') + '.</p>' +
       '<label for="f_back">What should they correct? They will see this.</label><textarea id="f_back" maxlength="200" rows="3" placeholder="For example: 12 Nov, write every town you visited.">' + esc(back.text) + '</textarea>' +
       '<div class="backacts"><button class="btn ghost" data-act="sendbackcancel">Cancel</button><button class="btn warn" data-act="sendbackgo"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Sending…' : 'Send back') + '</button></div></div>' : '') +
-    (c.review === 'In review' ? '<div class="error noprint">The MD / director sent this claim back. Change what is needed and finish the review again.</div>' : '') +
-    '<div class="card"><div class="tools">' + (readOnly() ? '<span class="small">Approved claims cannot be changed.</span>' :
+    (c.review === 'In review' && !isMD() ? '<div class="error noprint">The MD / director sent this claim back' + (c.mdNote ? ': “' + esc(c.mdNote) + '”' : '') + '. Change what is needed and finish the review again.</div>' : '') +
+    (c.inProgress ? '<div class="card progressnote noprint"><b>Still being filled · not sent yet.</b> You see what ' + esc(e.name) + ' has saved so far' + (c.lines.length ? '' : ' (nothing yet)') + '. Nothing can be decided here: when they send the month it appears under <b>To review</b>, and after your review it goes to the MD.</div>' : '') +
+    (isMD() && !c.inProgress ? mdBoxHtml() : '') +
+    '<div class="card"><div class="tools">' + (readOnly() ? '<span class="small">' + (c.inProgress ? 'View only while the employee is still filling the month.' : c.review === 'Approved' ? 'Approved' + (c.approvedBy ? ' by ' + esc(c.approvedBy) : '') + '. It cannot be changed.' : 'The amounts are decided by the accounts team. You can approve, or send it back to them with a note.') + '</span>' :
       (over ? '<button class="btn ghost" data-act="allmaps">Pay Google Maps km on the ' + over + ' line(s) above the limit</button>' : '<span class="small">No trip is above Google Maps by more than the allowed margin.</span>') +
       '<button class="btn ghost" data-act="reset">Back to what was claimed</button>') + '</div>' +
     '<table class="lines"><thead><tr><th>Date</th><th>Trip, note and checks</th><th class="r">Km claimed</th><th class="r">Maps km</th><th class="r">Km to pay</th><th class="r">Km ₹<br>claimed / pay</th><th class="r">Allowance ₹<br>claimed / pay</th><th>Office reason</th></tr></thead><tbody>' +
@@ -705,7 +745,9 @@ function barHtml() {
   return '<div class="in"><div class="num">Claimed<b>' + rs(t.claimed) + '</b></div><div class="num">To be paid<b class="pay">' + rs(t.pay) + '</b></div>' +
     '<div class="num">Paid less<b>' + t.cut + ' line(s)</b></div>' + (t.open ? '<div class="num">Need attention<b style="color:var(--bad)">' + t.open + '</b></div>' : '') +
     '<div class="act"><button class="btn ghost" data-act="print">🖨 Print</button>' +
-    (ro ? '' : '<button class="btn ' + (armed ? 'warn' : 'ok') + '" data-act="finish"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Saving…' : armed ? 'Click again: finish with ' + rs(t.pay) : 'Finish review') + '</button>') + '</div></div>';
+    (claim.inProgress ? '<span class="small">Not sent yet</span>' : '') +
+    (isMD() && claim.review === 'Waiting for approval' && !mdBack ? '<button class="btn ghost" data-act="mdback">↩ Send back to accounts</button><button class="btn ' + (armed ? 'warn' : 'ok') + '" data-act="approve"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Approving…' : armed ? 'Click again: approve ' + rs(t.pay) : '✓ Approve') + '</button>' : '') +
+    (ro ? '' : '<button class="btn ' + (armed ? 'warn' : 'ok') + '" data-act="finish"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Saving…' : armed ? 'Click again: finish with ' + rs(t.pay) : claim.review === 'Waiting for approval' ? 'Save changes' : 'Finish review') + '</button>') + '</div></div>';
 }
 function updateLive() {
   // after typing: totals, the km money of the line and the line's problems, without redrawing the inputs
@@ -722,7 +764,7 @@ function updateLive() {
 
 function render() {
   var app = document.getElementById('app'), bar = document.getElementById('bar'), who = document.getElementById('who');
-  who.innerHTML = me ? '<span class="me"><span class="av" aria-hidden="true">' + esc(initials(me.name)) + '</span><span><b>' + esc(me.name) + '</b><small>Accounts team</small></span></span><button data-act="logout">Sign out</button>' : '';
+  who.innerHTML = me ? '<span class="me"><span class="av" aria-hidden="true">' + esc(initials(me.name)) + '</span><span><b>' + esc(me.name) + '</b><small>' + (isMD() ? 'MD / director' : 'Accounts team') + '</small></span></span><button data-act="logout">Sign out</button>' : '';
   var msg = message ? '<div class="' + (message.bad ? 'error' : 'okmsg') + '">' + esc(message.text) + '</div>' : '';
   document.body.classList.toggle('loading', !!busy);
   if (!me && busy && code) { bar.hidden = true; app.innerHTML = skeletonList(); return; }   // opening the desk from a link: no sign-in form flash
@@ -861,9 +903,41 @@ function finish() {
   var key = draftKey();
   ask('office_finish', [code, claim.reference, sent, claim.reviewedAt || ''], function (res) {
     store(key, null);
-    claims = res.claims; claim.review = 'Waiting for approval'; claim.reviewedAt = res.reviewedAt; claim.reviewedBy = me.name + ' (review desk)';
-    problems = {};
-    message = { text: 'Review finished: claimed ' + rs(res.totals.claimed) + ', to be paid ' + rs(res.totals.pay) + '. It now waits for the MD / director. You can still change it until it is approved.' };
+    var name = claim.employee.name;
+    claims = res.claims; claim = null; back = null; problems = {}; routeOf = null; renderRoute();
+    message = { text: 'Saved. ' + name + ': claimed ' + rs(res.totals.claimed) + ', to be paid ' + rs(res.totals.pay) + '. It is now under "Waiting for MD". You can open it there to change it until the MD approves.' };
+    window.scrollTo(0, 0);
+  });
+}
+
+/** What the MD sees above the lines: what is waiting, and the "send back to accounts" box. */
+function mdBoxHtml() {
+  var c = claim;
+  if (c.review === 'Approved') return '';
+  if (c.review !== 'Waiting for approval') return '<div class="error noprint">' + (c.review === 'In review' ? 'Sent back to the accounts team' + (c.mdNote ? ': “' + esc(c.mdNote) + '”' : '') + '. It comes back here when they finish it again.' : 'The accounts team has not finished checking this claim yet.') + '</div>';
+  var t = totals();
+  return '<div class="card mdbox noprint"><h3>For your approval</h3><p class="small">Checked by ' + esc(c.reviewedBy) + ' on ' + esc(c.reviewedAt) + '. Claimed ' + rs(t.claimed) + ', to be paid <b>' + rs(t.pay) + '</b>' + (t.cut ? ', ' + t.cut + ' line(s) paid less (the reasons are in the lines below)' : '') + '.</p>' +
+    (mdBack ? '<label for="f_mdback">What should the accounts team look at again?</label><textarea id="f_mdback" maxlength="200" rows="3" placeholder="For example: 14 Nov, pay only the Maps km.">' + esc(mdBack.text) + '</textarea>' +
+      '<div class="backacts"><button class="btn ghost" data-act="mdbackcancel">Cancel</button><button class="btn warn" data-act="mdbackgo"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Sending…' : 'Send back to accounts') + '</button></div>' : '') + '</div>';
+}
+function approve() {
+  if (!armed) { armed = true; updateLive(); return; }
+  armed = false;
+  var name = claim.employee.name;
+  ask('office_approve', [code, claim.reference, claim.reviewedAt || ''], function (res) {
+    claims = res.claims; claim = null; mdBack = null; routeOf = null; renderRoute();
+    message = res.pdfFailed ? { text: 'Approved ' + name + ' (' + rs(res.total) + '). The employee sees it now. The PDF summary could not be made: ask the sheet owner to choose Expense Form > Make the PDF summary again.' }
+      : { text: 'Approved ' + name + ': ' + rs(res.total) + '. The employee sees it now, and the PDF summary is saved in Drive.' };
+    window.scrollTo(0, 0);
+  });
+}
+function mdSendBack() {
+  if (!String(mdBack.text).trim()) { message = { bad: true, text: ERRORS.need_reason }; render(); var f = document.getElementById('f_mdback'); if (f) f.focus(); return; }
+  var name = claim.employee.name;
+  ask('office_mdSendBack', [code, claim.reference, mdBack.text, claim.reviewedAt || ''], function (res) {
+    claims = res.claims; claim = null; mdBack = null; routeOf = null; renderRoute();
+    message = { text: name + "'s claim went back to the accounts team with your note. It comes back to “Waiting for MD” when they finish it again." };
+    window.scrollTo(0, 0);
   });
 }
 
@@ -887,17 +961,22 @@ document.addEventListener('click', function (ev) {
     return;
   }
   var act = b.getAttribute('data-act'), v = b.getAttribute('data-v');
-  if (act !== 'finish' && armed) { armed = false; }
+  if (act !== 'finish' && act !== 'approve' && armed) { armed = false; }
   if (act === 'route') { openRoute(v); return; }
+  if (act === 'openprog') { if (busy) return; message = null; back = null; mdBack = null; opening = 'Not sent yet'; openProgress(v, b.getAttribute('data-m')); return; }
   if (act === 'routeclose') { closeRoute(); return; }
   if (act === 'routepay') { var rl = claim.lines.filter(function (x) { return x.id === routeOf.id; })[0]; payMaps(rl); keepDraft(); render(); renderRoute(); return; }
-  if (act === 'open' || (act === 'next' && v)) { if (busy) return; message = null; back = null; opening = v; openClaim(v); }
-  else if (act === 'back') { claim = null; back = null; message = null; routeOf = null; renderRoute(); render(); }
+  if (act === 'open' || (act === 'next' && v)) { if (busy) return; message = null; back = null; mdBack = null; opening = v; openClaim(v); }
+  else if (act === 'back') { claim = null; back = null; mdBack = null; message = null; routeOf = null; renderRoute(); render(); }
   else if (act === 'refresh') refresh();
   else if (act === 'status') { filter.status = v; render(); }
   else if (act === 'logout') { store('office.code', null); code = ''; me = null; claims = []; claim = null; message = null; render(); }
   else if (act === 'print') window.print();
   else if (act === 'finish') finish();
+  else if (act === 'approve') approve();
+  else if (act === 'mdback') { mdBack = { text: '' }; render(); var mf = document.getElementById('f_mdback'); if (mf) { mf.scrollIntoView({ block: 'center' }); mf.focus(); } }
+  else if (act === 'mdbackcancel') { mdBack = null; render(); }
+  else if (act === 'mdbackgo') mdSendBack();
   else if (act === 'sendback') { back = { text: '' }; render(); var f = document.getElementById('f_back'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }
   else if (act === 'sendbackcancel') { back = null; render(); }
   else if (act === 'sendbackgo') sendBack();
@@ -911,6 +990,7 @@ document.addEventListener('click', function (ev) {
 document.addEventListener('input', function (ev) {
   var el = ev.target;
   if (el.id === 'f_back' && back) { back.text = el.value; return; }
+  if (el.id === 'f_mdback' && mdBack) { mdBack.text = el.value; return; }
   if (el.hasAttribute('data-filter')) { filter[el.getAttribute('data-filter')] = el.value; if (el.tagName === 'SELECT') render(); else { var at = el.selectionStart; render(); var q = document.getElementById('f_q'); q.focus(); q.setSelectionRange(at, at); } return; }
   var id = el.getAttribute('data-line');
   if (!id || !dec[id]) return;
