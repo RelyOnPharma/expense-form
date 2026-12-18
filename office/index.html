@@ -392,6 +392,7 @@
 .progress{margin-bottom:16px}
 .unlocks{margin-bottom:16px}.ureq{display:grid;grid-template-columns:minmax(160px,1fr) 2fr auto;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line,#E4E8F0)}
 .ureq .note{margin-top:4px}.uacts{display:flex;gap:8px}.urefuse textarea{width:100%}.udone{border-top:1px solid var(--line,#E4E8F0);padding-top:10px;display:grid;gap:4px}
+.linkbtn{background:none;border:0;padding:0;color:var(--brand);font:inherit;font-weight:600;cursor:pointer}
 @media (max-width:700px){.ureq{grid-template-columns:1fr}}
 .progressnote{border-left:4px solid #E0A100;background:#FFF9E8}
 </style>
@@ -412,20 +413,26 @@ var ERRORS = {
   changed: 'Someone else finished a review of this claim while you were working. Your entries are kept on this computer: press "Load again" to see theirs.',
   rules: 'Some lines need attention (marked in red).',
   need_reason: 'Write the reason: the person it goes back to will see it.',
-  not_allowed: 'Your desk link does not allow this. Approving is for the MD; changing amounts is for the accounts team.',
+  not_allowed: 'Your desk link does not allow this. Leave is answered by the reporting manager or the MD; approving is for the MD; changing amounts is for the accounts team.',
   not_reviewed: 'This claim is not reviewed by the accounts team yet, so it cannot be approved.',
   now_sent: 'The employee has just sent this month. Refresh: it is now under "To review".',
+  leave_gone: 'This leave request is not there any more. Refresh to see the list.',
+  md_only: 'This is a special request: only the MD can answer it.',
+  leave_sent: 'The employee already sent a month with these days. Send that month back to the employee first.',
   decided: 'Someone already answered this request. Refresh to see it.',
   server: 'The server had a problem. Try again in a minute.',
   network: 'No answer from the server. Check the internet and try again.'
 };
 
 var progress = []; // months employees are still filling (not sent)
-var unlocks = [];  // requests to open locked days: waiting first, then the last ones answered
+var unlocks = [];  // requests to open a locked month: waiting first, then the last ones answered
+var leaves = [];   // leave requests: waiting, then leave now and ahead, then the last answered
+var leaveNote = null; // {id, what: 'refuse' | 'cancel', text}: the note box of a leave
 var refusing = null; // {id, text}: the note box of a refusal
 var code = '', me = null, claims = [], claim = null, dec = {}, problems = {}, busy = false, message = null, armed = false;
 var back = null; // the "send back to the employee" box: {text}
 var mdBack = null; // the MD's "send back to accounts" box: {text}
+function isManager() { return !!(me && me.role === 'manager'); }
 function isMD() { return !!(me && me.role === 'md'); }
 var opening = null; // the reference of the claim being opened, to show its outline while it loads
 var filter = { month: '', status: 'todo', q: '' };
@@ -472,7 +479,7 @@ function login(c) {
   if (code.length < 10) { message = { bad: true, text: 'Type the office code from your review desk link (12 letters and numbers).' }; render(); return; }
   ask('office_login', [code], function (res) {
     store('office.code', code);
-    me = res.me; claims = res.claims; progress = res.progress || []; unlocks = res.unlocks || [];
+    me = res.me; claims = res.claims; progress = res.progress || []; unlocks = res.unlocks || []; leaves = res.leaves || [];
     if (isMD()) filter.status = 'wait';
     if (!filter.month) filter.month = defaultMonth();
   });
@@ -481,7 +488,7 @@ function defaultMonth() {
   var open = claims.filter(function (c) { return c.review !== 'Approved'; });
   return (open[0] || claims[0] || {}).month || '';
 }
-function refresh() { ask('office_login', [code], function (res) { me = res.me; claims = res.claims; progress = res.progress || []; unlocks = res.unlocks || []; }); }
+function refresh() { ask('office_login', [code], function (res) { me = res.me; claims = res.claims; progress = res.progress || []; unlocks = res.unlocks || []; leaves = res.leaves || []; }); }
 
 // ── the list of claims ──────────────────────────────────────────────────────────────────────────────────
 function shown() {
@@ -547,7 +554,7 @@ function listHtml() {
     '<div class="card quick"><div class="ct">Quick links</div><div class="ql">' + quick.map(function (q) {
       return '<button data-act="' + q[0] + '" data-v="' + esc(q[3]) + '"' + (q[0] === 'next' && !q[3] ? ' disabled' : '') + '><i>' + q[1] + '</i>' + q[2] + '</button>'; }).join('') + '</div></div></div>' +
     '<div class="card statcard"><div class="ct"><span>Statistics<small class="sub">Claimed and to be paid, by month</small></span><span class="keys"><span><i class="k1"></i>Claimed</span><span><i class="k2"></i>To be paid</span></span></div>' + lineChart(series) + '</div></div>' +
-    unlocksHtml() + progressHtml() +
+    leavesHtml() + unlocksHtml() + progressHtml() +
     '<div class="lower"><div class="card tablecard"><div class="th-row"><div class="ct">Claims history</div><div class="filters">' +
     '<div><label for="f_month" class="vh">Month</label><select id="f_month" data-filter="month"><option value="">All months</option>' +
     months.map(function (m) { return '<option value="' + m + '"' + (m === filter.month ? ' selected' : '') + '>' + esc(fmtMonth(m)) + '</option>'; }).join('') + '</select></div>' +
@@ -556,29 +563,71 @@ function listHtml() {
       : '<div class="empty"><b>Nothing here</b>No claims match this month and filter.</div>') + '</div>' +
     '<div class="card people"><div class="ct">By employee<small>' + esc(filter.month ? fmtMonth(filter.month) : 'All') + '</small></div>' + (widget || '<div class="empty small">No claims yet.</div>') + '</div></div>';
 }
-/** Requests from employees to open days locked after 7 days. Accounts or MD answer; approved days open for 24 hours. */
+/** A reporting manager sees the leave of their own team, and nothing of the expenses. */
+function managerHtml() {
+  return '<div class="pagehead"><div><p class="eyebrow">Reporting manager</p><h2>Leave of your team</h2></div><button class="btn ghost" data-act="refresh" style="margin-top:10px">Refresh</button></div>' +
+    (leavesHtml() || '<div class="card empty"><b>No leave requests</b>Requests from employees whose “Reporting manager” is ' + esc(me.name) + ' show here.</div>');
+}
+/** Leave: requests to answer, who is away now and soon, and the last answers. */
+function leavesHtml() {
+  if (!leaves.length) return '';
+  var today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+  var waiting = leaves.filter(function (l) { return l.status === 'Waiting'; });
+  var ahead = leaves.filter(function (l) { return l.status === 'Approved' && l.to >= today; });
+  var done = leaves.filter(function (l) { return waiting.indexOf(l) < 0 && ahead.indexOf(l) < 0; });
+  var span = function (l) { return l.from === l.to ? fmtDate(l.from) + (l.half ? ' (half day)' : '') : fmtDate(l.from) + ' – ' + fmtDate(l.to); };
+  var person = function (l, sub) { return '<div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(l.name)) + '</span><div><b>' + esc(l.name) + '</b><div class="small">' + esc(sub) + '</div></div></div>'; };
+  var what = function (l) {
+    return '<div class="udays"><b>' + esc(l.leave) + ' · ' + esc(span(l)) + '</b> <span class="small">' + l.days + ' day(s)</span><div class="note">“' + esc(l.reason) + '”</div>' +
+      (l.special ? '<div><span class="tag bad">Special request · MD decides</span> <span class="small">' + esc(l.special) + '</span></div>' : '') +
+      (l.check ? '<div class="small">📄 ' + esc(l.check) + '</div>' : '');
+  };
+  var acts = function (l) {
+    if (leaveNote && leaveNote.id === l.id) return '<div class="urefuse"><label for="f_leavenote">' + (leaveNote.what === 'refuse' ? 'Why refused?' : 'Why cancelled?') + ' The employee sees this.</label><textarea id="f_leavenote" rows="2" maxlength="200">' + esc(leaveNote.text) + '</textarea>' +
+      '<div class="backacts"><button class="btn ghost" data-act="lvnoteno">Back</button><button class="btn warn" data-act="lvnotego" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>' + (leaveNote.what === 'refuse' ? 'Refuse' : 'Cancel this leave') + '</button></div></div>';
+    if (l.canDecide) return '<div class="uacts"><button class="btn ghost" data-act="lvrefuse" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>Refuse</button><button class="btn ok" data-act="lvok" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>Approve</button></div>';
+    if (l.canCancel) return '<div class="uacts"><button class="btn ghost" data-act="lvcancel" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>Cancel leave</button></div>';
+    return l.status === 'Waiting' ? '<div class="small">Waiting for ' + esc(l.special || !l.managerDesk ? 'the MD' : l.manager + ' or the MD') + '</div>' : '<span class="tag done">Approved</span>';
+  };
+  return '<div class="card tablecard unlocks leaves"><div class="th-row"><div class="ct">Leave' + (waiting.length ? ' <span class="tag bad">' + waiting.length + ' waiting</span>' : '') +
+    '<small class="sub">Requests go to the reporting manager and the MD. The first answer counts.</small></div></div>' +
+    waiting.map(function (l) {
+      return '<div class="ureq">' + person(l, (l.designation ? l.designation + ' · ' : '') + (l.hq ? l.hq + ' · ' : '') + 'asked ' + String(l.askedAt).slice(0, 10)) + what(l) +
+        '<div class="small">' + l.usedYear + ' day(s) of this leave approved this year' + (l.others.length ? ' · <b>also away:</b> ' + esc(l.others.join(', ')) : '') + '</div>' +
+        (isMD() && l.manager ? '<div class="small">Reporting manager: ' + esc(l.manager) + (l.managerDesk ? '' : ' (no desk link yet)') + '</div>' : '') + '</div>' + acts(l) + '</div>';
+    }).join('') +
+    (ahead.length ? '<div class="small" style="margin:14px 0 2px"><b>Away now and soon</b></div>' + ahead.map(function (l) { return '<div class="ureq">' + person(l, l.designation || '') + what(l) + '<div class="small">Approved by ' + esc(l.by) + '</div></div>' + acts(l) + '</div>'; }).join('') : '') +
+    (done.length ? '<div class="udone small">' + done.slice(0, 8).map(function (l) {
+      return '<div>' + ({ Approved: '✓', Refused: '✖', Cancelled: '↩' }[l.status] || '') + ' <b>' + esc(l.name) + '</b> · ' + esc(l.leave + ' · ' + span(l) + ' · ' + l.status + (l.by ? ' by ' + l.by : '')) + (l.note ? ' · “' + esc(l.note) + '”' : '') +
+        (l.canCancel ? ' · <button class="linkbtn" data-act="lvcancel" data-v="' + esc(l.id) + '">Cancel leave</button>' + (leaveNote && leaveNote.id === l.id ? acts(l) : '') : '') + '</div>';
+    }).join('') + '</div>' : '') + '</div>';
+}
+function answerLeave(fn, args, text) {
+  ask(fn, [code].concat(args), function (res) { leaves = res.leaves; leaveNote = null; message = { text: text }; });
+}
+
+/** Requests from employees to open a month that locked after the 10th. Accounts or MD answer; an approved month opens for 24 hours. */
 function unlocksHtml() {
   var waiting = unlocks.filter(function (u) { return u.status === 'Waiting'; }), done = unlocks.filter(function (u) { return u.status !== 'Waiting'; }).slice(0, 5);
   if (!waiting.length && !done.length) return '';
-  var days = function (u) { return u.days.map(function (d) { return fmtDate(d); }).join(', '); };
   return '<div class="card tablecard unlocks"><div class="th-row"><div class="ct">Unlock requests' + (waiting.length ? ' <span class="tag bad">' + waiting.length + ' waiting</span>' : '') +
-    '<small class="sub">Days are locked 7 days after their date. Approved days open for 24 hours.</small></div></div>' +
+    '<small class="sub">A month locks after the 10th of the next month. An approved month opens for 24 hours.</small></div></div>' +
     waiting.map(function (u) {
       var r = refusing && refusing.id === u.id;
-      return '<div class="ureq"><div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(u.name)) + '</span><div><b>' + esc(u.name) + '</b><div class="small">' + esc(fmtMonth(u.month)) + ' · asked ' + esc(String(u.askedAt).slice(0, 16)) + '</div></div></div>' +
-        '<div class="udays"><b>' + u.days.length + ' day(s):</b> ' + esc(days(u)) + '<div class="note">“' + esc(u.reason) + '”</div></div>' +
+      return '<div class="ureq"><div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(u.name)) + '</span><div><b>' + esc(u.name) + '</b><div class="small">asked ' + esc(String(u.askedAt).slice(0, 16)) + '</div></div></div>' +
+        '<div class="udays"><b>' + esc(fmtMonth(u.month)) + '</b><div class="note">“' + esc(u.reason) + '”</div></div>' +
         (r ? '<div class="urefuse"><label for="f_refuse">Why refused? The employee sees this.</label><textarea id="f_refuse" rows="2" maxlength="200">' + esc(refusing.text) + '</textarea>' +
           '<div class="backacts"><button class="btn ghost" data-act="refusecancel">Cancel</button><button class="btn warn" data-act="refusego" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Refuse</button></div></div>'
-          : '<div class="uacts"><button class="btn ghost" data-act="refuse" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Refuse</button><button class="btn ok" data-act="unlockok" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Unlock for 24 h</button></div>') + '</div>';
+          : '<div class="uacts"><button class="btn ghost" data-act="refuse" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Refuse</button><button class="btn ok" data-act="unlockok" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Open for 24 h</button></div>') + '</div>';
     }).join('') +
     (done.length ? '<div class="udone small">' + done.map(function (u) {
-      return '<div>' + (u.status === 'Approved' ? '🔓' : '✖') + ' <b>' + esc(u.name) + '</b> · ' + esc(days(u)) + ' · ' + esc(u.status) + ' by ' + esc(u.by) + (u.note ? ' · “' + esc(u.note) + '”' : '') + (u.status === 'Approved' ? ' · open until ' + esc(String(u.openUntil).slice(0, 16)) : '') + '</div>';
+      return '<div>' + (u.status === 'Approved' ? '🔓' : '✖') + ' <b>' + esc(u.name) + '</b> · ' + esc(fmtMonth(u.month)) + ' · ' + esc(u.status) + ' by ' + esc(u.by) + (u.note ? ' · “' + esc(u.note) + '”' : '') + (u.status === 'Approved' ? ' · open until ' + esc(String(u.openUntil).slice(0, 16)) : '') + '</div>';
     }).join('') + '</div>' : '') + '</div>';
 }
 function decideUnlock(id, approve, note) {
   ask('office_decideUnlock', [code, id, approve, note || ''], function (res) {
     unlocks = res.unlocks; refusing = null;
-    message = { text: approve ? 'Unlocked for 24 hours. The employee can fill those days now.' : 'Refused. The employee sees your note.' };
+    message = { text: approve ? 'Opened for 24 hours. The employee can fill and send the month now.' : 'Refused. The employee sees your note.' };
   });
 }
 
@@ -590,7 +639,7 @@ function progressHtml() {
     '<table><thead><tr><th>Employee</th><th>Month</th><th>Days filled</th><th>Last saved</th><th class="r">Claimed so far</th><th>Checks</th><th></th></tr></thead><tbody>' +
     list.map(function (p) {
       return '<tr class="click" data-act="openprog" data-v="' + esc(p.key) + '" data-m="' + esc(p.month) + '"><td><div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(p.name)) + '</span><div><b>' + esc(p.name) + '</b>' +
-        (p.sentBack ? '<div class="small">Sent back: ' + esc(p.sentBack) + '</div>' : '') + '</div></div></td>' +
+        (p.sentBack ? '<div class="small">Sent back: ' + esc(p.sentBack) + '</div>' : '') + (p.closed ? '<div class="small"><span class="tag bad">Locked on the 10th, not sent</span></div>' : '') + '</div></div></td>' +
         '<td class="nowrap">' + esc(fmtMonth(p.month)) + '</td>' +
         '<td class="nowrap"><b>' + p.days + '</b> of ' + p.upTo + (p.upTo < p.monthDays ? ' so far' : '') + '<i class="fillbar"><i style="width:' + Math.min(100, Math.round(p.days / (p.upTo || 1) * 100)) + '%"></i></i></td>' +
         '<td class="nowrap small">' + esc(String(p.lastSaved).slice(0, 16)) + '</td>' +
@@ -796,18 +845,18 @@ function updateLive() {
 
 function render() {
   var app = document.getElementById('app'), bar = document.getElementById('bar'), who = document.getElementById('who');
-  who.innerHTML = me ? '<span class="me"><span class="av" aria-hidden="true">' + esc(initials(me.name)) + '</span><span><b>' + esc(me.name) + '</b><small>' + (isMD() ? 'MD / director' : 'Accounts team') + '</small></span></span><button data-act="logout">Sign out</button>' : '';
+  who.innerHTML = me ? '<span class="me"><span class="av" aria-hidden="true">' + esc(initials(me.name)) + '</span><span><b>' + esc(me.name) + '</b><small>' + (isMD() ? 'MD / director' : isManager() ? 'Reporting manager' : 'Accounts team') + '</small></span></span><button data-act="logout">Sign out</button>' : '';
   var msg = message ? '<div class="' + (message.bad ? 'error' : 'okmsg') + '">' + esc(message.text) + '</div>' : '';
   document.body.classList.toggle('loading', !!busy);
   if (!me && busy && code) { bar.hidden = true; app.innerHTML = skeletonList(); return; }   // opening the desk from a link: no sign-in form flash
   if (me && !claim && busy && opening) { bar.hidden = true; app.innerHTML = skeletonClaim(opening); window.scrollTo(0, 0); return; }
   if (!me) {
     bar.hidden = true;
-    app.innerHTML = '<div class="card login"><h2>Review Desk</h2><p class="small">For the accounts team. Open your own review desk link, or type the office code from it.</p>' + msg +
+    app.innerHTML = '<div class="card login"><h2>Review Desk</h2><p class="small">For the accounts team, reporting managers and the MD. Open your own review desk link, or type the office code from it.</p>' + msg +
       '<form data-form="login"><label for="f_code">Office code</label><input type="password" id="f_code" autocomplete="off" autocapitalize="characters"><p><button class="btn"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Opening…' : 'Open') + '</button></p></form></div>';
     return;
   }
-  if (!claim) { bar.hidden = true; app.innerHTML = msg + (busy && !claims.length ? skeletonList() : listHtml()); labelCells(app); return; }
+  if (!claim) { bar.hidden = true; app.innerHTML = msg + (isManager() ? managerHtml() : busy && !claims.length ? skeletonList() : listHtml()); labelCells(app); return; }
   app.innerHTML = msg + claimHtml();
   labelCells(app);
   bar.hidden = false;
@@ -995,6 +1044,15 @@ document.addEventListener('click', function (ev) {
   var act = b.getAttribute('data-act'), v = b.getAttribute('data-v');
   if (act !== 'finish' && act !== 'approve' && armed) { armed = false; }
   if (act === 'route') { openRoute(v); return; }
+  if (act === 'lvok') { answerLeave('office_decideLeave', [v, true, ''], 'Approved. The days are now filled as leave in the expense calendar.'); return; }
+  if (act === 'lvrefuse' || act === 'lvcancel') { leaveNote = { id: v, what: act === 'lvrefuse' ? 'refuse' : 'cancel', text: '' }; render(); var ln = document.getElementById('f_leavenote'); if (ln) ln.focus(); return; }
+  if (act === 'lvnoteno') { leaveNote = null; render(); return; }
+  if (act === 'lvnotego') {
+    if (!leaveNote.text.trim()) { message = { bad: true, text: 'Write the reason: the employee sees it.' }; render(); return; }
+    if (leaveNote.what === 'refuse') answerLeave('office_decideLeave', [v, false, leaveNote.text], 'Refused. The employee sees your note.');
+    else answerLeave('office_cancelLeave', [v, leaveNote.text], 'Cancelled. The employee can fill those days again.');
+    return;
+  }
   if (act === 'unlockok') { decideUnlock(v, true); return; }
   if (act === 'refuse') { refusing = { id: v, text: '' }; render(); var rf = document.getElementById('f_refuse'); if (rf) rf.focus(); return; }
   if (act === 'refusecancel') { refusing = null; render(); return; }
@@ -1006,7 +1064,7 @@ document.addEventListener('click', function (ev) {
   else if (act === 'back') { claim = null; back = null; mdBack = null; message = null; routeOf = null; renderRoute(); render(); }
   else if (act === 'refresh') refresh();
   else if (act === 'status') { filter.status = v; render(); }
-  else if (act === 'logout') { store('office.code', null); code = ''; me = null; claims = []; claim = null; message = null; render(); }
+  else if (act === 'logout') { store('office.code', null); code = ''; me = null; claims = []; leaves = []; unlocks = []; progress = []; claim = null; message = null; render(); }
   else if (act === 'print') window.print();
   else if (act === 'finish') finish();
   else if (act === 'approve') approve();
@@ -1027,6 +1085,7 @@ document.addEventListener('input', function (ev) {
   var el = ev.target;
   if (el.id === 'f_back' && back) { back.text = el.value; return; }
   if (el.id === 'f_mdback' && mdBack) { mdBack.text = el.value; return; }
+  if (el.id === 'f_leavenote' && leaveNote) { leaveNote.text = el.value; return; }
   if (el.id === 'f_refuse' && refusing) { refusing.text = el.value; return; }
   if (el.hasAttribute('data-filter')) { filter[el.getAttribute('data-filter')] = el.value; if (el.tagName === 'SELECT') render(); else { var at = el.selectionStart; render(); var q = document.getElementById('f_q'); q.focus(); q.setSelectionRange(at, at); } return; }
   var id = el.getAttribute('data-line');

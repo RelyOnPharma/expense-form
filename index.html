@@ -175,8 +175,6 @@
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .chips button { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:15px; }
   .chips button.on { background:var(--brand); border-color:var(--brand); color:#fff; }
-  .cal button.locked { opacity:.55; }
-  .cal button.opened { box-shadow:inset 0 0 0 2px #E0A100; }
   textarea[data-f] { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:12px; }
   .stepper { display:flex; align-items:center; gap:10px; }
   .stepper button { width:60px; height:60px; font-size:28px; border-radius:18px; border:0; background:var(--brand-tint); color:var(--brand-2); flex:none; font-weight:600; }
@@ -203,6 +201,31 @@
   .error { display:flex; gap:10px; background:var(--bad-bg); color:var(--bad); border-radius:16px; padding:13px 14px; font-weight:600; margin:14px 0; }
   .notice { display:flex; gap:10px; color:var(--muted); background:#E9EDF3; border-radius:16px; padding:11px 14px; margin:14px 0; font-size:14px; line-height:1.45; }
   .notice::before { content:'ℹ️'; flex:none; }
+  /* leave */
+  .switch { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--soft); border-radius:16px; padding:4px; margin:0 0 14px; }
+  .switch button { border:0; background:none; border-radius:13px; padding:11px 8px; font-size:15px; font-weight:600; color:var(--muted); }
+  .switch button.on { background:var(--card); color:var(--brand-2); box-shadow:var(--shadow); }
+  .bal { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:14px 0; }
+  .bal div { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px 14px; box-shadow:var(--shadow); }
+  .bal small { display:block; color:var(--muted); font-size:12.5px; font-weight:500; }
+  .bal b { font-family:var(--head); font-size:24px; font-weight:800; letter-spacing:-.02em; }
+  .cal .lv { background:#EDE7FB; color:#5B2A9E; }
+  .cal .lw { background:var(--warn-bg); color:#7A5600; }
+  .cal .hd { background:#FDEBF3; color:#A3215B; }
+  .cal button.pick { background:var(--brand); color:#fff; opacity:1; }
+  .cal button.in { background:var(--brand-tint); color:var(--brand-2); opacity:1; }
+  .calhead { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .calhead b { font-family:var(--head); font-size:17px; }
+  .calhead button { width:42px; height:42px; border-radius:13px; border:1px solid var(--line); background:var(--card); font-size:18px; }
+  .calhead button:disabled { opacity:.35; }
+  .req { border-bottom:1px solid #F0F2F6; padding:12px 0; font-size:15px; }
+  .req:last-child { border-bottom:0; }
+  .req .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; font-weight:600; }
+  .req small { display:block; color:var(--muted); font-size:13.5px; margin-top:2px; }
+  .pill { flex:none; border-radius:999px; padding:3px 10px; font-size:12.5px; font-weight:600; background:var(--soft); color:var(--muted); }
+  .pill.ok { background:var(--ok-bg); color:var(--ok); display:inline-block; margin:0; border:0; }
+  .pill.wait { background:var(--warn-bg); color:#7A5600; }
+  .pill.no { background:var(--bad-bg); color:var(--bad); }
   .banner { display:block; background:var(--warn-bg); border:1px solid #F3DFAE; color:#4D3600; border-radius:18px; padding:14px 16px; margin:14px 0; }
   .banner b { display:block; font-family:var(--head); font-size:17px; font-weight:700; }
   .banner q { display:block; margin:8px 0; padding:8px 12px; background:#FFFFFFb0; border-radius:10px; font-style:italic; quotes:'“' '”'; }
@@ -375,25 +398,62 @@ var LANGS = ['en', 'hi', 'mr', 'kn'];
 var LANG_NAMES = ['English', 'हिन्दी', 'मराठी', 'ಕನ್ನಡ'];
 function E(x) { return [x, x, x, x]; } // English only
 var S = {
-  e_day_locked: E('This day is locked: days can be filled or changed only up to 7 days after the date. Ask the office to unlock it.'),
-  e_unlock_waiting: E('Your unlock request is waiting for the office. Wait for their answer first.'),
-  e_need_unlock_days: E('Choose at least one locked day.'),
-  e_need_unlock_reason: E('Write why you could not fill these days in time.'),
-  lockedNote: E('Days can be filled or changed only up to 7 days after the date. After that they are locked (🔒).'),
-  lockedEmpty: E('{n} day(s) locked and not filled. Ask the office to unlock them, or they are sent as not claimed.'),
-  askUnlock: E('Ask to unlock days'),
-  q_unlock: E('Which days do you want to unlock?'),
-  h_unlock: E('Tap the locked days, then write why you were late. The office decides. If they agree, the days open for 24 hours.'),
+  chooseTitle: E('What do you want to do?'),
+  goLeave: E('Apply for leave'), goLeaveSub: E('Balance, holidays and your requests'),
+  goExpense: E('Fill expense'), goExpenseSub: E('Days, km and bills of the month'),
+  swExpense: E('Expense'), swLeave: E('Leave'),
+  lv_casual: E('Casual leave'), lv_sick: E('Sick leave'), lv_earned: E('Earned leave'), lv_emergency: E('Emergency leave'), lv_comp: E('Comp-off'), lv_unpaid: E('Unpaid leave'),
+  lh_casual: E('Planned. Apply at least 7 days before, up to 4 days in a row.'),
+  lh_sick: E('Not well. Today, the last 7 days, or ahead. More than 2 days: give the office a doctor’s certificate.'),
+  lh_earned: E('Long leave. Apply 30 days before. Sundays and holidays in between count as leave.'),
+  lh_emergency: E('Sudden and cannot wait. From 3 days ago to 6 days ahead. Taken from casual leave.'),
+  lh_comp: E('For a company holiday you worked. Use it within 30 days.'),
+  lh_unpaid: E('When no other leave fits. The MD decides.'),
+  leftOf: E('{n} left'), usedOf: E('{n} taken'), leaveBalance: E('Your leave in {y}'),
+  leaveStarts: E('Leave requests start from {d}. For days before that, choose leave in the expense form as before.'),
+  q_leaveType: E('Which leave do you need?'), h_leaveType: E('Your request goes to your reporting manager and the MD.'),
+  q_leaveDates: E('Which days?'), h_leaveDates: E('Tap the first day, then the last day. For one day, tap it once.'),
+  leaveFull: E('Full day'), leaveHalf: E('Half day'), leaveReason: E('Reason'), leaveNone: E('No day chosen yet'),
+  leaveDaysN: E('{n} day(s) of leave'), leaveNoCount: E('Sundays and company holidays are not counted.'),
+  specialTitle: E('This needs special permission'), specialHow: E('Only the MD can approve it. Change the days, or send it as a special request.'), sendSpecial: E('Send to MD'),
+  sp_balance: E('It is more than the balance you have left.'), sp_run: E('It is more than 4 days in a row.'), sp_month: E('It is more than 4 casual days in one month.'),
+  sp_notice: E('Earned leave is asked for 30 days before.'), sp_emergency: E('You already took 3 emergency leaves this year.'),
+  sp_lw_two: E('Next to a long weekend, only 2 days of leave are allowed.'), sp_lw_sides: E('Take leave either before or after a long weekend, not both.'), sp_unpaid: E('Unpaid leave is always decided by the MD.'),
+  leaveSent: E('Leave request sent'), leaveSentHow: E('Your manager or the MD will answer. You will see it on the leave page.'),
+  myRequests: E('Your requests'), noRequests: E('No leave asked yet.'), holidaysTitle: E('Company holidays'), noHolidays: E('The office has not added holidays yet.'),
+  st_Waiting: E('Waiting'), st_Approved: E('Approved'), st_Refused: E('Refused'), st_Cancelled: E('Cancelled'), cancelLeave: E('Cancel'), cancelSure: E('Press again to cancel'), specialMark: E('Special request, for the MD'),
+  lvLegend: E('Approved · Waiting · Holiday'),
+  e_need_leave_type: E('Choose the kind of leave.'), e_need_leave_dates: E('Tap the days on the calendar.'), e_need_leave_reason: E('Write the reason.'),
+  e_leave_start: E('Leave requests start from 1 January 2027. For earlier days, choose leave in the expense form.'),
+  e_leave_too_long: E('These dates are too long or too far away.'), e_leave_no_days: E('These days are only Sundays or holidays: no leave is needed.'),
+  e_casual_notice: E('Casual leave must be asked for at least 7 days before. For something sudden, choose Emergency leave.'),
+  e_leave_ahead: E('This leave starts from tomorrow or later.'), e_sick_back: E('Sick leave can be asked for up to 7 days after. Ask the office.'),
+  e_emergency_back: E('Emergency leave can be asked for up to 3 days after. Choose Unpaid leave or ask the office.'), e_use_casual: E('This is 7 or more days away: choose Casual leave.'),
+  e_comp_full: E('A comp-off is a full day.'), e_comp_none: E('You have no comp-off for these days. It comes from a company holiday you worked, saved in the expense form, in the 30 days before.'),
+  e_leave_overlap: E('You already asked for leave on one of these days.'), e_day_filled: E('One of these days already has work or a bill in the expense form. Change that first.'),
+  e_leave_gone: E('This request is not there any more. Open your link again.'), e_leave_started: E('This leave has started. Ask your manager or the MD to cancel it.'),
+  e_leave_waiting: E('You asked for leave on this day and it is not answered yet. Wait for the answer, or cancel the request.'),
+  e_on_leave: E('You are on approved leave on this day, so nothing can be filled. If you worked, ask your manager or the MD to cancel the leave.'),
+  e_half_leave: E('You have half-day leave on this day. Choose "Half day leave" and fill the half you worked.'),
+  e_use_leave: E('Leave is now asked for on the Leave page. Open Leave and apply there.'),
+  e_bill_on_leave: E('You are on leave on this day, so a bill cannot be added.'),
+  e_leave_undecided: E('A leave request of this month is not answered yet. Ask your manager or the MD to answer it, then send the month.'),
+  e_not_locked: E('This month cannot be asked for now. Close this page and open your link again.'),
+  e_unlock_waiting: E('Your request is already with the office. Wait for their answer.'),
+  e_need_unlock_reason: E('Write why the month was not sent in time.'),
+  lockedTitle: E('{m} is locked'),
+  lockedWhy: E('It was not sent by the 10th. Ask the office to open it.'),
+  askUnlock: E('Ask to open {m}'),
+  q_unlock: E('Ask the office to open {m}'),
+  h_unlock: E('Write why the month was not sent by the 10th. The office decides. If they agree, the month opens for 24 hours: fill it and send it in that time.'),
   unlockWhy: E('Why were you late?'),
   sendRequest: E('Send request'),
-  yourRequests: E('Your unlock requests'),
-  reqWaiting: E('Waiting for the office'),
-  reqOpen: E('Approved: open until {t}. Fill them now.'),
-  reqOver: E('Approved, but the 24 hours are over'),
-  reqRefused: E('Refused'),
+  reqWaiting: E('Request sent on {t}. Waiting for the office.'),
+  reqOver: E('It was opened, but the 24 hours are over and the month was not sent.'),
+  reqRefused: E('The office refused'),
   unlockSent: E('Request sent. The answer will show on your home screen.'),
-  lockedSend: E('These locked days are not filled and will be sent as not claimed:'),
-  filledMark: E('filled'),
+  openedTitle: E('{m} is open until {t}'),
+  openedHow: E('Fill it and send it before then. After that it locks again.'),
   title: ['Expense Form', 'खर्च फ़ॉर्म', 'खर्च फॉर्म', 'ಖರ್ಚು ಫಾರ್ಮ್'],
   loading: ['Please wait…', 'कृपया रुकें…', 'कृपया थांबा…', 'ದಯವಿಟ್ಟು ಕಾಯಿರಿ…'],
   enterCode: ['Type your code', 'अपना कोड लिखें', 'तुमचा कोड लिहा', 'ನಿಮ್ಮ ಕೋಡ್ ಬರೆಯಿರಿ'],
@@ -405,7 +465,7 @@ var S = {
   todayDone: ['Today is filled. Tap to change.', 'आज भर दिया है। बदलने के लिए दबाएँ।', 'आजचे भरले आहे. बदलण्यासाठी दाबा.', 'ಇಂದು ತುಂಬಿದೆ. ಬದಲಿಸಲು ಒತ್ತಿ.'],
   tapDate: ['Missed a day? Tap that date below.', 'कोई दिन छूट गया? नीचे उस तारीख़ को दबाएँ।', 'एखादा दिवस राहिला? खाली ती तारीख दाबा.', 'ಯಾವುದಾದರೂ ದಿನ ಬಿಟ್ಟುಹೋಗಿದೆಯೇ? ಕೆಳಗೆ ಆ ದಿನಾಂಕ ಒತ್ತಿ.'],
   legend: ['Green = filled · Red = not filled · Grey = Sunday', 'हरा = भरा हुआ · लाल = नहीं भरा · सलेटी = रविवार', 'हिरवा = भरलेले · लाल = न भरलेले · राखाडी = रविवार', 'ಹಸಿರು = ತುಂಬಿದೆ · ಕೆಂಪು = ತುಂಬಿಲ್ಲ · ಬೂದು = ಭಾನುವಾರ'],
-  lastMonthOpen: ['Last month is not sent yet. Send it before the 15th.', 'पिछला महीना अभी भेजा नहीं गया। 15 तारीख़ से पहले भेजें।', 'मागील महिना अजून पाठवलेला नाही. 15 तारखेपूर्वी पाठवा.', 'ಕಳೆದ ತಿಂಗಳು ಇನ್ನೂ ಕಳುಹಿಸಿಲ್ಲ. 15 ನೇ ತಾರೀಖಿನ ಮೊದಲು ಕಳುಹಿಸಿ.'],
+  lastMonthOpen: ['Last month is not sent yet. Fill it and send it by the 10th. After that it is closed.', 'पिछला महीना अभी भेजा नहीं गया। 10 तारीख़ तक भेजें।', 'मागील महिना अजून पाठवलेला नाही. 10 तारखेपर्यंत पाठवा.', 'ಕಳೆದ ತಿಂಗಳು ಇನ್ನೂ ಕಳುಹಿಸಿಲ್ಲ. 10 ನೇ ತಾರೀಖಿನ ಒಳಗೆ ಕಳುಹಿಸಿ.'],
   total: ['Amount claimed so far', 'अब तक क्लेम की गई रकम', 'आतापर्यंत क्लेम केलेली रक्कम', 'ಇಲ್ಲಿಯವರೆಗೆ ಕ್ಲೇಮ್ ಮಾಡಿದ ಮೊತ್ತ'],
   fare: ['Km money', 'किलोमीटर का पैसा', 'किलोमीटरचे पैसे', 'ಕಿಲೋಮೀಟರ್ ಹಣ'],
   allowance: ['Daily allowance', 'दैनिक भत्ता', 'दैनिक भत्ता', 'ದಿನ ಭತ್ಯೆ'],
@@ -554,7 +614,7 @@ var S = {
   e_bad_code: ['This code is not correct. Ask the office for your link.', 'यह कोड सही नहीं है। ऑफ़िस से अपना लिंक माँगें।', 'हा कोड बरोबर नाही. ऑफिसकडून तुमची लिंक मागा.', 'ಈ ಕೋಡ್ ಸರಿಯಿಲ್ಲ. ಕಚೇರಿಯಿಂದ ನಿಮ್ಮ ಲಿಂಕ್ ಕೇಳಿ.'],
   e_no_grade: ['Your designation is not set up. Tell the office.', 'आपका पद सेट नहीं है। ऑफ़िस को बताएँ।', 'तुमचे पद सेट केलेले नाही. ऑफिसला कळवा.', 'ನಿಮ್ಮ ಹುದ್ದೆ ಸೆಟ್ ಆಗಿಲ್ಲ. ಕಚೇರಿಗೆ ತಿಳಿಸಿ.'],
   e_bad_date: ['Choose a correct date.', 'सही तारीख़ चुनें।', 'योग्य तारीख निवडा.', 'ಸರಿಯಾದ ದಿನಾಂಕ ಆರಿಸಿ.'],
-  e_month_closed: ['This month is closed. Ask the office.', 'यह महीना बंद हो चुका है। ऑफ़िस से पूछें।', 'हा महिना बंद झाला आहे. ऑफिसला विचारा.', 'ಈ ತಿಂಗಳು ಮುಚ್ಚಿದೆ. ಕಚೇರಿಯನ್ನು ಕೇಳಿ.'],
+  e_month_closed: E('This month is locked. Ask the office to open it: the button is on your home screen.'),
   e_future_date: ['This date has not come yet.', 'यह तारीख़ अभी आई नहीं है।', 'ही तारीख अजून आलेली नाही.', 'ಈ ದಿನಾಂಕ ಇನ್ನೂ ಬಂದಿಲ್ಲ.'],
   e_already_sent: ['This month is already sent.', 'यह महीना पहले ही भेजा जा चुका है।', 'हा महिना आधीच पाठवला आहे.', 'ಈ ತಿಂಗಳು ಈಗಾಗಲೇ ಕಳುಹಿಸಲಾಗಿದೆ.'],
   e_need_type: ['Press one button first.', 'पहले एक बटन दबाएँ।', 'आधी एक बटण दाबा.', 'ಮೊದಲು ಒಂದು ಬಟನ್ ಒತ್ತಿ.'],
@@ -601,7 +661,7 @@ var GUIDE = [
     ['Write where you started and every town you visited, in order. Then write the km of the whole trip, together with the way back. Any language is fine.', 'कहाँ से निकले और हर शहर जहाँ गए, क्रम से लिखें। फिर पूरी यात्रा के किलोमीटर लिखें, वापसी मिलाकर। किसी भी भाषा में लिख सकते हैं।', 'कुठून निघालात आणि प्रत्येक गाव जिथे गेलात, क्रमाने लिहा. मग संपूर्ण प्रवासाचे किलोमीटर लिहा, परतीसह. कोणत्याही भाषेत लिहू शकता.', 'ಎಲ್ಲಿಂದ ಹೊರಟಿರಿ ಮತ್ತು ಹೋದ ಪ್ರತಿ ಊರನ್ನು ಕ್ರಮವಾಗಿ ಬರೆಯಿರಿ. ನಂತರ ವಾಪಸ್ ಸೇರಿ ಇಡೀ ಪ್ರಯಾಣದ ಕಿಮೀ ಬರೆಯಿರಿ. ಯಾವುದೇ ಭಾಷೆಯಲ್ಲಿ ಬರೆಯಬಹುದು.']],
   ['🧾', ['Bills need a photo', 'बिल की फ़ोटो ज़रूरी', 'बिलाचा फोटो आवश्यक', 'ಬಿಲ್‌ಗೆ ಫೋಟೋ ಬೇಕು'],
     ['Press "Add a bill". Take a clear photo. Food, tea, auto and taxi are not paid.', '"बिल जोड़ें" दबाएँ। साफ़ फ़ोटो खींचें। खाना, चाय, ऑटो और टैक्सी का पैसा नहीं मिलता।', '"बिल जोडा" दाबा. स्पष्ट फोटो काढा. जेवण, चहा, रिक्षा, टॅक्सीचे पैसे मिळत नाहीत.', '"ಬಿಲ್ ಸೇರಿಸಿ" ಒತ್ತಿ. ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆಯಿರಿ. ಊಟ, ಚಹಾ, ಆಟೋ, ಟ್ಯಾಕ್ಸಿ ಹಣ ಕೊಡುವುದಿಲ್ಲ.']],
-  ['📤', ['Send before the 15th', '15 तारीख़ से पहले भेजें', '15 तारखेपूर्वी पाठवा', '15 ರ ಮೊದಲು ಕಳುಹಿಸಿ'],
+  ['📤', ['Send by the 10th', '10 तारीख़ तक भेजें', '10 तारखेपर्यंत पाठवा', '10 ರ ಒಳಗೆ ಕಳುಹಿಸಿ'],
     ['When the month is over, check that no date is red. Press "Send month to office". Keep the reference number.', 'महीना पूरा होने पर देखें कि कोई तारीख़ लाल न हो। "महीना ऑफ़िस भेजें" दबाएँ। रेफ़रेंस नंबर संभाल कर रखें।', 'महिना संपल्यावर कोणतीही तारीख लाल नाही ना ते पाहा. "महिना ऑफिसला पाठवा" दाबा. संदर्भ क्रमांक जपून ठेवा.', 'ತಿಂಗಳು ಮುಗಿದಾಗ ಯಾವ ದಿನಾಂಕವೂ ಕೆಂಪಾಗಿಲ್ಲ ಎಂದು ನೋಡಿ. "ತಿಂಗಳನ್ನು ಕಚೇರಿಗೆ ಕಳುಹಿಸಿ" ಒತ್ತಿ. ರೆಫರೆನ್ಸ್ ಸಂಖ್ಯೆ ಇಟ್ಟುಕೊಳ್ಳಿ.']],
   ['ℹ️', ['A claim is not a payment', 'क्लेम का मतलब भुगतान नहीं', 'क्लेम म्हणजे पेमेंट नाही', 'ಕ್ಲೇಮ್ ಎಂದರೆ ಪಾವತಿ ಅಲ್ಲ'], S.notPromise],
   ['🔒', ['Keep your PIN secret', 'अपना PIN गुप्त रखें', 'तुमचा PIN गुप्त ठेवा', 'ನಿಮ್ಮ PIN ರಹಸ್ಯವಾಗಿಡಿ'],
@@ -689,7 +749,7 @@ function send(name, args, done, failed) {
   busy = true; error = ''; render();
   call(name, args).then(function (res) {
     busy = false;
-    if (res.ok) { data = res.state; done(); } else if (PIN_GATES.indexOf(res.errors[0]) >= 0) {
+    if (res.ok) { data = known(res.state); done(); } else if (PIN_GATES.indexOf(res.errors[0]) >= 0) {
       pinGate(res.errors[0], data && data.me.name); return;
     } else {
       error = res.errors.map(function (e) { var p = String(e).split(':'), k = 'e_' + p[0]; return S[k] ? t(k).replace('{km}', p[1] || '') : e; }).join(' ');
@@ -699,11 +759,16 @@ function send(name, args, done, failed) {
   }, function () { busy = false; error = t('e_net'); render(); });
 }
 
+/** While the Google script is still the older one, there is no leave yet: the expense form works on. */
+function known(state) {
+  if (!state.leave) state.leave = { from: '9999-12-31', year: '', rules: {}, balance: { casual: {} }, holidays: [], list: [], off: true };
+  return state;
+}
 function login(newCode) {
   view = 'loading'; error = ''; render();
   call('api_login', [newCode]).then(function (res) {
     if (res.ok) {
-      code = newCode; store('code', code); data = res.state; month = data.today.slice(0, 7); view = 'home';
+      code = newCode; store('code', code); data = known(res.state); month = data.today.slice(0, 7); view = 'start';
     } else if (PIN_GATES.indexOf(res.errors[0]) >= 0) {
       code = newCode; store('code', code); pinGate(res.errors[0], res.name); return;
     } else { error = t('e_' + res.errors[0]); view = 'code'; }
@@ -761,7 +826,7 @@ function pinOk() {
     busy = false;
     if (res.ok) {
       store('key.' + code, res.key); pinState = null;
-      data = res.state; month = data.today.slice(0, 7); go('home'); return;
+      data = known(res.state); month = data.today.slice(0, 7); go('start'); return;
     }
     var e = String(res.errors[0]).split(':');
     pinState.value = ''; pinState.first = '';
@@ -836,38 +901,135 @@ function dayProblem(step, d) {
   return '';
 }
 
-function isLocked(m, date) { return !!(m && m.lock && m.lock.locked.indexOf(date) >= 0); }
-function openUnlock(days) {
-  var m = monthData(month);
-  wiz = { kind: 'unlock', days: (days || []).filter(function (d) { return isLocked(m, d); }), d: { reason: '' } };
-  go('unlock');
-}
-function lockedEmpty(m) { return m && m.lock ? m.lock.locked.filter(function (d) { return !m.days[d] && !isSunday(d); }) : []; }
+/** A month that locked after the 10th: what happened to the request. */
 function reqStatus(r) {
-  if (r.status === 'Waiting') return '⏳ ' + t('reqWaiting');
+  if (r.status === 'Waiting') return '⏳ ' + t('reqWaiting').replace('{t}', String(r.askedAt).slice(0, 10));
   if (r.status === 'Refused') return '✖ ' + t('reqRefused') + (r.note ? ': ' + r.note : '');
-  return String(r.openUntil) > (data.now || '') ? '🔓 ' + t('reqOpen').replace('{t}', String(r.openUntil).slice(0, 16)) : '✓ ' + t('reqOver');
+  return t('reqOver');
 }
-function requestsHtml(m) {
-  if (!m.lock || !m.lock.requests.length) return '';
-  return '<div class="card"><div class="card-title">' + esc(t('yourRequests')) + '</div>' + m.lock.requests.map(function (r) {
-    return '<div class="row"><span>' + esc(r.days.map(function (d) { return +d.slice(8); }).join(', ')) + '<br><small>' + esc(r.reason) + '</small></span><span class="amt"><small>' + esc(reqStatus(r)) + '</small></span></div>';
-  }).join('') + '</div>';
+function locksHtml() {
+  return data.months.filter(function (x) { return x.openUntil; }).map(function (x) {
+    return '<div class="banner" data-tab="home days" data-say><b>🔓 ' + esc(t('openedTitle').replace('{m}', fmtMonth(x.month)).replace('{t}', x.openUntil.slice(0, 16))) + '</b><small>' + esc(t('openedHow')) + '</small>' +
+      (x.month === month ? '' : '<small><button type="button" class="link" data-act="month" data-v="' + x.month + '">' + esc(fmtMonth(x.month)) + ' ›</button></small>') + '</div>';
+  }).join('') + (data.locked || []).map(function (x) {
+    var r = x.request, waiting = r && r.status === 'Waiting';
+    return '<div class="banner" data-tab="home days" data-say><b>🔒 ' + esc(t('lockedTitle').replace('{m}', fmtMonth(x.month))) + '</b><small>' + esc(r ? reqStatus(r) : t('lockedWhy')) + '</small>' +
+      (waiting ? '' : '<small><button type="button" class="link" data-act="unlock" data-v="' + x.month + '">' + esc(t('askUnlock').replace('{m}', fmtMonth(x.month))) + ' ›</button></small>') + '</div>';
+  }).join('');
 }
 function unlockHtml() {
-  var m = monthData(month);
-  var h = question('q_unlock', 'h_unlock') + '<p class="note">' + esc(fmtMonth(month)) + '</p><div class="chips">' + m.lock.locked.map(function (d) {
-    var on = wiz.days.indexOf(d) >= 0;
-    return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="pickday" data-v="' + d + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '🔒 ') + (+d.slice(8)) + (m.days[d] ? ' · ' + esc(t('filledMark')) : '') + '</button>';
-  }).join('') + '</div>' +
+  return question('q_unlock', 'h_unlock').split('{m}').join(esc(fmtMonth(wiz.month))) +
     '<label for="f_reason" style="margin-top:16px">' + esc(t('unlockWhy')) + '</label><textarea id="f_reason" data-f="reason" rows="3" maxlength="300">' + esc(wiz.d.reason) + '</textarea>';
-  return h + requestsHtml(m);
+}
+
+/* ── leave ─────────────────────────────────────────────────────────────────────────────────────────── */
+var LEAVE_KINDS = ['casual', 'sick', 'earned', 'emergency', 'comp', 'unpaid'];
+var LEAVE_ICONS = { casual: '🌴', sick: '🤒', earned: '✈️', emergency: '🚨', comp: '🔄', unpaid: '📝' };
+var leaveMonth = '';
+function leaveOn(date) { return data.leave.list.filter(function (l) { return (l.status === 'Approved' || l.status === 'Waiting') && l.dates.indexOf(date) >= 0; })[0]; }
+function holidayOn(date) { var h = data.leave.holidays.filter(function (x) { return x.date === date; })[0]; return h ? h.name : ''; }
+function plusDays(date, n) { var d = utc(date); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function fmtShort(d) { return utc(d).toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); }
+function fmtSpan(l) { return l.from === l.to ? fmtShort(l.from) + (l.half ? ' · ' + t('leaveHalf') : '') : fmtShort(l.from) + ' – ' + fmtShort(l.to); }
+function switchHtml(on) {
+  if (data.leave.off) return '';
+  return '<div class="switch">' + [['home', '🧾 ' + t('swExpense')], ['leave', '🌴 ' + t('swLeave')]].map(function (x) {
+    return '<button type="button" data-act="' + x[0] + '" class="' + (on === x[0] ? 'on' : '') + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+}
+function startHtml() {
+  var b = data.leave.balance, waiting = data.leave.list.filter(function (l) { return l.status === 'Waiting'; }).length;
+  return '<div class="hi"><span class="av" aria-hidden="true">' + esc(initials(data.me.name)) + '</span><span><small>' + esc(t('welcome')) + '</small><b>' + esc(data.me.name) + '</b></span></div>' +
+    question('chooseTitle', '') + big('leave', '🌴', t('goLeave'), waiting ? waiting + ' · ' + t('st_Waiting') : t('lv_casual') + ': ' + t('leftOf').replace('{n}', b.casual.left), '') +
+    big('home', '🧾', t('goExpense'), t('goExpenseSub'), '') + '<p class="center"><button type="button" class="link" data-act="logout">' + esc(t('notYou')) + '</button></p>';
+}
+/** One month of days. cell(date) gives {cls, icon, off, act}. */
+function leaveCal(m, min, max, cell) {
+  var h = '<div class="calhead"><button type="button" data-act="lmonth" data-v="-1" aria-label="Previous month"' + (m <= min ? ' disabled' : '') + '>‹</button><b>' + esc(fmtMonth(m)) + '</b><button type="button" data-act="lmonth" data-v="1" aria-label="Next month"' + (m >= max ? ' disabled' : '') + '>›</button></div><div class="cal">';
+  for (var w = 0; w < 7; w++) h += '<em>' + esc(new Date(Date.UTC(2026, 0, 4 + w)).toLocaleDateString(locale(), { weekday: 'narrow', timeZone: 'UTC' })) + '</em>';
+  for (var b = 0; b < utc(m + '-01').getUTCDay(); b++) h += '<span></span>';
+  for (var n = 1; n <= daysIn(m); n++) {
+    var date = dateOf(m, n), l = leaveOn(date), hol = holidayOn(date), c = cell(date, l, hol);
+    var cls = c.cls || (l ? (l.status === 'Approved' ? 'lv' : 'lw') : hol ? 'hd' : isSunday(date) ? 'sun' : '');
+    h += '<button type="button" class="' + cls + '" data-act="' + (c.act || 'lday') + '" data-v="' + date + '"' + (c.off ? ' disabled' : '') + ' aria-label="' + esc(fmtDate(date) + (hol ? ', ' + hol : '') + (l ? ', ' + l.name + ' ' + l.status : '')) + '">' + n +
+      '<span>' + (l ? (l.status === 'Approved' ? LEAVE_ICONS[l.type] : '⏳') : hol ? '🎉' : '') + '</span></button>';
+  }
+  return h + '</div>';
+}
+function shiftMonth(m, by) { return new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + by, 1)).toISOString().slice(0, 7); }
+function leaveLimits() {
+  var now = data.today.slice(0, 7), first = data.leave.from.slice(0, 7), low = shiftMonth(now, -2);
+  return { min: low > first ? low : (now < first ? now : first), max: shiftMonth(now > first ? now : first, 11) };
+}
+function leaveHtml() {
+  var v = data.leave, lim = leaveLimits();
+  if (!leaveMonth) leaveMonth = v.from > data.today ? v.from.slice(0, 7) : data.today.slice(0, 7);
+  var h = switchHtml('leave');
+  if (data.today < v.from) h += '<p class="notice">' + esc(t('leaveStarts').replace('{d}', fmtDate(v.from) + ' ' + v.from.slice(0, 4))) + '</p>';
+  h += big('lnew', '＋', t('goLeave'), t('h_leaveType'), 'primary');
+  h += '<div class="card-title" style="margin-top:18px">' + esc(t('leaveBalance').replace('{y}', v.year)) + '</div><div class="bal">' + ['casual', 'earned', 'sick', 'comp'].map(function (k) {
+    var b = v.balance[k];
+    return '<div><small>' + LEAVE_ICONS[k] + ' ' + esc(t('lv_' + k)) + '</small><b>' + esc(b.left === null ? b.used : b.left) + '</b><small>' + esc(b.left === null ? t('usedOf').replace('{n} ', '') : t('leftOf').replace('{n} ', '') + ' · ' + t('usedOf').replace('{n}', b.used)) + '</small></div>';
+  }).join('') + '</div>';
+  var swatch = ['#5B2A9E', '#E0A100', '#A3215B'];
+  h += '<div class="card">' + leaveCal(leaveMonth, lim.min, lim.max, function (d, l, hol) { return { off: !l && !hol }; }) +
+    '<div class="legend">' + t('lvLegend').split(' · ').map(function (x, i) { return '<span><i style="background:' + swatch[i] + '"></i>' + esc(x) + '</span>'; }).join('') + '</div></div>';
+  h += '<div class="card"><div class="card-title">' + esc(t('myRequests')) + '</div>' + (v.list.map(function (l) {
+    var cls = { Waiting: 'wait', Approved: 'ok', Refused: 'no' }[l.status] || '';
+    return '<div class="req"><div class="top"><span>' + LEAVE_ICONS[l.type] + ' ' + esc(l.name) + '<small>' + esc(fmtSpan(l) + ' · ' + t('leaveDaysN').replace('{n}', l.days)) + '</small></span><span class="pill ' + cls + '">' + esc(t('st_' + l.status)) + '</span></div>' +
+      '<small>' + esc(l.reason) + '</small>' + (l.special ? '<small>⚠️ ' + esc(t('specialMark') + ': ' + l.special) + '</small>' : '') + (l.check ? '<small>📄 ' + esc(l.check) + '</small>' : '') +
+      (l.by && l.status !== 'Waiting' ? '<small>' + esc(t('st_' + l.status) + ' · ' + l.by + (l.note ? ': “' + l.note + '”' : '')) + '</small>' : '') +
+      (l.canCancel ? '<button type="button" class="link bad" data-act="lcancel" data-v="' + esc(l.id) + '">' + esc(armed === l.id ? t('cancelSure') : t('cancelLeave')) + '</button>' : '') + '</div>';
+  }).join('') || '<p class="note" style="margin:0">' + esc(t('noRequests')) + '</p>') + '</div>';
+  var hols = v.holidays.filter(function (x) { return x.date >= data.today; }).slice(0, 12);
+  return h + '<div class="card"><div class="card-title">' + esc(t('holidaysTitle')) + '<small>' + esc(data.me.state || '') + '</small></div>' +
+    (hols.map(function (x) { return row('🎉 ' + x.name, fmtShort(x.date) + ' ' + x.date.slice(0, 4)); }).join('') || '<p class="note" style="margin:0">' + esc(t('noHolidays')) + '</p>') + '</div>';
+}
+/** The first and last day this kind of leave can be chosen for. The server checks everything again. */
+function leaveWindow(type) {
+  var r = data.leave.rules, today = data.today, min = data.leave.from, max = plusDays(today, 366);
+  var low = { casual: plusDays(today, r.casual.notice), sick: plusDays(today, -r.sick.back), earned: plusDays(today, 1), emergency: plusDays(today, -r.emergency.back), comp: plusDays(today, 1),
+    unpaid: data.months.filter(function (m) { return !m.sent; }).map(function (m) { return m.month + '-01'; }).sort()[0] || today }[type];
+  if (type === 'emergency') max = plusDays(today, r.emergency.ahead);
+  return { min: low > min ? low : min, max: max };
+}
+function leaveCount() {
+  var n = 0;
+  if (wiz.from) for (var d = wiz.from; d <= wiz.to; d = plusDays(d, 1)) if (wiz.type === 'earned' || (!isSunday(d) && !holidayOn(d))) n++;
+  return wiz.half && n ? 0.5 : n;
+}
+function leaveDatesHtml() {
+  var w = leaveWindow(wiz.type), top = w.max.slice(0, 7), low = w.min.slice(0, 7);
+  var h = question('q_leaveDates', 'h_leaveDates') + '<p class="trip-line">' + LEAVE_ICONS[wiz.type] + ' ' + esc(t('lv_' + wiz.type)) + '<small style="display:block;font-weight:450;color:var(--muted)">' + esc(t('lh_' + wiz.type)) + '</small></p>';
+  if (low > top) return h + '<div class="error"><span>⚠️</span><span>' + esc(t('e_leave_start')) + '</span></div>';
+  if (wiz.cal < low) wiz.cal = low;
+  if (wiz.cal > top) wiz.cal = top;
+  h += '<div class="card">' + leaveCal(wiz.cal, low, top, function (d, l, hol) {
+    var m = monthData(d.slice(0, 7)), x = m && m.days[d];
+    return { act: 'lpick', off: d < w.min || d > w.max || !!l || !!hol || isSunday(d) || !!(m && m.sent) || !!(x && WORKED.indexOf(x.type) >= 0 && x.type !== 'half'),
+      cls: d === wiz.from || d === wiz.to ? 'pick' : wiz.from && d > wiz.from && d < wiz.to ? 'in' : '' };
+  }) + '</div>';
+  if (wiz.from && wiz.from === wiz.to && wiz.type !== 'comp') h += '<div class="chips">' + [[false, 'leaveFull'], [true, 'leaveHalf']].map(function (x) {
+    return '<button type="button" data-act="lhalf" data-v="' + (x[0] ? 1 : 0) + '" class="' + (wiz.half === x[0] ? 'on' : '') + '" aria-pressed="' + (wiz.half === x[0]) + '">' + esc(t(x[1])) + '</button>'; }).join('') + '</div>';
+  h += '<div class="card"><b>' + esc(wiz.from ? fmtSpan(wiz) + ' · ' + t('leaveDaysN').replace('{n}', leaveCount()) : t('leaveNone')) + '</b>' + (wiz.type === 'earned' ? '' : '<p class="note" style="margin:4px 0 0">' + esc(t('leaveNoCount')) + '</p>') + '</div>' +
+    '<label for="f_reason">' + esc(t('leaveReason')) + '</label><textarea id="f_reason" data-f="reason" rows="3" maxlength="300">' + esc(wiz.d.reason) + '</textarea>';
+  if (wiz.special) h += '<div class="banner" id="special" data-say><b>⚠️ ' + esc(t('specialTitle')) + '</b>' + wiz.special.map(function (k) { return '<small>• ' + esc(S['sp_' + k] ? t('sp_' + k) : k) + '</small>'; }).join('') + '<small style="margin-top:6px">' + esc(t('specialHow')) + '</small></div>';
+  return h;
+}
+function sendLeave() {
+  var input = { type: wiz.type, from: wiz.from, to: wiz.to, half: wiz.half, reason: wiz.d.reason, special: !!wiz.special };
+  send('api_askLeave', [code, input], function () { leaveMonth = wiz.from.slice(0, 7); view = 'leavesent'; }, function (errors) {
+    var m = /^special:(.+)$/.exec(String(errors[0]));
+    if (!m) return;
+    error = ''; wiz.special = m[1].split(',');
+    setTimeout(function () { var el = document.getElementById('special'); if (el) el.scrollIntoView({ block: 'center' }); }, 30);
+  });
 }
 
 function openDay(date) {
   var m = monthData(date.slice(0, 7));
   if (!m || m.sent) return;
-  if (isLocked(m, date)) { month = date.slice(0, 7); openUnlock([date]); return; }
+  var lv = leaveOn(date);
+  if (lv && (lv.status === 'Waiting' || !lv.half)) { go('home'); error = t(lv.status === 'Waiting' ? 'e_leave_waiting' : 'e_on_leave'); render(); return; }
   var saved = m.days[date], d = {};
   if (saved) {
     Object.keys(saved).forEach(function (k) { d[k] = saved[k]; });
@@ -1053,8 +1215,13 @@ function stepHtml(step) {
   var d = wiz.d;
   if (step === 'type') {
     var kinds = ['work', 'ex', 'out', 'meet', 'half', 'leave', 'hol', 'off'];
+    var lv = leaveOn(wiz.date), hol = holidayOn(wiz.date);
+    if (lv) kinds = ['half']; // approved half-day leave: fill the half worked
+    else if (wiz.date >= data.leave.from) kinds = kinds.filter(function (k) { return k !== 'leave' && k !== 'half'; });
+    if (hol) kinds = ['hol'].concat(kinds.filter(function (k) { return k !== 'hol'; }));
     if (isSunday(wiz.date)) kinds.unshift('sun');
-    return question('q_type', 'h_type') + kinds.map(function (k) { return big('type', TYPE_ICONS[k], t('t_' + k), t('d_' + k), d.type === k ? 'on' : '', k); }).join('');
+    return question('q_type', 'h_type') + (hol ? '<p class="notice">🎉 ' + esc(hol) + '</p>' : '') + (lv ? '<p class="notice">' + esc(t('e_half_leave')) + '</p>' : '') + kinds.map(function (k) { return big('type', TYPE_ICONS[k], t('t_' + k), t('d_' + k), d.type === k ? 'on' : '', k); }).join('') +
+      (!lv && wiz.date >= data.leave.from ? big('leave', '🌴', t('goLeave'), '', '') : '');
   }
   if (step === 'trip') return tripHtml(d);
   if (step === 'km') return question('q_km', d.type === 'ex' ? 'h_km' : 'h_kmMaybe') + '<p class="trip-line">' + esc(tripLine(d)) + '</p>' +
@@ -1105,7 +1272,7 @@ function recentHtml(m) {
 }
 function homeHtml() {
   var m = monthData(month), today = data.today, s = m.totals, me = data.me, thisMonth = month === today.slice(0, 7);
-  var h = '<div class="home tab-' + homeTab + '"><div class="col-a">' +
+  var h = '<div class="home tab-' + homeTab + '"><div class="col-a">' + switchHtml('home') +
     '<div class="hi" data-tab="home"><span class="av" aria-hidden="true">' + esc(initials(me.name)) + '</span><span><small>' + esc(t('welcome')) + '</small><b>' + esc(me.name) + '</b></span></div>' +
     '<section class="hero" data-tab="home stats"><div class="hero-top"><span>' + esc(t('total') + ' · ' + fmtMonth(month)) + '</span><img src="' + MARK + '" alt=""></div>' +
     '<b class="hero-amt">' + rs(s.total) + '</b>' +
@@ -1115,14 +1282,9 @@ function homeHtml() {
       act('bill', ICON.bill, t('addBill')) + act('sendview', ICON.send, t('sendMonth'))) + '</div>';
   h += '<div class="months">' + data.months.slice().reverse().map(function (x) { return '<button type="button" data-act="month" data-v="' + x.month + '" class="' + (x.month === month ? 'on' : '') + '">' + esc(fmtMonth(x.month)) + '</button>'; }).join('') + '</div>';
   var prev = data.months[1];
-  if (prev && !prev.sent && Object.keys(prev.days).length && month !== prev.month) h += '<div class="error" data-tab="home"><span>⚠️</span><span>' + esc(t('lastMonthOpen')) + '</span></div>';
+  h += locksHtml();
+  if (prev && !prev.sent && !prev.sentBack && !prev.openUntil && month !== prev.month) h += '<div class="error" data-tab="home"><span>⚠️</span><span>' + esc(t('lastMonthOpen')) + '</span></div>';
   if (m.sentBack) h += '<div class="banner" data-say><b>↩ ' + esc(t('sentBackTitle')) + '</b>' + (m.sentBack.reason ? '<q>' + esc(m.sentBack.reason) + '</q>' : '') + '<small>' + esc(t('sentBackHow')) + '</small></div>';
-  if (!m.sent && m.lock) {
-    var empty = lockedEmpty(m), waiting = m.lock.waiting, openDays = Object.keys(m.lock.open);
-    if (empty.length || waiting || openDays.length) h += '<div class="banner" data-tab="home days" data-say><b>🔒 ' + esc(empty.length ? t('lockedEmpty').replace('{n}', empty.length) : t('lockedNote')) + '</b>' +
-      (m.lock.requests[0] ? '<small>' + esc(reqStatus(m.lock.requests[0])) + '</small>' : '') +
-      (empty.length && !waiting ? '<small><button type="button" class="link" data-act="unlock">' + esc(t('askUnlock')) + ' ›</button></small>' : '') + '</div>';
-  }
   if (m.sent) h += '<div class="ok" data-tab="home">✅ ' + esc(t('sentOn')) + '<br>' + esc(t('reference') + ': ' + m.sent.reference) + '</div><p class="note" data-tab="home" data-say>' + esc(t('askOffice')) + '</p>';
   h += '<div data-tab="home">' + notice() + '</div>' + recentHtml(m) + '</div><div class="col-b">';
   h += '<div class="minis" data-tab="stats">' + [['📅', s.worked, t('daysWorked')], ['🛣️', s.km, t('km')], ['🏖️', s.leave, t('leaveDays')]].map(function (x) {
@@ -1138,9 +1300,9 @@ function homeHtml() {
   for (var b = 0; b < utc(month + '-01').getUTCDay(); b++) cal += '<span></span>';
   for (var n = 1; n <= daysIn(month); n++) {
     var date = dateOf(month, n), day = m.days[date];
-    var locked = !m.sent && isLocked(m, date), open = !m.sent && m.lock && m.lock.open[date];
-    var cls = (day ? 'done' : isSunday(date) ? 'sun' : date < today ? 'miss' : '') + (date === today ? ' today' : '') + (locked ? ' locked' : '') + (open ? ' opened' : '');
-    cal += '<button type="button" class="' + cls + '" data-act="day" data-v="' + date + '" aria-label="' + esc(fmtDate(date)) + (locked ? ' 🔒' : '') + '"' + (date > today || m.sent ? ' disabled' : '') + '>' + n + '<span>' + (locked ? '🔒' : open ? '🔓' : day ? TYPE_ICONS[day.type] : '') + '</span></button>';
+    var lv = leaveOn(date), hol = holidayOn(date);
+    var cls = (lv && !(day && lv.half) ? (lv.status === 'Approved' ? 'lv' : 'lw') : day ? 'done' : hol ? 'hd' : isSunday(date) ? 'sun' : date < today ? 'miss' : '') + (date === today ? ' today' : '');
+    cal += '<button type="button" class="' + cls + '" data-act="day" data-v="' + date + '" aria-label="' + esc(fmtDate(date)) + '"' + (date > today || m.sent ? ' disabled' : '') + '>' + n + '<span>' + (lv && !(day && lv.half) ? (lv.status === 'Approved' ? LEAVE_ICONS[lv.type] : '⏳') : day ? TYPE_ICONS[day.type] : hol ? '🎉' : '') + '</span></button>';
   }
   var swatch = ['var(--ok)', 'var(--bad)', '#C3CAD3'];
   h += cal + '</div><div class="legend">' + t('legend').split(' · ').map(function (x, i) { return '<span><i style="background:' + swatch[i] + '"></i>' + esc(x) + '</span>'; }).join('') + '</div></div>';
@@ -1178,14 +1340,12 @@ function reviewHtml(m) {
 
 function sendHtml() {
   var m = monthData(month), s = m.totals, missing = [];
-  for (var n = 1; n <= daysIn(month); n++) { var date = dateOf(month, n); if (!m.days[date] && !isSunday(date) && date <= data.today && !isLocked(m, date)) missing.push(date); }
-  var lockedNot = lockedEmpty(m);
+  for (var n = 1; n <= daysIn(month); n++) { var date = dateOf(month, n); if (!m.days[date] && !isSunday(date) && !holidayOn(date) && date <= data.today) missing.push(date); }
   var over = data.today >= dateOf(month, daysIn(month));
   var h = question('q_send', 'h_send') + '<div class="card">' + row(t('date'), fmtMonth(month)) + row(t('daysWorked'), s.worked) + row(t('leaveDays'), s.leave) + row(t('km'), s.km) +
     row(t('fare'), rs(s.fare)) + row(t('allowance'), rs(s.allowance)) + row(t('bills'), rs(s.other)) + '<div class="center"><div class="money">' + rs(s.total) + '</div></div></div>' + notice();
   if (!over) return h + '<div class="error"><span>⚠️</span><span>' + esc(t('e_month_not_over')) + '</span></div>';
-  if (m.lock && m.lock.waiting) return h + '<div class="error"><span>⏳</span><span>' + esc(t('e_unlock_waiting')) + '</span></div>';
-  if (lockedNot.length) h += '<div class="banner"><b>🔒 ' + esc(t('lockedSend')) + '</b><small>' + esc(lockedNot.map(function (d) { return +d.slice(8); }).join(', ')) + '</small><small><button type="button" class="link" data-act="unlock">' + esc(t('askUnlock')) + ' ›</button></small></div>';
+  if (data.leave.list.some(function (l) { return l.status === 'Waiting' && l.dates.some(function (d) { return d.slice(0, 7) === month; }); })) return h + '<div class="error"><span>⏳</span><span>' + esc(t('e_leave_undecided')) + '</span></div>';
   if (missing.length) return h + '<div class="error"><span>⚠️</span><span>' + esc(t('fillThese')) + '</span></div><div class="chips">' + missing.map(function (d) { return '<button type="button" data-act="day" data-v="' + d + '">' + (+d.slice(8)) + '</button>'; }).join('') + '</div>';
   return h + '<div class="card check"><input type="checkbox" id="agree" data-agree ' + (wiz.agreed ? 'checked' : '') + '><label for="agree" style="margin:0" data-say>' + esc(t('declare')) + '</label></div>';
 }
@@ -1209,6 +1369,23 @@ function render() {
     h = brandPanel() + question('enterCode', 'codeHelp') + '<input id="code" type="text" autocapitalize="characters" autocomplete="off" maxlength="16" aria-label="' + esc(t('enterCode')) + '">' + big('login', '🔑', t('open'), '', 'primary');
   } else if (view === 'home') {
     h = homeHtml();
+  } else if (view === 'start') {
+    h = data.leave.off ? homeHtml() : startHtml();
+  } else if (view === 'leave') {
+    h = leaveHtml();
+  } else if (view === 'leavetype') {
+    h = question('q_leaveType', 'h_leaveType') + LEAVE_KINDS.map(function (k) {
+      var b = data.leave.balance[k];
+      return big('ltype', LEAVE_ICONS[k], t('lv_' + k) + (b.left === null ? '' : ' · ' + t('leftOf').replace('{n}', b.left)), t('lh_' + k), '', k);
+    }).join('');
+    buttons = btn('leave', '‹ ' + t('back'));
+  } else if (view === 'leavedates') {
+    h = leaveDatesHtml();
+    buttons = btn('lnew', '‹ ' + t('back')) + btn('lsend', busy ? t('saving') : wiz.special ? '⚠️ ' + t('sendSpecial') : '📨 ' + t('sendRequest'), 'go');
+  } else if (view === 'leavesent') {
+    h = '<div class="receipt"><div class="badge">' + ICON.check + '</div><h1>' + esc(t('leaveSent')) + '</h1><p>' + esc(t('leaveSentHow')) + '</p>' +
+      row(t('lv_' + wiz.type), fmtSpan(wiz)) + '</div>';
+    buttons = btn('leave', t('swLeave'), 'go');
   } else if (view === 'wizard') {
     var isDay = wiz.kind === 'day', steps = isDay ? daySteps(wiz.d) : billSteps(wiz.d), step = steps[wiz.i];
     h = '<div class="steps"><span>' + (isDay ? '📅 <b>' + esc(fmtDate(wiz.date)) + '</b>' : '🧾 <b>' + esc(t('addBill')) + '</b> · ' + esc(fmtMonth(month))) + '</span><span>' + (wiz.i > 0 ? (wiz.i + 1) + ' / ' + steps.length : '') + '</span></div>' +
@@ -1225,7 +1402,7 @@ function render() {
     h = unlockHtml();
     buttons = btn('home', '‹ ' + t('back')) + btn('askunlock', busy ? t('saving') : '📨 ' + t('sendRequest'), 'go');
   } else if (view === 'unlocked') {
-    h = '<div class="receipt"><div class="badge">' + ICON.check + '</div><h1>' + esc(t('unlockSent')) + '</h1><p>' + esc(fmtMonth(month)) + '</p></div>';
+    h = '<div class="receipt"><div class="badge">' + ICON.check + '</div><h1>' + esc(t('unlockSent')) + '</h1><p>' + esc(fmtMonth(wiz.month)) + '</p></div>';
     buttons = btn('home', t('home'), 'go');
   } else if (view === 'send') {
     h = sendHtml();
@@ -1276,6 +1453,27 @@ var actions = {
   month: function (v) { month = v; go('home'); },
   day: function (v) { openDay(v); window.scrollTo(0, 0); },
   home: function () { go('home'); },
+  leave: function () { go('leave'); },
+  lnew: function () { go('leavetype'); },
+  ltype: function (v) { var w = leaveWindow(v); wiz = { kind: 'leave', type: v, from: '', to: '', half: false, d: { reason: '' }, special: null, cal: (w.min > data.today ? w.min : data.today).slice(0, 7) }; go('leavedates'); },
+  lmonth: function (v) { if (view === 'leavedates') wiz.cal = shiftMonth(wiz.cal, +v); else leaveMonth = shiftMonth(leaveMonth, +v); render(); },
+  lpick: function (v) {
+    if (wiz.from && wiz.from === wiz.to && v > wiz.from) wiz.to = v; else { wiz.from = v; wiz.to = v; }
+    if (wiz.from !== wiz.to) wiz.half = false;
+    wiz.special = null; error = ''; render();
+  },
+  lhalf: function (v) { wiz.half = v === '1'; wiz.special = null; render(); },
+  lday: function () {},
+  lsend: function () {
+    if (!wiz.from) { error = t('e_need_leave_dates'); render(); return; }
+    if (!String(wiz.d.reason || '').trim()) { error = t('e_need_leave_reason'); render(); return; }
+    sendLeave();
+  },
+  lcancel: function (v) {
+    if (armed !== v) { armed = v; render(); return; }
+    armed = '';
+    send('api_cancelLeave', [code, v], function () {});
+  },
   tab: function (v) {
     homeTab = v; go('home');
     var el = window.innerWidth >= 980 && document.querySelector('.col-b [data-tab~="' + v + '"]');   // computers show everything: go to that part
@@ -1312,12 +1510,10 @@ var actions = {
     send('api_removeBill', [code, v], function () {});
   },
   sendview: function () { wiz = { agreed: false }; go('send'); },
-  unlock: function () { openUnlock(lockedEmpty(monthData(month))); },
-  pickday: function (v) { var i = wiz.days.indexOf(v); if (i >= 0) wiz.days.splice(i, 1); else wiz.days.push(v); error = ''; render(); },
+  unlock: function (v) { wiz = { kind: 'unlock', month: v, d: { reason: '' } }; go('unlock'); },
   askunlock: function () {
-    if (!wiz.days.length) { error = t('e_need_unlock_days'); render(); return; }
     if (!String(wiz.d.reason || '').trim()) { error = t('e_need_unlock_reason'); render(); return; }
-    send('api_askUnlock', [code, month, wiz.days, wiz.d.reason], function () { view = 'unlocked'; });
+    send('api_askUnlock', [code, wiz.month, wiz.d.reason], function () { view = 'unlocked'; });
   },
   submit: function () {
     if (!wiz.agreed) { error = t('e_need_agree'); render(); return; }
