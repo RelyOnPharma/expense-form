@@ -348,6 +348,7 @@
   .rc-amt small { display:block; font-family:var(--sans); font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0; }
   .receipt .row { text-align:left; }
   main.tabs { padding-bottom:120px; }
+  .cert { display:flex; gap:12px; align-items:flex-start; background:var(--brand-tint); color:var(--brand-2); border-radius:16px; padding:13px 14px; margin:12px 0; font-size:15.5px; line-height:1.4; } .cert i { font-style:normal; font-size:22px; } .cert b { display:block; } .cert.must { background:#FFE9B8; color:#5A3800; }
   /* what to do now */
   .sec { margin:20px 4px 10px; }
   .task { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:13px 14px; margin:0 0 10px; font-size:16px; box-shadow:var(--shadow); }
@@ -476,7 +477,9 @@ var S = {
   e_need_work: E('Choose what you did.'), e_need_summary: E('Write one line about your day.'),
   lv_casual: E('Casual leave'), lv_sick: E('Sick leave'), lv_earned: E('Earned leave'), lv_emergency: E('Emergency leave'), lv_comp: E('Comp-off'), lv_unpaid: E('Unpaid leave'),
   lh_casual: E('Planned. Apply at least 7 days before, up to 4 days in a row.'),
-  lh_sick: E('Not well. Today, the last 7 days, or ahead. More than 2 days: give the office a doctor’s certificate.'),
+  lh_sick: E('Not well. Today, the last 7 days, or ahead. The office may ask for a doctor’s certificate.'),
+  certTitle: E('Doctor’s certificate'), certMay: E('The office may ask for a doctor’s certificate before it approves this leave. Keep it ready.'),
+  certMust: E('This is more than {n} days, so the office may ask you for a doctor’s certificate before it approves this leave. Keep it ready.'),
   lh_earned: E('Long leave. Apply 30 days before. Sundays and holidays in between count as leave.'),
   lh_emergency: E('Sudden and cannot wait. From 3 days ago to 6 days ahead. Taken from casual leave.'),
   lh_comp: E('For a company holiday you worked. Use it within 30 days.'),
@@ -1293,7 +1296,7 @@ function leaveHtml() {
   h += '<div class="card"><div class="card-title">' + esc(t('myRequests')) + '</div>' + (v.list.map(function (l) {
     var cls = { Waiting: 'wait', Approved: 'ok', Refused: 'no' }[l.status] || '';
     return '<div class="req"><div class="top"><span>' + LEAVE_ICONS[l.type] + ' ' + esc(l.name) + '<small>' + esc(fmtSpan(l) + ' · ' + t('leaveDaysN').replace('{n}', l.days)) + '</small></span><span class="pill ' + cls + '">' + esc(t('st_' + l.status)) + '</span></div>' +
-      '<small>' + esc(l.reason) + '</small>' + (l.special ? '<small>⚠️ ' + esc(t('specialMark') + ': ' + l.special) + '</small>' : '') + (l.check ? '<small>📄 ' + esc(l.check) + '</small>' : '') +
+      '<small>' + esc(l.reason) + '</small>' + (l.special ? '<small>⚠️ ' + esc(t('specialMark') + ': ' + l.special) + '</small>' : '') + (l.type === 'sick' && l.status === 'Waiting' ? certHtml(l.days) : l.check ? '<small>📄 ' + esc(l.check) + '</small>' : '') +
       (l.by && l.status !== 'Waiting' ? '<small>' + esc(t('st_' + l.status) + ' · ' + l.by + (l.note ? ': “' + l.note + '”' : '')) + '</small>' : '') +
       (l.status === 'Waiting' ? '<small>⏳ ' + esc(!l.stage ? t('stageNew') : l.stage === 'review' ? t('stageReview') : t('stageOk').replace('{n}', l.stage)) + '</small>' : '') +
       (l.status === 'Approved' && l.to >= data.today ? '<small>' + esc(t('onlyMdCancels')) + '</small>' : '') +
@@ -1318,6 +1321,11 @@ function leaveCount() {
 }
 /** More than 4 casual or emergency days in a row can never be sent. The server also counts leave next to these days. */
 function tooLong() { return (wiz.type === 'casual' || wiz.type === 'emergency') && leaveCount() > 4; }
+/** Sick leave: say clearly, before and after sending, whether a doctor's certificate is needed or may be asked for. */
+function certHtml(days) {
+  var most = data.leave.rules.sick.certificateAfter || 2, must = days > most;
+  return '<div class="cert' + (must ? ' must' : '') + '"><i aria-hidden="true">📄</i><span><b>' + esc(t('certTitle')) + '</b>' + esc(t(must ? 'certMust' : 'certMay').replace('{n}', most)) + '</span></div>';
+}
 function leaveDatesHtml() {
   var w = leaveWindow(wiz.type), top = w.max.slice(0, 7), low = w.min.slice(0, 7);
   var h = question('q_leaveDates', 'h_leaveDates') + '<p class="trip-line">' + LEAVE_ICONS[wiz.type] + ' ' + esc(t('lv_' + wiz.type)) + '<small style="display:block;font-weight:450;color:var(--muted)">' + esc(t('lh_' + wiz.type)) + '</small></p>';
@@ -1332,7 +1340,7 @@ function leaveDatesHtml() {
   if (wiz.from && wiz.from === wiz.to && wiz.type !== 'comp') h += '<div class="chips">' + [[false, 'leaveFull'], [true, 'leaveHalf']].map(function (x) {
     return '<button type="button" data-act="lhalf" data-v="' + (x[0] ? 1 : 0) + '" class="' + (wiz.half === x[0] ? 'on' : '') + '" aria-pressed="' + (wiz.half === x[0]) + '">' + esc(t(x[1])) + '</button>'; }).join('') + '</div>';
   h += '<div class="card"><b>' + esc(wiz.from ? fmtSpan(wiz) + ' · ' + t('leaveDaysN').replace('{n}', leaveCount()) : t('leaveNone')) + '</b>' + (wiz.type === 'earned' ? '' : '<p class="note" style="margin:4px 0 0">' + esc(t('leaveNoCount')) + '</p>') + '</div>' +
-    '<label for="f_reason">' + esc(t('leaveReason')) + '</label><textarea id="f_reason" data-f="reason" rows="3" maxlength="300">' + esc(wiz.d.reason) + '</textarea>';
+    (wiz.type === 'sick' ? certHtml(leaveCount()) : '') + '<label for="f_reason">' + esc(t('leaveReason')) + '</label><textarea id="f_reason" data-f="reason" rows="3" maxlength="300">' + esc(wiz.d.reason) + '</textarea>';
   if (tooLong() && !error) h += '<div class="error"><span>⚠️</span><span>' + esc(t('e_casual_row')) + '</span></div>';
   if (wiz.special) h += '<div class="banner" id="special" data-say><b>⚠️ ' + esc(t('specialTitle')) + '</b>' + wiz.special.map(function (k) { return '<small>• ' + esc(S['sp_' + k] ? t('sp_' + k) : k) + '</small>'; }).join('') + '<small style="margin-top:6px">' + esc(t('specialHow')) + '</small></div>';
   return h;
@@ -1789,7 +1797,7 @@ function render() {
     buttons = btn('lnew', '‹ ' + t('back')) + (tooLong() ? '' : btn('lsend', busy ? t('saving') : wiz.special ? '⚠️ ' + t('sendSpecial') : '📨 ' + t('sendRequest'), 'go'));
   } else if (view === 'leavesent') {
     h = '<div class="receipt"><div class="badge">' + ICON.check + '</div><h1>' + esc(t('leaveSent')) + '</h1><p>' + esc(t('leaveSentHow')) + '</p>' +
-      row(t('lv_' + wiz.type), fmtSpan(wiz)) + '</div>';
+      row(t('lv_' + wiz.type), fmtSpan(wiz)) + '</div>' + (wiz.type === 'sick' ? certHtml(leaveCount()) : '');
     buttons = btn('leave', t('swLeave'), 'go');
   } else if (view === 'wizard') {
     var isDay = wiz.kind === 'day', steps = wizSteps(), step = steps[wiz.i];

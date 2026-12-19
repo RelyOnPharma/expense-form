@@ -324,6 +324,27 @@
   .tag.cutby { background:#FFF1CC; color:#7A5600; } .tag.full { background:var(--ok-bg); color:var(--ok); } .reasoncell [data-diff] { display:block; margin-bottom:6px; } .reasoncell [data-diff]:empty { display:none; }
   .missing { color:var(--bad); }
   @media screen and (max-width:900px) { .compare { gap:8px; } .compare > div { padding:10px 12px; border-radius:16px; } .compare b { font-size:18px; } .lines th.claimed, .lines td.claimed, .lines th.pays, .lines td.pays { width:100%; padding-left:10px; padding-right:10px; border-radius:10px; } .lines tr.cut td.pays { background:#FFF1CC; } }
+  /* the three tabs of the desk */
+  .pagehead.deskhead { align-items:center; } .lp .rp-acts .btn { flex:none; } .leaves .lrow .uacts { margin:0; justify-content:flex-end; } .deskhead .uacts { align-items:center; }
+  .dtabs { display:inline-flex; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:5px; box-shadow:var(--shadow); }
+  .dtabs button { display:flex; align-items:center; gap:8px; border:0; background:none; border-radius:13px; padding:10px 22px; font-family:var(--head); font-size:16px; font-weight:700; color:var(--muted); cursor:pointer; white-space:nowrap; } .dtabs button:hover { color:var(--ink); } .dtabs button.on { background:var(--brand); color:#fff; }
+  .dtabs .n { min-width:24px; border-radius:999px; padding:1px 7px; font-family:var(--sans); font-size:13px; text-align:center; background:#E6E9EF; color:var(--ink-2); } .dtabs .n.hot { background:var(--bad); color:#fff; }
+  /* leaves: short lines, and a popup for the rest */
+  .marks { display:flex; flex-wrap:wrap; align-items:center; gap:6px; } .marks:empty { display:none; }
+  .lrow { display:grid; grid-template-columns:minmax(170px,1fr) minmax(0,1.9fr) 350px; gap:16px; align-items:center; padding:16px 0; border-top:1px solid var(--line); }
+  .lkind { color:var(--muted); font-size:13.5px; font-weight:600; } .ldates { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; font-size:19px; letter-spacing:-.01em; } .ldates b { font-weight:800; } .ldates .ldays { font-size:15px; background:var(--brand-tint); color:var(--brand-2); border-radius:999px; padding:3px 12px; letter-spacing:0; }
+  .lwhy { margin:4px 0 8px; color:var(--ink-2); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  .tag.cert { background:#FFE9B8; color:#6B4300; font-size:14.5px; font-weight:700; padding:5px 13px; white-space:normal; }
+  .lp { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:min(560px, calc(100% - 24px)); max-height:88vh; overflow-y:auto; background:var(--card); border-radius:24px; box-shadow:0 30px 70px -20px #0E1525aa; padding:18px 20px 20px; }
+  .lp h4 { margin:18px 0 8px; font-size:15px; } .certnote { background:#FFF4DB; color:#6B4300; border-radius:12px; padding:11px 14px; margin:12px 0 0; font-size:15px; }
+  .facts2 { display:grid; gap:8px; margin-top:14px; } .facts2 div { display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px; font-size:14px; } .facts2 span { color:var(--muted); } .facts2 b { font-weight:600; overflow-wrap:anywhere; }
+  .talk { list-style:none; margin:0; padding:0; display:grid; gap:8px; } .talk li { background:var(--soft); border-left:4px solid var(--line-2); border-radius:12px; padding:10px 14px; } .talk li.ok { border-color:var(--ok); } .talk li.bad { border-color:var(--bad); } .talk small { color:var(--muted); } .talk p { margin:4px 0 0; overflow-wrap:anywhere; }
+  .lnote { margin-top:16px; } .lnote textarea { width:100%; } .lnote .lvwarn { max-width:none; } .lp .rp-acts { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px; margin-top:16px; }
+  @media screen and (max-width:700px) {
+    .deskhead .uacts { width:100%; justify-content:space-between; } .dtabs { display:grid; grid-template-columns:repeat(3,auto); width:100%; gap:2px; } .dtabs button { justify-content:center; padding:10px 6px; font-size:14px; gap:5px; } .dtabs .n { min-width:20px; padding:0 5px; font-size:12px; }
+    .lrow { grid-template-columns:minmax(0,1fr); gap:10px; } .lrow .uacts .btn, .lp .rp-acts .btn { flex:1; } .ldates { font-size:17.5px; } .leaves .seg { display:flex; width:100%; } .leaves .seg button { flex:1; padding:8px 6px; font-size:12.5px; }
+    .lp { top:auto; bottom:0; left:0; transform:none; width:100%; border-radius:24px 24px 0 0; padding-bottom:calc(18px + env(safe-area-inset-bottom)); } .facts2 div { grid-template-columns:minmax(0,1fr); gap:0; }
+  }
   /* the board */
   .pagehead { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; }
   .seg { display:inline-flex; background:#E6E9EF; border-radius:999px; padding:3px; } .seg button { border:0; background:none; border-radius:999px; padding:7px 18px; font-weight:600; font-size:13.5px; color:var(--muted); cursor:pointer; } .seg button[aria-pressed=true] { background:var(--card); color:var(--ink); box-shadow:0 2px 8px -2px #0E152533; }
@@ -440,6 +461,7 @@
 <main id="app"></main>
 <div class="bar" id="bar" hidden></div>
 <div id="route" class="route-panel" hidden></div>
+<div id="leavepop" class="route-panel" hidden></div>
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbwUG2FQkIE6V0KhIDyUraaDW6d9pL2f8FoKvY7ZHFKrgOLKSi1uHk7mqMYDL304eJM/exec';
 var STATUS = { 'Filling': ['Still filling · not sent', 'sheet'], '': ['New', 'new'], 'In review': ['Sent back by MD', 'bad'], 'Waiting for approval': ['Reviewed · waiting for MD', 'wait'], 'Approved': ['Approved', 'done'] };
@@ -578,7 +600,7 @@ function quietRefresh() {
     if (!same && !claim) render(); else keepDesk();
   }, function () { fetching = false; });
 }
-function signOut() { store('office.code', null); code = ''; me = null; claims = []; leaves = []; filed = []; filedMonth = ''; attendance = null; unlocks = []; progress = []; idle = []; filter = { month: '', status: 'all', q: '', who: '', view: 'board' }; claim = null; opened = {}; message = null; render(); }
+function signOut() { store('office.code', null); code = ''; me = null; claims = []; leaves = []; filed = []; filedMonth = ''; attendance = null; unlocks = []; progress = []; idle = []; leaveOf = null; leaveNote = null; document.getElementById('leavepop').hidden = true; document.body.classList.remove('panel-open'); filter = { month: '', status: 'all', q: '', who: '', view: 'board' }; claim = null; opened = {}; message = null; render(); }
 
 /** Claims already opened, so going back to one shows it at once. Finishing is always checked by the server again. */
 var opened = {}, triedPdf = {};
@@ -675,11 +697,10 @@ function listHtml() {
     return '<button class="tc-row" data-act="open" data-v="' + esc(ref) + '"><span class="av" aria-hidden="true">' + esc(initials(name)) + '</span><span class="tc-name">' + esc(name) +
       '<small>' + Math.round(people[name] / (total || 1) * 100) + '% of claimed</small></span><b>' + rs(people[name]) + '</b><i class="tc-bar"><i style="width:' + Math.max(3, Math.round(people[name] / most * 100)) + '%;animation-delay:' + (i * 70) + 'ms"></i></i></button>';
   }).join('');
-  return '<div class="pagehead"><div><p class="eyebrow">' + (isMD() ? 'MD · Approvals' : 'Accounts · Review desk') + '</p><h2>Expense claims</h2></div><div class="seg" role="group" aria-label="How to show the claims">' + [['board', 'Board'], ['list', 'List']].map(function (x) {
-      return '<button data-act="view" data-v="' + x[0] + '" aria-pressed="' + ((x[0] === 'list') === asList) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' + leaveAlertHtml() + unlockAlertHtml() +
-    (asList ? '' : boardHtml() + unlocksHtml() + leavesHtml() + attendanceHtml()) +
+  var asks = unlocks.some(function (u) { return u.status === 'Waiting'; });
+  return (asList ? '' : (asks ? unlocksHtml() : '') + boardHtml() + (asks ? '' : unlocksHtml())) +
     (asList ? '<div class="kpis">' + tabs.map(function (t) { return '<button class="kpi ' + t[0] + (filter.status === t[0] ? ' on' : '') + '" data-act="status" data-v="' + t[0] + '"><span><b>' + t[2] + '</b>' + t[1] + (t[0] === 'all' ? ' claims' : '') + '</span><i aria-hidden="true">' + icons[t[0]] + '</i></button>'; }).join('') + '</div>' : '') +
-    (asList ? '' : '<div class="dash"><div class="dash-a"><section class="balance"><p>Total claimed · ' + esc(filter.month ? fmtMonth(filter.month) : 'all months') + '</p><b class="big">' + rs(total) + '</b>' + trend +
+    (!asList ? '' : '<div class="dash"><div class="dash-a"><section class="balance"><p>Total claimed · ' + esc(filter.month ? fmtMonth(filter.month) : 'all months') + '</p><b class="big">' + rs(total) + '</b>' + trend +
     '<div class="bal-chips"><span><b>' + rs(pay) + '</b>To be paid (checked)</span><span><b>' + inMonth.length + '</b>Claims</span><span><b>' + over + '</b>Km above Maps</span></div></section>' +
     '<div class="card quick"><div class="ct">Quick links</div><div class="ql">' + quick.map(function (q) {
       return '<button data-act="' + q[0] + '" data-v="' + esc(q[3]) + '"' + (q[0] === 'next' && !q[3] ? ' disabled' : '') + '><i>' + q[1] + '</i>' + q[2] + '</button>'; }).join('') + '</div></div></div>' +
@@ -755,15 +776,20 @@ function boardHtml() {
       { title: md ? 'Your approval' : 'With the MD', sub: md ? 'Your turn: approve or send back' : 'Waiting for approval', mine: md, full: md, none: md ? 'Nothing to approve' : 'Nothing with the MD', cards: inCol(function (s) { return s === 'Waiting for approval'; }) },
       { title: 'Approved', sub: 'The employee sees the amount', none: 'Nothing approved yet', cards: inCol(function (s) { return s === 'Approved'; }).reverse() }]) + '</div>';
 }
-function unlockAlertHtml() {
-  var n = unlocks.filter(function (u) { return u.status === 'Waiting'; }).length;
-  return n ? '<button class="leavealert" data-act="gounlock"><b>🔓 ' + n + ' request(s) to open a locked month</b><span>See them ›</span></button>' : '';
+/** The three parts of the desk. Each tab shows only its own work; the number says what waits there. */
+function deskHtml() {
+  var tab = deskTab(), n = leaveCounts(), todo = isManager() ? 0 : claims.filter(myTurn).length + unlocks.filter(function (u) { return u.status === 'Waiting'; }).length;
+  var out = attendance && attendance.date === attendance.today ? attendance.people.filter(function (p) { return !p.att && !p.leave && !p.holiday && !attendance.sunday; }).length : 0;
+  var tabs = [['exp', 'Expenses', todo, 'to answer', 'hot'], ['att', 'Attendance', out, 'not punched in today', ''], ['lv', 'Leaves', n.todo, 'to answer', 'hot']];
+  return '<div class="pagehead deskhead"><nav class="dtabs" aria-label="Parts of the desk">' + tabs.map(function (x) {
+      return '<button data-act="tab" data-v="' + x[0] + '"' + (x[0] === tab ? ' class="on" aria-current="page"' : '') + '>' + x[1] + (x[2] ? '<span class="n ' + x[4] + '" title="' + x[2] + ' ' + x[3] + '">' + x[2] + '<span class="vh"> ' + x[3] + '</span></span>' : '') + '</button>'; }).join('') + '</nav>' +
+    '<div class="uacts">' + (tab === 'exp' && !isManager() ? '<div class="seg" role="group" aria-label="How to show the claims">' + [['board', 'Board'], ['list', 'List']].map(function (x) {
+      return '<button data-act="view" data-v="' + x[0] + '" aria-pressed="' + ((x[0] === 'list') === (filter.view === 'list')) + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') +
+    '<button class="btn ghost" data-act="refresh"' + (busy ? ' disabled' : '') + '>Refresh</button></div></div>' +
+    (tab === 'att' ? attendanceHtml() || '<div class="card empty"><b>Attendance has not started yet</b>Punch in and punch out show here from the first day.</div>'
+      : tab === 'lv' ? leavesHtml() : isManager() ? filedHtml() || '<div class="card empty"><b>No employees to show</b>Nobody reports to you in the Employees tab.</div>' : listHtml());
 }
-/** A manager sees attendance and leave of everyone below them, and whether expenses were filled and sent, never what is in them. */
-function managerHtml() {
-  return '<div class="pagehead"><div><p class="eyebrow">Reporting manager</p><h2>Your team</h2></div><button class="btn ghost" data-act="refresh" style="margin-top:10px">Refresh</button></div>' +
-    leaveAlertHtml() + filedHtml() + attendanceHtml() + (leavesHtml() || '<div class="card empty"><b>No leave requests</b>Requests from everyone below you show here.</div>');
-}
+function deskTab() { return ['att', 'lv'].indexOf(filter.tab) >= 0 ? filter.tab : 'exp'; }
 /** The manager's board: who misses days, who is up to date, who sent the month. No amounts and no details: the server does not send them. */
 function filedHtml() {
   if (!filed.length) return '';
@@ -815,68 +841,77 @@ function openAttendance(date) {
   ask('office_attendance', [code, date], function (res) { attendance = res.attendance; });
 }
 
-/** On top of the desk: how many leave requests wait for this person's final answer, and how many a manager rejected. */
+/** For the Leaves tab: how many leave requests wait for this person's final answer, and how many a manager rejected. */
 function leaveCounts() {
   var todo = leaves.filter(function (l) { return l.canDecide && !l.mine; });
   return { todo: todo.length, bad: leaves.filter(function (l) { return l.status === 'Waiting' && l.say && l.say.what === 'Rejected'; }).length, soon: todo.filter(function (l) { return startsIn(l) <= 2; }).length };
 }
 function startsIn(l) { return Math.round((new Date(l.from + 'T00:00:00Z') - new Date(new Date(Date.now() + 19800000).toISOString().slice(0, 10) + 'T00:00:00Z')) / 86400000); }
-function leaveAlertHtml() {
-  var n = leaveCounts();
-  if (!n.todo && !n.bad) return '';
-  return '<button class="leavealert' + (n.bad || n.soon ? ' hot' : '') + '" data-act="goleave"><b>🌴 ' + n.todo + ' leave request(s) need your answer</b>' + (n.bad ? '<span class="tag bad">' + n.bad + ' rejected by a manager</span>' : '') + (n.soon ? '<span class="tag bad">' + n.soon + ' start within 2 days</span>' : '') + '<span>See them ›</span></button>';
+function leaveSpan(l) { return l.from === l.to ? fmtDate(l.from) : fmtDate(l.from) + ' – ' + fmtDate(l.to); }
+function leaveDays(l) { return l.half ? 'Half day' : l.days + (l.days === 1 ? ' day' : ' days'); }
+/** What must be seen before answering: the marks of one request. */
+function leaveMarks(l) {
+  var n = startsIn(l), out = [], tag = function (c, t) { out.push('<span class="tag ' + c + '">' + esc(t) + '</span>'); };
+  if (l.check) tag('cert', '📄 ' + l.check);
+  if (l.special) tag('bad', isMD() ? 'Special request' : 'Special request · MD decides');
+  if (l.status === 'Waiting') {
+    if (!l.say) tag('wait', 'No manager answered yet'); else if (l.say.what === 'Approved') tag('done', 'Approved by ' + l.say.name); else tag('bad', 'Rejected by ' + l.say.name);
+    if (n <= 2) tag('bad', n < 0 ? 'Already started' : n === 0 ? 'Starts today' : n === 1 ? 'Starts tomorrow' : 'Starts in 2 days');
+  }
+  return '<div class="marks">' + out.join('') + '</div>';
 }
-
-/** Leave: requests to answer, who is away now and soon, and the last answers. */
+function leaveBtn(l, act, cls, word) { return '<button class="btn ' + cls + '" data-act="' + act + '" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>' + word + '</button>'; }
+/** The buttons this person may press for a request. */
+function leaveActs(l) {
+  if (l.status === 'Waiting') return (l.canDecide && l.mine !== 'Rejected' ? leaveBtn(l, 'lvrefuse', 'ghost', 'Reject') : '') + (l.canDecide && l.mine !== 'Approved' ? leaveBtn(l, 'lvok', 'ok', l.final ? 'Final approve' : 'Approve') : '');
+  return l.canCancel ? leaveBtn(l, 'lvcancel', 'ghost', 'Cancel leave') : '';
+}
+/** The Leaves tab: what waits, who is away, and what was answered. The conversation of a request opens as a popup. */
 function leavesHtml() {
-  if (!leaves.length) return '';
-  var today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+  var today = new Date(Date.now() + 19800000).toISOString().slice(0, 10), n = leaveCounts();
   var waiting = leaves.filter(function (l) { return l.status === 'Waiting'; });
   var ahead = leaves.filter(function (l) { return l.status === 'Approved' && l.to >= today; });
   var done = leaves.filter(function (l) { return waiting.indexOf(l) < 0 && ahead.indexOf(l) < 0; });
-  var span = function (l) { return l.from === l.to ? fmtDate(l.from) + (l.half ? ' (half day)' : '') : fmtDate(l.from) + ' – ' + fmtDate(l.to); };
-  var person = function (l, sub) { return '<div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(l.name)) + '</span><div><b>' + esc(l.name) + '</b><div class="small">' + esc(sub) + '</div></div></div>'; };
-  var what = function (l) {
-    return '<div class="udays"><b>' + esc(l.leave) + ' · ' + esc(span(l)) + '</b> <span class="small">' + l.days + ' day(s)</span><div class="note">“' + esc(l.reason) + '”</div>' +
-      (l.special ? '<div><span class="tag bad">Special request · MD decides</span> <span class="small">' + esc(l.special) + '</span></div>' : '') +
-      (l.check ? '<div class="small">📄 ' + esc(l.check) + '</div>' : '');
-  };
-  var acts = function (l) {
-    if (leaveNote && leaveNote.id === l.id) return '<div class="urefuse">' + (leaveNote.what === 'cancel' ? '<div class="lvwarn"><b>⚠️ This leave is already approved.</b> ' + esc(l.name) + ' may have made plans. Cancel it only in an exceptional case, and tell ' + esc(l.name) + ' yourself: no message is sent. The days go back to the balance and must be filled as working days.</div>' : '') + '<label for="f_leavenote">' + (leaveNote.what === 'comment' ? 'Your comment. Managers, the back office and the MD see it, not the employee.' : leaveNote.what === 'reject' ? 'Why rejected? ' + (l.final ? 'The employee sees this.' : 'The back office and the MD see this, and decide.') : 'Why cancelled? The employee sees this.') + '</label><textarea id="f_leavenote" rows="2" maxlength="200">' + esc(leaveNote.text) + '</textarea>' +
-      '<div class="backacts"><button class="btn ghost" data-act="lvnoteno">Back</button><button class="btn warn" data-act="lvnotego" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>' + (leaveNote.what === 'comment' ? 'Save comment' : leaveNote.what === 'reject' ? 'Reject' : leaveNote.sure ? 'Yes, cancel the approved leave' : 'Cancel this leave') + '</button></div></div>';
-    var b = function (act, cls, word) { return '<button class="btn ' + cls + '" data-act="' + act + '" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>' + word + '</button>'; };
-    if (l.status === 'Waiting') return '<div class="lvside">' + (l.mine ? '<div class="small">You ' + leaveWord(l.mine) + ' this. Waiting for the back office or the MD.</div>' : !l.canDecide ? '<div class="small">' + (isManager() ? esc(l.say ? l.say.name : 'A senior manager') + ' already answered.' : 'Special request: waiting for the MD') + '</div>' : '') +
-      '<div class="uacts">' + (l.canComment ? b('lvcomment', 'ghost', 'Comment') : '') + (l.canDecide && l.mine !== 'Rejected' ? b('lvrefuse', 'ghost', 'Reject') : '') + (l.canDecide && l.mine !== 'Approved' ? b('lvok', 'ok', l.final ? 'Final approve' : 'Approve') : '') + '</div></div>';
-    if (l.canCancel) return '<div class="uacts"><button class="btn ghost" data-act="lvcancel" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>Cancel leave</button></div>';
-    return '<span class="tag done">Approved</span>';
-  };
-  // who approved, rejected or commented, with time and note
-  var trail = function (l) {
-    return l.answers.length ? '<ul class="trail">' + l.answers.map(function (a) {
+  var parts = { wait: waiting, away: ahead, done: done }, at = parts[filter.lv] ? filter.lv : 'wait';
+  var none = { wait: ['No request is waiting', 'New leave requests show here.'], away: ['Nobody is away', 'Approved leave from today on shows here.'], done: ['Nothing yet', 'Past, rejected and cancelled leave shows here.'] }[at];
+  return '<div class="card tablecard leaves"><div class="th-row"><div class="seg" role="group" aria-label="Which leave">' + [['wait', 'Waiting'], ['away', 'Away now and soon'], ['done', 'Answered']].map(function (x) {
+      return '<button data-act="lvpart" data-v="' + x[0] + '" aria-pressed="' + (x[0] === at) + '">' + x[1] + ' (' + parts[x[0]].length + ')</button>'; }).join('') + '</div>' +
+    '<div class="marks">' + (n.bad ? '<span class="tag bad">' + n.bad + ' rejected by a manager</span>' : '') + (n.soon ? '<span class="tag bad">' + n.soon + (n.soon === 1 ? ' starts' : ' start') + ' within 2 days</span>' : '') + '</div></div>' +
+    (parts[at].map(function (l) {
+      return '<div class="lrow"><div class="who-cell"><span class="av" aria-hidden="true">' + esc(initials(l.name)) + '</span><div><b>' + esc(l.name) + '</b><div class="small">' + esc([l.designation, l.hq].filter(String).join(' · ')) + '</div></div></div>' +
+        '<div class="lwhat"><div class="lkind">' + esc(l.leave) + '</div><div class="ldates"><b>' + esc(leaveSpan(l)) + '</b><b class="ldays">' + esc(leaveDays(l)) + '</b></div>' +
+        (at === 'wait' ? '<div class="lwhy">“' + esc(l.reason) + '”</div>' + leaveMarks(l) : at === 'done' ? '<div class="marks"><span class="tag ' + (l.status === 'Approved' ? 'done' : l.status === 'Refused' ? 'bad' : 'sheet') + '">' + esc(leaveWord(l.status).replace(/^./, function (c) { return c.toUpperCase(); }) + (l.by ? ' by ' + l.by : '')) + '</span></div>' : '') + '</div>' +
+        '<div class="uacts">' + leaveBtn(l, 'lvopen', 'ghost', 'Details' + (l.answers.length ? ' (' + l.answers.length + ')' : '')) + (at === 'done' ? '' : leaveActs(l)) + '</div></div>';
+    }).join('') || '<div class="empty"><b>' + none[0] + '</b>' + none[1] + '</div>') + '</div>';
+}
+
+/** One request with its whole conversation, as a popup over the list. Nothing is loaded for it: the desk has it already. */
+var leaveOf = null;
+function closeLeave() { leaveOf = null; leaveNote = null; if (message && message.bad) message = null; render(); }
+function renderLeave() {
+  var box = document.getElementById('leavepop'), l = leaveOf && !claim && deskTab() === 'lv' && leaves.filter(function (x) { return x.id === leaveOf; })[0], was = !box.hidden;
+  if (!l) { leaveOf = null; box.hidden = true; box.textContent = ''; if (!routeOf) document.body.classList.remove('panel-open'); return; }
+  document.body.classList.add('panel-open');
+  var fact = function (k, v) { return v ? '<div><span>' + k + '</span><b>' + esc(v) + '</b></div>' : ''; }, note = leaveNote && leaveNote.id === l.id ? leaveNote : null;
+  paint(box, '<div class="rp-back" data-act="lvclose"></div><aside class="lp" role="dialog" aria-modal="true" aria-label="Leave of ' + esc(l.name) + '">' +
+    '<div class="rp-head"><div><p class="eyebrow">' + esc(l.name + ' · ' + l.leave) + '</p><h3>' + esc(leaveSpan(l)) + ' · ' + esc(leaveDays(l)) + '</h3></div><button class="rp-x" data-act="lvclose" aria-label="Close">✕</button></div>' +
+    (message && message.bad ? '<div class="error">' + esc(message.text) + '</div>' : '') + leaveMarks(l) +
+    (l.check ? '<p class="certnote">📄 <b>Sick leave of more than 2 days.</b> Ask ' + esc(l.name) + ' for the doctor\'s certificate if you need it. The employee was told that it may be asked for.</p>' : '') +
+    '<div class="facts2">' + fact('Reason', l.reason) + fact('Why special', l.special) + fact('Also away', l.others.join(', ')) + fact('This leave, approved this year', l.usedYear + ' day(s)') +
+    fact('Reporting manager', l.manager ? l.manager + (l.managerIsMd ? ' (you)' : l.managerDesk ? '' : ' (no desk link yet)') : '') + fact('Asked', clock(l.askedAt)) + '</div>' +
+    '<h4>Answers and comments</h4>' + (l.answers.length ? '<ul class="talk">' + l.answers.map(function (a) {
       var bad = /^(Rejected|Final rejection|Cancelled)$/.test(a.what), ok = /^(Approved|Final approval)$/.test(a.what);
-      return '<li class="' + (bad ? 'bad' : ok ? 'ok' : '') + '">' + (bad ? '✖' : ok ? '✓' : '💬') + ' <b>' + esc(a.name) + '</b> <span class="small">' + esc(a.role + ' · ' + clock(a.at)) + '</span> ' + esc(leaveWord(a.what)) + (a.note ? ': “' + esc(a.note) + '”' : '') + '</li>';
-    }).join('') + '</ul>' : '';
-  };
-  var state = function (l) {
-    var n = startsIn(l);
-    return '<div class="lvstate">' + (!l.say ? '<span class="tag wait">No manager answered yet</span>' : l.say.what === 'Approved' ? '<span class="tag done">Approved by ' + esc(l.say.name) + ' · final approval needed</span>' : '<span class="tag bad">Rejected by ' + esc(l.say.name) + ' · final answer needed</span>') +
-      (n <= 2 ? ' <span class="tag bad">' + (n < 0 ? 'Already started' : n === 0 ? 'Starts today' : n === 1 ? 'Starts tomorrow' : 'Starts in 2 days') + '</span>' : '') + '</div>';
-  };
-  return '<div class="card tablecard unlocks leaves" id="leavecard"><div class="th-row"><div class="ct">Leave' + (waiting.length ? ' <span class="tag bad">' + waiting.length + ' waiting</span>' : '') +
-    '<small class="sub">' + (isManager() ? 'You can answer for everyone below you; one manager is enough. The back office or the MD then gives the final approval.' : 'Managers answer first, but you need not wait for them: the answer of the back office or the MD is final.') + '</small></div></div>' +
-    waiting.map(function (l) {
-      return '<div class="ureq">' + person(l, (l.designation ? l.designation + ' · ' : '') + (l.hq ? l.hq + ' · ' : '') + 'asked ' + String(l.askedAt).slice(0, 10)) + what(l) + state(l) + trail(l) +
-        '<div class="small">' + l.usedYear + ' day(s) of this leave approved this year' + (l.others.length ? ' · <b>also away:</b> ' + esc(l.others.join(', ')) : '') + '</div>' +
-        (l.manager ? '<div class="small">Reporting manager: ' + esc(l.manager) + (l.managerIsMd ? ' (you)' : l.managerDesk ? '' : ' (no desk link yet)') + '</div>' : '') + '</div>' + acts(l) + '</div>';
-    }).join('') +
-    (ahead.length ? '<div class="small" style="margin:14px 0 2px"><b>Away now and soon</b></div>' + ahead.map(function (l) { return '<div class="ureq">' + person(l, l.designation || '') + what(l) + '<div class="small">Approved by ' + esc(l.by) + '</div>' + trail(l) + '</div>' + acts(l) + '</div>'; }).join('') : '') +
-    (done.length ? '<div class="udone small">' + done.slice(0, 8).map(function (l) {
-      return '<div>' + ({ Approved: '✓', Refused: '✖', Cancelled: '↩' }[l.status] || '') + ' <b>' + esc(l.name) + '</b> · ' + esc(l.leave + ' · ' + span(l) + ' · ' + leaveWord(l.status) + (l.by ? ' by ' + l.by : '')) + (l.note ? ' · “' + esc(l.note) + '”' : '') +
-        (l.canCancel ? ' · <button class="linkbtn" data-act="lvcancel" data-v="' + esc(l.id) + '">Cancel leave</button>' + (leaveNote && leaveNote.id === l.id ? acts(l) : '') : '') + (l.answers.length > 1 ? trail(l) : '') + '</div>';
-    }).join('') + '</div>' : '') + '</div>';
+      return '<li class="' + (bad ? 'bad' : ok ? 'ok' : '') + '"><div><b>' + esc(a.name) + '</b> <span class="tag ' + (bad ? 'bad' : ok ? 'done' : 'sheet') + '">' + (bad ? '✖ ' : ok ? '✓ ' : '') + esc(leaveWord(a.what)) + '</span></div><small>' + esc(a.role + ' · ' + clock(a.at)) + '</small>' + (a.note ? '<p>' + esc(a.note) + '</p>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="small">Nobody answered yet.</p>') +
+    (note ? '<div class="lnote">' + (note.what === 'cancel' ? '<div class="lvwarn"><b>⚠️ This leave is already approved.</b> ' + esc(l.name) + ' may have made plans. Cancel it only in an exceptional case, and tell ' + esc(l.name) + ' yourself: no message is sent. The days go back to the balance and must be filled as working days.</div>' : '') +
+      '<label for="f_leavenote">' + (note.what === 'comment' ? 'Your comment. Managers, the back office and the MD see it, not the employee.' : note.what === 'reject' ? 'Why rejected? ' + (l.final ? 'The employee sees this.' : 'The back office and the MD see this, and decide.') : 'Why cancelled? The employee sees this.') + '</label><textarea id="f_leavenote" rows="3" maxlength="200">' + esc(note.text) + '</textarea>' +
+      '<div class="rp-acts"><button class="btn ghost" data-act="lvnoteno">Back</button><button class="btn warn" data-act="lvnotego" data-v="' + esc(l.id) + '"' + (busy ? ' disabled' : '') + '>' + (note.what === 'comment' ? 'Save comment' : note.what === 'reject' ? 'Reject' : note.sure ? 'Yes, cancel the approved leave' : 'Cancel this leave') + '</button></div></div>'
+      : '<div class="rp-acts">' + (l.status === 'Waiting' && !l.canDecide ? '<span class="small">' + (isManager() ? esc(l.say ? l.say.name : 'A senior manager') + ' already answered.' : 'Special request: waiting for the MD.') + '</span>' : '') + (l.canComment ? leaveBtn(l, 'lvcomment', 'ghost', 'Comment') : '') + leaveActs(l) + '</div>') + '</aside>', !was);
+  box.hidden = false;
+  if (!was) { var x = document.getElementById('f_leavenote') || box.querySelector('.rp-x'); if (x) x.focus({ preventScroll: true }); }
 }
 function answerLeave(fn, args, text) {
-  ask(fn, [code].concat(args), function (res) { leaves = res.leaves; leaveNote = null; message = { text: text }; });
+  ask(fn, [code].concat(args), function (res) { leaves = res.leaves; leaveNote = null; leaveOf = null; message = { text: text }; });
 }
 
 /** Requests from employees to open a month that locked after the 10th. Accounts or MD answer; an approved month opens for 24 hours. */
@@ -893,9 +928,9 @@ function unlocksHtml() {
           '<div class="backacts"><button class="btn ghost" data-act="refusecancel">Cancel</button><button class="btn warn" data-act="refusego" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Refuse</button></div></div>'
           : '<div class="uacts"><button class="btn ghost" data-act="refuse" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Refuse</button><button class="btn ok" data-act="unlockok" data-v="' + esc(u.id) + '"' + (busy ? ' disabled' : '') + '>Open for 24 h</button></div>') + '</div>';
     }).join('') +
-    (done.length ? '<div class="udone small">' + done.map(function (u) {
+    (done.length ? '<div class="udone small"><button class="linkbtn" data-act="unlockold" aria-expanded="' + !!filter.old + '">' + (filter.old ? 'Hide' : 'Show') + ' the last ' + done.length + ' answer(s)</button>' + (!filter.old ? '' : done.map(function (u) {
       return '<div>' + (u.status === 'Approved' ? '🔓' : '✖') + ' <b>' + esc(u.name) + '</b> · ' + esc(fmtMonth(u.month)) + ' · ' + esc(u.status) + ' by ' + esc(u.by) + (u.note ? ' · “' + esc(u.note) + '”' : '') + (u.status === 'Approved' ? ' · open until ' + esc(String(u.openUntil).slice(0, 16)) : '') + '</div>';
-    }).join('') + '</div>' : '') + '</div>';
+    }).join('')) + '</div>' : '') + '</div>';
 }
 function decideUnlock(id, approve, note) {
   ask('office_decideUnlock', [code, id, approve, note || ''], function (res) {
@@ -1179,12 +1214,12 @@ var drawn = '';
 function show(html, screen, ready) {
   paint(document.getElementById('app'), html, screen !== drawn, ready);
   drawn = screen;
-  if (me && claim && !deeper) { deeper = true; try { history.pushState({ in: 1 }, ''); } catch (e) { /* not allowed here */ } }
+  if (me && (claim || leaveOf) && !deeper) { deeper = true; try { history.pushState({ in: 1 }, ''); } catch (e) { /* not allowed here */ } }
   keepDesk();
 }
 /** The browser's back button closes an open claim. */
 var deeper = false;
-window.addEventListener('popstate', function () { deeper = false; if (claim && !busy) closeClaim(); else if (claim) render(); });
+window.addEventListener('popstate', function () { deeper = false; if (leaveOf) { if (busy) render(); else closeLeave(); } else if (claim && !busy) closeClaim(); else if (claim) render(); });
 function closeClaim() { claim = null; back = null; mdBack = null; message = null; routeOf = null; renderRoute(); render(); setTimeout(helpers, 300); }
 
 function render() {
@@ -1201,7 +1236,7 @@ function render() {
     return;
   }
   msg = '<div id="msg">' + msg + '</div>';
-  if (!claim) { bar.hidden = true; show(msg + (isManager() ? managerHtml() : listHtml()), 'list', labelCells); return; }
+  if (!claim) { bar.hidden = true; show(msg + deskHtml(), 'list|' + deskTab(), labelCells); renderLeave(); return; }
   show(msg + claimHtml(), 'claim|' + claim.reference + claim.month + claim.employee.name, labelCells);
   bar.hidden = false;
   updateLive();
@@ -1301,7 +1336,7 @@ function renderRoute() {
   box.hidden = false;
   var x = box.querySelector('.rp-x'); if (x) x.focus({ preventScroll: true });
 }
-document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && routeOf) closeRoute(); });
+document.addEventListener('keydown', function (ev) { if (ev.key !== 'Escape') return; if (routeOf) closeRoute(); else if (leaveOf && !busy) closeLeave(); });
 
 function payMaps(l) {
   var d = dec[l.id];
@@ -1387,13 +1422,16 @@ document.addEventListener('click', function (ev) {
   if (act === 'wide') { wide[v] = true; render(); return; }
   if (act === 'bmonth') { filter.month = v; filter.who = ''; render(); return; }
   if (act === 'person') { filter.person = filter.person === v ? '' : v; render(); return; }
-  if (act === 'gounlock') { document.getElementById('unlockcard').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (act === 'tab') { filter.tab = v; message = null; leaveOf = null; leaveNote = null; render(); window.scrollTo(0, 0); return; }
+  if (act === 'lvpart') { filter.lv = v; message = null; render(); return; }
+  if (act === 'unlockold') { filter.old = !filter.old; render(); return; }
+  if (act === 'lvclose') { closeLeave(); return; }
   if (act === 'attday') { var ad = new Date(attendance.date + 'T00:00:00Z'); ad.setUTCDate(ad.getUTCDate() + Number(v)); openAttendance(ad.toISOString().slice(0, 10)); return; }
   var lv = /^lv/.test(act) && leaves.filter(function (l) { return l.id === v; })[0];
-  if (act === 'goleave') { document.getElementById('leavecard').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (act === 'lvok' && lv) { answerLeave('office_decideLeave', [v, { what: 'approve', seen: lv.answers.length }], lv.final ? 'Approved. This is final: the days are now filled as leave in the expense calendar.' : 'Approved. It now waits for the final approval by the back office or the MD.'); return; }
-  if (act === 'lvrefuse' || act === 'lvcancel' || act === 'lvcomment') { leaveNote = { id: v, what: act === 'lvrefuse' ? 'reject' : act === 'lvcomment' ? 'comment' : 'cancel', text: '', sure: false }; render(); var ln = document.getElementById('f_leavenote'); if (ln) ln.focus(); return; }
-  if (act === 'lvnoteno') { leaveNote = null; render(); return; }
+  if (act === 'lvrefuse' || act === 'lvcancel' || act === 'lvcomment') { leaveNote = { id: v, what: act === 'lvrefuse' ? 'reject' : act === 'lvcomment' ? 'comment' : 'cancel', text: '', sure: false }; leaveOf = v; message = null; render(); var ln = document.getElementById('f_leavenote'); if (ln) { ln.focus({ preventScroll: true }); document.querySelector('.lnote').scrollIntoView({ block: 'end' }); } return; }
+  if (act === 'lvopen') { leaveOf = v; leaveNote = null; message = null; render(); return; }
+  if (act === 'lvnoteno') { leaveNote = null; message = null; render(); return; }
   if (act === 'lvnotego') {
     if (!leaveNote.text.trim()) { message = { bad: true, text: leaveNote.what === 'comment' ? 'Write your comment first.' : 'Write the reason first.' }; render(); return; }
     if (!lv) return;
