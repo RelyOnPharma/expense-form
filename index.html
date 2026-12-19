@@ -62,7 +62,7 @@
   .row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid #F0F2F6; }
   .row:last-child { border-bottom:0; }
   .row span:first-child { color:var(--muted); }
-  .row span:last-child { text-align:right; font-weight:700; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+  .row span:last-child { text-align:right; min-width:3.2em; font-weight:700; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
   .money { font-family:var(--head); font-size:40px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
   .center { text-align:center; }
 
@@ -203,6 +203,11 @@
   .notice::before { content:'ℹ️'; flex:none; }
   /* leave */
   .switch { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--soft); border-radius:16px; padding:4px; margin:0 0 14px; }
+  .switch.three { grid-template-columns:1.25fr 1fr 1fr; } .switch.three button { font-size:14px; padding:11px 4px; white-space:nowrap; }
+  .punch { display:block; background:var(--ink); color:#fff; border-radius:22px; padding:18px; margin:14px 0; box-shadow:0 16px 30px -18px #0E1525cc; }
+  .punch small { display:block; color:#FFFFFFa6; font-size:14px; } .punch b.t { display:block; font-family:var(--head); font-size:24px; font-weight:700; letter-spacing:-.02em; }
+  .punch button { display:block; width:100%; margin-top:14px; border:0; border-radius:16px; padding:15px; font-size:17px; font-weight:700; background:var(--brand); color:#fff; }
+  .punch.in button { background:#fff; color:var(--ink); } .punch button:disabled { opacity:.6; }
   .switch button { border:0; background:none; border-radius:13px; padding:11px 8px; font-size:15px; font-weight:600; color:var(--muted); }
   .switch button.on { background:var(--card); color:var(--brand-2); box-shadow:var(--shadow); }
   .bal { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:14px 0; }
@@ -223,7 +228,7 @@
   .req .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; font-weight:600; }
   .req small { display:block; color:var(--muted); font-size:13.5px; margin-top:2px; }
   .pill { flex:none; border-radius:999px; padding:3px 10px; font-size:12.5px; font-weight:600; background:var(--soft); color:var(--muted); }
-  .pill.ok { background:var(--ok-bg); color:var(--ok); display:inline-block; margin:0; border:0; }
+  .pill.ok { background:var(--ok-bg); color:var(--ok); display:inline-block; margin:0; border:0; padding:3px 10px; }
   .pill.wait { background:var(--warn-bg); color:#7A5600; }
   .pill.no { background:var(--bad-bg); color:var(--bad); }
   .banner { display:block; background:var(--warn-bg); border:1px solid #F3DFAE; color:#4D3600; border-radius:18px; padding:14px 16px; margin:14px 0; }
@@ -401,7 +406,25 @@ var S = {
   chooseTitle: E('What do you want to do?'),
   goLeave: E('Apply for leave'), goLeaveSub: E('Balance, holidays and your requests'),
   goExpense: E('Fill expense'), goExpenseSub: E('Days, km and bills of the month'),
-  swExpense: E('Expense'), swLeave: E('Leave'),
+  swExpense: E('Expense'), swLeave: E('Leave'), swAtt: E('Attendance'),
+  punchIn: E('Punch in'), punchInSub: E('Start your day. Your time and place are saved at this moment only.'),
+  punchOut: E('Punch out'), punchOutSub: E('End your day and say what you did.'),
+  inAt: E('Punched in at {t}'), attDone: E('Day finished'), attLeave: E('You are on leave today'), hoursN: E('{h} h {m} min'),
+  finding: E('Finding your place…'), noSpot: E('Your place was not saved. Please allow location for this page in your phone’s browser settings, so it works next time.'),
+  forgotTitle: E('You did not punch out on {d}'), attForgotHow: E('Finish that day now. It takes a minute.'), finishDay: E('Finish that day'),
+  attList: E('Your last days'), attNone: E('No attendance yet.'), attOpen: E('Not finished'), attTyped: E('time typed later'),
+  q_work: E('What did you do today?'), q_workThen: E('What did you do on that day?'), h_work: E('Your expense day is filled from your answers.'),
+  h_workBlocked: E('The expense day cannot be filled now, so only your attendance is saved.'),
+  w_field: E('Field work'), wd_field: E('Met doctors or chemists'), w_admin: E('Office / admin work'), wd_admin: E('Reports, planning, stock'),
+  w_meeting: E('Meeting or training'), wd_meeting: E('Called by the company'), w_other: E('Other work'), wd_other: E('Write it in your words. Fill the expense day yourself.'),
+  q_outAt: E('What time did you finish?'), h_outAt: E('You forgot to punch out, so type the time. The office sees that it was typed later.'), outAt: E('Time you finished'),
+  q_summary: E('What did you get done?'), h_summary: E('One or two lines. Hinglish is fine. You can also speak: press the mic on your keyboard.'), summary: E('Summary of the day'),
+  eg_summary: E('Example: Dr. Shah aur 4 doctors se mile, 2 chemist ke order liye'),
+  q_punchCheck: E('Is everything right?'), inTime: E('Punched in'), outTime: E('Punched out'), workDone: E('Work'), now: E('Now'),
+  punchedOk: E('Good work. Day finished!'), expenseToo: E('Your expense day is filled too.'), expenseNot: E('Your expense day is not filled from here. Open Expense to fill it.'),
+  e_att_start: E('Attendance has not started yet.'), e_att_on_leave: E('You are on approved leave today. If you are working, ask the MD to cancel the leave first.'),
+  e_not_in: E('You did not punch in on this day.'), e_need_out_time: E('Type the time you finished.'), e_out_before_in: E('The finish time must be after you punched in.'),
+  e_need_work: E('Choose what you did.'), e_need_summary: E('Write one line about your day.'),
   lv_casual: E('Casual leave'), lv_sick: E('Sick leave'), lv_earned: E('Earned leave'), lv_emergency: E('Emergency leave'), lv_comp: E('Comp-off'), lv_unpaid: E('Unpaid leave'),
   lh_casual: E('Planned. Apply at least 7 days before, up to 4 days in a row.'),
   lh_sick: E('Not well. Today, the last 7 days, or ahead. More than 2 days: give the office a doctor’s certificate.'),
@@ -411,33 +434,35 @@ var S = {
   lh_unpaid: E('When no other leave fits. The MD decides.'),
   leftOf: E('{n} left'), usedOf: E('{n} taken'), leaveBalance: E('Your leave in {y}'),
   leaveStarts: E('Leave requests start from {d}. For days before that, choose leave in the expense form as before.'),
-  q_leaveType: E('Which leave do you need?'), h_leaveType: E('Your request goes to your reporting manager and the MD.'),
+  q_leaveType: E('Which leave do you need?'), h_leaveType: E('Your managers see it first. The back office or the MD gives the final approval.'),
   q_leaveDates: E('Which days?'), h_leaveDates: E('Tap the first day, then the last day. For one day, tap it once.'),
   leaveFull: E('Full day'), leaveHalf: E('Half day'), leaveReason: E('Reason'), leaveNone: E('No day chosen yet'),
   leaveDaysN: E('{n} day(s) of leave'), leaveNoCount: E('Sundays and company holidays are not counted.'),
   specialTitle: E('This needs special permission'), specialHow: E('Only the MD can approve it. Change the days, or send it as a special request.'), sendSpecial: E('Send to MD'),
-  sp_balance: E('It is more than the balance you have left.'), sp_run: E('It is more than 4 days in a row.'), sp_month: E('It is more than 4 casual days in one month.'),
+  sp_balance: E('It is more than the balance you have left.'), sp_month: E('It is more than 4 casual days in one month.'),
   sp_notice: E('Earned leave is asked for 30 days before.'), sp_emergency: E('You already took 3 emergency leaves this year.'),
   sp_lw_two: E('Next to a long weekend, only 2 days of leave are allowed.'), sp_lw_sides: E('Take leave either before or after a long weekend, not both.'), sp_unpaid: E('Unpaid leave is always decided by the MD.'),
-  leaveSent: E('Leave request sent'), leaveSentHow: E('Your manager or the MD will answer. You will see it on the leave page.'),
+  leaveSent: E('Leave request sent'), leaveSentHow: E('It is confirmed only after the final approval by the back office or the MD. You will see it on the leave page.'),
   myRequests: E('Your requests'), noRequests: E('No leave asked yet.'), holidaysTitle: E('Company holidays'), noHolidays: E('The office has not added holidays yet.'),
-  st_Waiting: E('Waiting'), st_Approved: E('Approved'), st_Refused: E('Refused'), st_Cancelled: E('Cancelled'), cancelLeave: E('Cancel'), cancelSure: E('Press again to cancel'), specialMark: E('Special request, for the MD'),
+  st_Waiting: E('Waiting'), st_Approved: E('Approved'), st_Refused: E('Rejected'), st_Cancelled: E('Cancelled'), cancelLeave: E('Cancel'), cancelSure: E('Press again to cancel'), specialMark: E('Special request, for the MD'),
+  stageOk: E('Approved by {n}. Waiting for the final approval.'), stageReview: E('Under review by the back office and the MD.'), stageNew: E('Not confirmed yet: waiting for approval.'), onlyMdCancels: E('Need to cancel? Only the MD can cancel an approved leave.'),
   lvLegend: E('Approved · Waiting · Holiday'),
   e_need_leave_type: E('Choose the kind of leave.'), e_need_leave_dates: E('Tap the days on the calendar.'), e_need_leave_reason: E('Write the reason.'),
   e_leave_start: E('Leave requests start from 1 January 2027. For earlier days, choose leave in the expense form.'),
   e_leave_too_long: E('These dates are too long or too far away.'), e_leave_no_days: E('These days are only Sundays or holidays: no leave is needed.'),
+  e_casual_row: E('Casual and emergency leave can be 4 days in a row at most, together with leave you already asked for next to these days. Choose fewer days.'),
   e_casual_notice: E('Casual leave must be asked for at least 7 days before. For something sudden, choose Emergency leave.'),
   e_leave_ahead: E('This leave starts from tomorrow or later.'), e_sick_back: E('Sick leave can be asked for up to 7 days after. Ask the office.'),
   e_emergency_back: E('Emergency leave can be asked for up to 3 days after. Choose Unpaid leave or ask the office.'), e_use_casual: E('This is 7 or more days away: choose Casual leave.'),
   e_comp_full: E('A comp-off is a full day.'), e_comp_none: E('You have no comp-off for these days. It comes from a company holiday you worked, saved in the expense form, in the 30 days before.'),
   e_leave_overlap: E('You already asked for leave on one of these days.'), e_day_filled: E('One of these days already has work or a bill in the expense form. Change that first.'),
-  e_leave_gone: E('This request is not there any more. Open your link again.'), e_leave_started: E('This leave has started. Ask your manager or the MD to cancel it.'),
+  e_leave_gone: E('This request is not there any more. Open your link again.'), e_leave_approved: E('This leave is approved. Only the MD can cancel it.'),
   e_leave_waiting: E('You asked for leave on this day and it is not answered yet. Wait for the answer, or cancel the request.'),
-  e_on_leave: E('You are on approved leave on this day, so nothing can be filled. If you worked, ask your manager or the MD to cancel the leave.'),
+  e_on_leave: E('You are on approved leave on this day, so nothing can be filled. If you worked, ask the MD to cancel the leave.'),
   e_half_leave: E('You have half-day leave on this day. Choose "Half day leave" and fill the half you worked.'),
   e_use_leave: E('Leave is now asked for on the Leave page. Open Leave and apply there.'),
   e_bill_on_leave: E('You are on leave on this day, so a bill cannot be added.'),
-  e_leave_undecided: E('A leave request of this month is not answered yet. Ask your manager or the MD to answer it, then send the month.'),
+  e_leave_undecided: E('A leave request of this month is not answered yet. Ask the back office or the MD to answer it, then send the month.'),
   e_not_locked: E('This month cannot be asked for now. Close this page and open your link again.'),
   e_unlock_waiting: E('Your request is already with the office. Wait for their answer.'),
   e_need_unlock_reason: E('Write why the month was not sent in time.'),
@@ -653,6 +678,7 @@ var S = {
 };
 
 var GUIDE = [
+  ['🕘', E('Punch in and punch out'), E('Press "Punch in" when you start work and "Punch out" when you finish. Allow location when the phone asks. Your place is saved only at these two moments, never in between.')],
   ['📅', ['Fill every evening', 'हर शाम भरें', 'रोज संध्याकाळी भरा', 'ಪ್ರತಿ ಸಂಜೆ ತುಂಬಿ'],
     ['Open your link and press "Fill today". It takes 2 minutes. Do not wait for the end of the month.', 'अपना लिंक खोलें और "आज का भरें" दबाएँ। सिर्फ़ 2 मिनट लगते हैं। महीने के आख़िर तक न रुकें।', 'तुमची लिंक उघडा आणि "आजचे भरा" दाबा. फक्त 2 मिनिटे लागतात. महिना संपण्याची वाट पाहू नका.', 'ನಿಮ್ಮ ಲಿಂಕ್ ತೆರೆದು "ಇಂದಿನದು ತುಂಬಿ" ಒತ್ತಿ. 2 ನಿಮಿಷ ಸಾಕು. ತಿಂಗಳ ಕೊನೆಯವರೆಗೆ ಕಾಯಬೇಡಿ.']],
   ['👆', ['Choose your day', 'अपना दिन चुनें', 'तुमचा दिवस निवडा', 'ನಿಮ್ಮ ದಿನ ಆರಿಸಿ'],
@@ -670,6 +696,7 @@ var GUIDE = [
     ['Every entry is saved with its date and time. The office compares km, leave and visits. Wrong claims are returned.', 'हर जानकारी तारीख़ और समय के साथ सेव होती है। ऑफ़िस किमी, छुट्टी और विज़िट मिलाता है। ग़लत क्लेम लौटा दिए जाते हैं।', 'प्रत्येक नोंद तारीख-वेळेसह सेव्ह होते. ऑफिस किमी, रजा आणि भेटी पडताळते. चुकीचे क्लेम परत केले जातात.', 'ಪ್ರತಿ ನಮೂದು ದಿನಾಂಕ ಮತ್ತು ಸಮಯದೊಂದಿಗೆ ಉಳಿಯುತ್ತದೆ. ಕಚೇರಿ ಕಿಮೀ, ರಜೆ, ಭೇಟಿ ಹೋಲಿಸುತ್ತದೆ. ತಪ್ಪು ಕ್ಲೇಮ್ ವಾಪಸ್ ಬರುತ್ತದೆ.']]
 ];
 
+var WORK_ICONS = { field: '🩺', admin: '🗂️', meeting: '👥', other: '✏️' };
 var TYPE_ICONS = { work: '🏙️', ex: '🔁', out: '🏨', meet: '👥', half: '🌗', leave: '🏠', hol: '🎉', off: '💤', sun: '☀️' };
 var ICON = (function () {
   var p = {
@@ -749,7 +776,7 @@ function send(name, args, done, failed) {
   busy = true; error = ''; render();
   call(name, args).then(function (res) {
     busy = false;
-    if (res.ok) { data = known(res.state); done(); } else if (PIN_GATES.indexOf(res.errors[0]) >= 0) {
+    if (res.ok) { if (res.state) data = known(res.state); else if (res.attendance) data.attendance = res.attendance; done(); } else if (PIN_GATES.indexOf(res.errors[0]) >= 0) {
       pinGate(res.errors[0], data && data.me.name); return;
     } else {
       error = res.errors.map(function (e) { var p = String(e).split(':'), k = 'e_' + p[0]; return S[k] ? t(k).replace('{km}', p[1] || '') : e; }).join(' ');
@@ -760,8 +787,11 @@ function send(name, args, done, failed) {
 }
 
 /** While the Google script is still the older one, there is no leave yet: the expense form works on. */
+var dataAt = 0; // when the server last answered, by the phone's clock
 function known(state) {
   if (!state.leave) state.leave = { from: '9999-12-31', year: '', rules: {}, balance: { casual: {} }, holidays: [], list: [], off: true };
+  if (!state.attendance) state.attendance = { from: '9999-12-31', list: [] };
+  dataAt = Date.now();
   return state;
 }
 function login(newCode) {
@@ -877,6 +907,12 @@ function money(d) {
 function dayProblem(step, d) {
   var blank = function (v) { return String(v == null ? '' : v).trim() === ''; };
   if (step === 'type' && !d.type) return 'need_type';
+  if (step === 'awork' && !d.work) return 'need_work';
+  if (step === 'asum' && blank(d.summary)) return 'need_summary';
+  if (step === 'aout') {
+    if (!d.outAt) return 'need_out_time';
+    if (d.outAt <= attOf(wiz.date)['in']) return 'out_before_in';
+  }
   if (step === 'trip') {
     var stops = stopsOf(d);
     if ((d.type === 'ex' || d.type === 'out') && !stops.length) return 'need_to';
@@ -933,13 +969,94 @@ function fmtShort(d) { return utc(d).toLocaleDateString(locale(), { weekday: 'sh
 function fmtSpan(l) { return l.from === l.to ? fmtShort(l.from) + (l.half ? ' · ' + t('leaveHalf') : '') : fmtShort(l.from) + ' – ' + fmtShort(l.to); }
 function switchHtml(on) {
   if (data.leave.off) return '';
-  return '<div class="switch">' + [['home', '🧾 ' + t('swExpense')], ['leave', '🌴 ' + t('swLeave')]].map(function (x) {
+  return '<div class="switch' + (attOn() ? ' three' : '') + '">' + (attOn() ? [['att', '🕘 ' + t('swAtt')]] : []).concat([['home', '🧾 ' + t('swExpense')], ['leave', '🌴 ' + t('swLeave')]]).map(function (x) {
     return '<button type="button" data-act="' + x[0] + '" class="' + (on === x[0] ? 'on' : '') + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+}
+/* ── attendance ────────────────────────────────────────────────────────────────────────────────────── */
+function attOn() { return data.today >= data.attendance.from; }
+function attOf(date) { return data.attendance.list.filter(function (a) { return a.date === date; })[0]; }
+/** The time now by the server's clock (HH:MM): its last answer plus the time since. */
+function nowTime() {
+  var p = data.now.slice(11).split(':'), n = Math.min(1439, +p[0] * 60 + +p[1] + Math.floor((Date.now() - dataAt) / 60000));
+  return (n < 600 ? '0' : '') + Math.floor(n / 60) + ':' + (n % 60 < 10 ? '0' : '') + n % 60;
+}
+function hoursOf(a, b) {
+  var mins = function (v) { return +v.slice(0, 2) * 60 + +v.slice(3, 5); }, n = Math.max(0, mins(b) - mins(a));
+  return t('hoursN').replace('{h}', Math.floor(n / 60)).replace('{m}', n % 60);
+}
+/** Days before today without a punch out, newest first. */
+function forgotten() { return data.attendance.list.filter(function (a) { return !a.out && a.date < data.today; }); }
+function punchHtml() {
+  var a = attOf(data.today), lv = leaveOn(data.today), h = '';
+  var off = busy ? ' disabled' : '', label = function (k) { return esc(busy ? (locating ? t('finding') : t('saving')) : t(k)); };
+  if (!a && lv && lv.status === 'Approved' && !lv.half) h = '<div class="punch"><b class="t">🌴 ' + esc(t('attLeave')) + '</b><small>' + esc(lv.name) + '</small></div>';
+  else if (!a) h = '<div class="punch"><small>' + esc(fmtDate(data.today)) + '</small><small data-say>' + esc(t('punchInSub')) + '</small><button type="button" data-act="punchin"' + off + '>' + label('punchIn') + '</button></div>';
+  else if (!a.out) h = '<div class="punch in"><small>' + esc(fmtDate(data.today)) + '</small><b class="t">' + esc(t('inAt').replace('{t}', a['in'])) + '</b>' + (a.inPlace ? '<small>📍 ' + esc(a.inPlace) + '</small>' : '') +
+    '<button type="button" data-act="punchout" data-v="' + a.date + '"' + off + '>' + esc(t('punchOut')) + '</button></div>';
+  else h = '<div class="punch"><small>✅ ' + esc(t('attDone')) + '</small><b class="t">' + esc(a['in'] + ' – ' + a.out) + '</b><small>' + esc(hoursOf(a['in'], a.out) + ' · ' + a.workName) + '</small></div>';
+  if (a && !a.inPlace && !a.out) h += '<p class="notice">' + esc(t('noSpot')) + '</p>';
+  return h + forgotten().slice(0, 3).map(function (x) {
+    return '<div class="banner"><b>🕘 ' + esc(t('forgotTitle').replace('{d}', fmtShort(x.date))) + '</b><small>' + esc(t('attForgotHow')) + '</small><small><button type="button" class="link" data-act="punchout" data-v="' + x.date + '">' + esc(t('finishDay')) + ' ›</button></small></div>';
+  }).join('');
+}
+function attHtml() {
+  return switchHtml('att') + punchHtml() + '<div class="card"><div class="card-title">' + esc(t('attList')) + '</div>' + (data.attendance.list.slice(0, 31).map(function (a) {
+    return '<div class="req"><div class="top"><span>' + (a.out ? WORK_ICONS[a.work] || '🕘' : '🕘') + ' ' + esc(fmtShort(a.date)) + '<small>' + esc(a['in'] + ' – ' + (a.out || '…') + (a.out ? ' · ' + hoursOf(a['in'], a.out) : '') + (a.late ? ' · ' + t('attTyped') : '')) + '</small></span><span class="pill ' + (a.out ? 'ok' : 'wait') + '">' + esc(a.out ? a.workName : t('attOpen')) + '</span></div>' +
+      (a.summary ? '<small>' + esc(a.summary) + '</small>' : '') + '</div>';
+  }).join('') || '<p class="note" style="margin:0">' + esc(t('attNone')) + '</p>') + '</div>';
+}
+/** Asks the phone for its place once. Without a place (not allowed, no signal) the punch still works; the office sees it. */
+var locating = false;
+function withSpot(then) {
+  if (busy) return;
+  busy = true; locating = true; error = ''; render();
+  var over = false, done = function (spot) { if (over) return; over = true; clearTimeout(timer); busy = false; locating = false; then(spot); };
+  var timer = setTimeout(function () { done(null); }, 30000); // a question about location nobody answers
+  if (!navigator.geolocation) { done(null); return; }
+  navigator.geolocation.getCurrentPosition(function (p) { done({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }); }, function () { done(null); },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+}
+/** Why only the attendance of this day can be saved: its expense month is sent or locked, or leave was asked for. */
+function dayBlocked(date) {
+  var m = monthData(date.slice(0, 7)), lv = leaveOn(date);
+  return !m || !!m.sent || !!(lv && (lv.status === 'Waiting' || !lv.half));
+}
+/** The questions of punching out. Field work asks the same as the expense day, with the summary as the note. */
+function punchSteps(d) {
+  var steps = ['awork'];
+  if (wiz.late) steps.push('aout');
+  if (d.work === 'field' && !wiz.blocked) steps = steps.concat(daySteps(d).filter(function (x) { return x !== 'remarks' && x !== 'check'; }));
+  return steps.concat(['asum', 'acheck']);
+}
+function wizSteps() { return wiz.kind !== 'day' ? billSteps(wiz.d) : wiz.punch ? punchSteps(wiz.d) : daySteps(wiz.d); }
+function openPunchOut(date) {
+  var a = attOf(date);
+  if (!a || a.out) return;
+  var d = dayDraft(date);
+  if (!d.left) d.left = a['in'];
+  if (!d.back && date === data.today) d.back = nowTime();
+  if (!d.summary) d.summary = d.remarks || '';
+  wiz = { kind: 'day', punch: true, date: date, d: d, i: 0, late: date < data.today, blocked: dayBlocked(date) };
+  go('wizard');
+}
+function punchOut() {
+  var d = wiz.d, date = wiz.date;
+  var post = function (spot) {
+    send('api_punchOut', [code, { date: date, work: d.work, summary: d.summary, outAt: wiz.late ? d.outAt : '', day: d.work === 'field' && !wiz.blocked ? d : null }, spot], function () {
+      store('draft.' + code + '.' + date, null);
+      if (monthData(date.slice(0, 7))) month = date.slice(0, 7);
+      wiz = { date: date, filled: d.work !== 'other' && !wiz.blocked };
+      view = 'punched';
+    }, function (errors) {
+      if (errors[0] === 'need_out_time' && !wiz.late) { wiz.late = true; wiz.i = 1; } // the page was open since yesterday
+    });
+  };
+  if (wiz.late) post(null); else withSpot(post);
 }
 function startHtml() {
   var b = data.leave.balance, waiting = data.leave.list.filter(function (l) { return l.status === 'Waiting'; }).length;
   return '<div class="hi"><span class="av" aria-hidden="true">' + esc(initials(data.me.name)) + '</span><span><small>' + esc(t('welcome')) + '</small><b>' + esc(data.me.name) + '</b></span></div>' +
-    question('chooseTitle', '') + big('leave', '🌴', t('goLeave'), waiting ? waiting + ' · ' + t('st_Waiting') : t('lv_casual') + ': ' + t('leftOf').replace('{n}', b.casual.left), '') +
+    (attOn() ? punchHtml() : '') + question('chooseTitle', '') + (attOn() ? big('att', '🕘', t('swAtt'), t('attList'), '') : '') + big('leave', '🌴', t('goLeave'), waiting ? waiting + ' · ' + t('st_Waiting') : t('lv_casual') + ': ' + t('leftOf').replace('{n}', b.casual.left), '') +
     big('home', '🧾', t('goExpense'), t('goExpenseSub'), '') + '<p class="center"><button type="button" class="link" data-act="logout">' + esc(t('notYou')) + '</button></p>';
 }
 /** One month of days. cell(date) gives {cls, icon, off, act}. */
@@ -978,6 +1095,8 @@ function leaveHtml() {
     return '<div class="req"><div class="top"><span>' + LEAVE_ICONS[l.type] + ' ' + esc(l.name) + '<small>' + esc(fmtSpan(l) + ' · ' + t('leaveDaysN').replace('{n}', l.days)) + '</small></span><span class="pill ' + cls + '">' + esc(t('st_' + l.status)) + '</span></div>' +
       '<small>' + esc(l.reason) + '</small>' + (l.special ? '<small>⚠️ ' + esc(t('specialMark') + ': ' + l.special) + '</small>' : '') + (l.check ? '<small>📄 ' + esc(l.check) + '</small>' : '') +
       (l.by && l.status !== 'Waiting' ? '<small>' + esc(t('st_' + l.status) + ' · ' + l.by + (l.note ? ': “' + l.note + '”' : '')) + '</small>' : '') +
+      (l.status === 'Waiting' ? '<small>⏳ ' + esc(!l.stage ? t('stageNew') : l.stage === 'review' ? t('stageReview') : t('stageOk').replace('{n}', l.stage)) + '</small>' : '') +
+      (l.status === 'Approved' && l.to >= data.today ? '<small>' + esc(t('onlyMdCancels')) + '</small>' : '') +
       (l.canCancel ? '<button type="button" class="link bad" data-act="lcancel" data-v="' + esc(l.id) + '">' + esc(armed === l.id ? t('cancelSure') : t('cancelLeave')) + '</button>' : '') + '</div>';
   }).join('') || '<p class="note" style="margin:0">' + esc(t('noRequests')) + '</p>') + '</div>';
   var hols = v.holidays.filter(function (x) { return x.date >= data.today; }).slice(0, 12);
@@ -997,6 +1116,8 @@ function leaveCount() {
   if (wiz.from) for (var d = wiz.from; d <= wiz.to; d = plusDays(d, 1)) if (wiz.type === 'earned' || (!isSunday(d) && !holidayOn(d))) n++;
   return wiz.half && n ? 0.5 : n;
 }
+/** More than 4 casual or emergency days in a row can never be sent. The server also counts leave next to these days. */
+function tooLong() { return (wiz.type === 'casual' || wiz.type === 'emergency') && leaveCount() > 4; }
 function leaveDatesHtml() {
   var w = leaveWindow(wiz.type), top = w.max.slice(0, 7), low = w.min.slice(0, 7);
   var h = question('q_leaveDates', 'h_leaveDates') + '<p class="trip-line">' + LEAVE_ICONS[wiz.type] + ' ' + esc(t('lv_' + wiz.type)) + '<small style="display:block;font-weight:450;color:var(--muted)">' + esc(t('lh_' + wiz.type)) + '</small></p>';
@@ -1012,6 +1133,7 @@ function leaveDatesHtml() {
     return '<button type="button" data-act="lhalf" data-v="' + (x[0] ? 1 : 0) + '" class="' + (wiz.half === x[0] ? 'on' : '') + '" aria-pressed="' + (wiz.half === x[0]) + '">' + esc(t(x[1])) + '</button>'; }).join('') + '</div>';
   h += '<div class="card"><b>' + esc(wiz.from ? fmtSpan(wiz) + ' · ' + t('leaveDaysN').replace('{n}', leaveCount()) : t('leaveNone')) + '</b>' + (wiz.type === 'earned' ? '' : '<p class="note" style="margin:4px 0 0">' + esc(t('leaveNoCount')) + '</p>') + '</div>' +
     '<label for="f_reason">' + esc(t('leaveReason')) + '</label><textarea id="f_reason" data-f="reason" rows="3" maxlength="300">' + esc(wiz.d.reason) + '</textarea>';
+  if (tooLong() && !error) h += '<div class="error"><span>⚠️</span><span>' + esc(t('e_casual_row')) + '</span></div>';
   if (wiz.special) h += '<div class="banner" id="special" data-say><b>⚠️ ' + esc(t('specialTitle')) + '</b>' + wiz.special.map(function (k) { return '<small>• ' + esc(S['sp_' + k] ? t('sp_' + k) : k) + '</small>'; }).join('') + '<small style="margin-top:6px">' + esc(t('specialHow')) + '</small></div>';
   return h;
 }
@@ -1030,7 +1152,12 @@ function openDay(date) {
   if (!m || m.sent) return;
   var lv = leaveOn(date);
   if (lv && (lv.status === 'Waiting' || !lv.half)) { go('home'); error = t(lv.status === 'Waiting' ? 'e_leave_waiting' : 'e_on_leave'); render(); return; }
-  var saved = m.days[date], d = {};
+  wiz = { kind: 'day', date: date, d: dayDraft(date), i: 0 };
+  view = 'wizard'; error = ''; render();
+}
+/** What is known of a day: as saved, or half filled on this phone. */
+function dayDraft(date) {
+  var m = monthData(date.slice(0, 7)), saved = m && m.days[date], d = {};
   if (saved) {
     Object.keys(saved).forEach(function (k) { d[k] = saved[k]; });
     if (!saved.totalKm) d.totalKm = '';
@@ -1039,8 +1166,7 @@ function openDay(date) {
   }
   if (!d.from) d.from = data.me.hq || '';
   if (!d.stops) d.stops = d.to ? [d.to] : [];
-  wiz = { kind: 'day', date: date, d: d, i: 0 };
-  view = 'wizard'; error = ''; render();
+  return d;
 }
 
 function keepDraft() {
@@ -1220,8 +1346,19 @@ function stepHtml(step) {
     else if (wiz.date >= data.leave.from) kinds = kinds.filter(function (k) { return k !== 'leave' && k !== 'half'; });
     if (hol) kinds = ['hol'].concat(kinds.filter(function (k) { return k !== 'hol'; }));
     if (isSunday(wiz.date)) kinds.unshift('sun');
+    if (wiz.punch) kinds = kinds.filter(function (k) { return ['work', 'ex', 'out', lv ? 'half' : ''].indexOf(k) >= 0; });
     return question('q_type', 'h_type') + (hol ? '<p class="notice">🎉 ' + esc(hol) + '</p>' : '') + (lv ? '<p class="notice">' + esc(t('e_half_leave')) + '</p>' : '') + kinds.map(function (k) { return big('type', TYPE_ICONS[k], t('t_' + k), t('d_' + k), d.type === k ? 'on' : '', k); }).join('') +
-      (!lv && wiz.date >= data.leave.from ? big('leave', '🌴', t('goLeave'), '', '') : '');
+      (!lv && !wiz.punch && wiz.date >= data.leave.from ? big('leave', '🌴', t('goLeave'), '', '') : '');
+  }
+  if (step === 'awork') return question(wiz.late ? 'q_workThen' : 'q_work', wiz.blocked ? 'h_workBlocked' : 'h_work') + ['field', 'admin', 'meeting', 'other'].map(function (k) { return big('awork', WORK_ICONS[k], t('w_' + k), t('wd_' + k), d.work === k ? 'on' : '', k); }).join('');
+  if (step === 'aout') return question('q_outAt', 'h_outAt') + '<p class="trip-line">' + esc(t('inAt').replace('{t}', attOf(wiz.date)['in'])) + '</p>' + field('outAt', t('outAt'), 'time', d.outAt);
+  if (step === 'asum') return question('q_summary', 'h_summary') + '<label for="f_summary">' + esc(t('summary')) + '</label><textarea id="f_summary" data-f="summary" rows="4" maxlength="600" placeholder="' + esc(t('eg_summary')) + '">' + esc(d.summary) + '</textarea>';
+  if (step === 'acheck') {
+    var pa = attOf(wiz.date), real = d.work === 'field' && !wiz.blocked, half = leaveOn(wiz.date);
+    var pm = wiz.blocked || d.work === 'other' ? null : money(real ? d : { type: half ? 'half' : d.work === 'meeting' ? 'meet' : 'work' });
+    return question('q_punchCheck') + '<div class="card">' + row(t('inTime'), pa['in']) + row(t('outTime'), wiz.late ? d.outAt : t('now')) + row(t('workDone'), t('w_' + d.work)) +
+      (real ? row(t('dayKind'), t('t_' + d.type)) + (stopsOf(d).length && d.type !== 'work' ? row(t('trip'), tripLine(d)) : '') + (travels(d) ? row(t('km'), totalKm(d)) + row(t('left'), d.left) + row(t('backAt'), d.back) : '') + row(t('doctors'), d.dr || 0) + row(t('chemists'), d.ch || 0) + (d.type === 'out' ? row(t('stay'), d.stay) : '') : '') +
+      row(t('summary'), d.summary) + '</div>' + (pm ? '<div class="card"><div class="center">' + esc(t('dayMoney')) + '<div class="money">' + rs(pm.total) + '</div></div></div>' + notice() : '<p class="notice">' + esc(t('expenseNot')) + '</p>');
   }
   if (step === 'trip') return tripHtml(d);
   if (step === 'km') return question('q_km', d.type === 'ex' ? 'h_km' : 'h_kmMaybe') + '<p class="trip-line">' + esc(tripLine(d)) + '</p>' +
@@ -1371,6 +1508,14 @@ function render() {
     h = homeHtml();
   } else if (view === 'start') {
     h = data.leave.off ? homeHtml() : startHtml();
+  } else if (view === 'att') {
+    h = attHtml();
+  } else if (view === 'punched') {
+    var pd = attOf(wiz.date), dm = monthData(wiz.date.slice(0, 7)), dd = wiz.filled && dm && dm.days[wiz.date];
+    h = '<div class="receipt"><div class="badge">' + ICON.check + '</div><h1>' + esc(t('punchedOk')) + '</h1><p>' + esc(fmtDate(wiz.date)) + '</p>' +
+      '<div class="rc-amt"><small>' + esc(pd['in'] + ' – ' + pd.out) + '</small>' + esc(hoursOf(pd['in'], pd.out)) + '</div>' +
+      row(t('workDone'), pd.workName) + (dd ? row(t('dayKind'), t('t_' + dd.type)) + row(t('dayMoney'), rs(dd.fare + dd.allowance)) : '') + '</div><p class="notice">' + esc(t(dd ? 'expenseToo' : 'expenseNot')) + '</p>';
+    buttons = btn('att', t('swAtt'), 'go');
   } else if (view === 'leave') {
     h = leaveHtml();
   } else if (view === 'leavetype') {
@@ -1381,17 +1526,17 @@ function render() {
     buttons = btn('leave', '‹ ' + t('back'));
   } else if (view === 'leavedates') {
     h = leaveDatesHtml();
-    buttons = btn('lnew', '‹ ' + t('back')) + btn('lsend', busy ? t('saving') : wiz.special ? '⚠️ ' + t('sendSpecial') : '📨 ' + t('sendRequest'), 'go');
+    buttons = btn('lnew', '‹ ' + t('back')) + (tooLong() ? '' : btn('lsend', busy ? t('saving') : wiz.special ? '⚠️ ' + t('sendSpecial') : '📨 ' + t('sendRequest'), 'go'));
   } else if (view === 'leavesent') {
     h = '<div class="receipt"><div class="badge">' + ICON.check + '</div><h1>' + esc(t('leaveSent')) + '</h1><p>' + esc(t('leaveSentHow')) + '</p>' +
       row(t('lv_' + wiz.type), fmtSpan(wiz)) + '</div>';
     buttons = btn('leave', t('swLeave'), 'go');
   } else if (view === 'wizard') {
-    var isDay = wiz.kind === 'day', steps = isDay ? daySteps(wiz.d) : billSteps(wiz.d), step = steps[wiz.i];
+    var isDay = wiz.kind === 'day', steps = wizSteps(), step = steps[wiz.i];
     h = '<div class="steps"><span>' + (isDay ? '📅 <b>' + esc(fmtDate(wiz.date)) + '</b>' : '🧾 <b>' + esc(t('addBill')) + '</b> · ' + esc(fmtMonth(month))) + '</span><span>' + (wiz.i > 0 ? (wiz.i + 1) + ' / ' + steps.length : '') + '</span></div>' +
       '<div class="progress"><i style="width:' + Math.round(((wiz.i + 1) / steps.length) * 100) + '%"></i></div>' + stepHtml(step);
-    var final = step === 'check' || step === 'billcheck';
-    buttons = btn('back', '‹ ' + t('back')) + btn(final ? 'save' : 'next', busy ? t('saving') : final ? '✓ ' + t('save') : t('next') + ' ›', 'go');
+    var final = step === 'check' || step === 'billcheck' || step === 'acheck';
+    buttons = btn('back', '‹ ' + t('back')) + btn(final ? 'save' : 'next', busy ? t(locating ? 'finding' : 'saving') : step === 'acheck' ? '✓ ' + t('punchOut') : final ? '✓ ' + t('save') : t('next') + ' ›', 'go');
   } else if (view === 'saved') {
     var saved = monthData(wiz.date.slice(0, 7)).days[wiz.date];
     h = '<div class="receipt"><div class="badge">' + ICON.check + '</div><h1>' + esc(t('savedOk')) + '</h1><p>' + esc(fmtDate(wiz.date)) + '</p>' +
@@ -1414,7 +1559,7 @@ function render() {
       row(t('reference'), s.reference) + row(t('daysWorked'), st.worked) + row(t('km'), st.km) + row(t('fare'), rs(st.fare)) + row(t('allowance'), rs(st.allowance)) + row(t('bills'), rs(st.other)) + '</div>' + notice();
     buttons = btn('home', t('home'), 'go');
   } else if (view === 'guide') {
-    h = '<h1>' + esc(t('howTo')) + '</h1>' + sayButton() + GUIDE.map(function (g, i) {
+    h = '<h1>' + esc(t('howTo')) + '</h1>' + sayButton() + GUIDE.filter(function (_g, i) { return i || (data && attOn()); }).map(function (g, i) {
       return '<div class="big" style="align-items:flex-start;cursor:default" data-say><span class="ic" aria-hidden="true">' + g[0] + '</span><span class="txt">' + (i + 1) + '. ' + esc(L(g[1])) + '<small>' + esc(L(g[2])) + '</small></span></div>';
     }).join('');
     buttons = btn('closeguide', '‹ ' + t('back'), 'go');
@@ -1431,13 +1576,14 @@ function render() {
 function go(next) { view = next; error = ''; armed = ''; if (synth) synth.cancel(); render(); window.scrollTo(0, 0); }
 
 function move(by) {
-  var isDay = wiz.kind === 'day', steps = isDay ? daySteps(wiz.d) : billSteps(wiz.d);
+  var isDay = wiz.kind === 'day', steps = wizSteps();
   if (by > 0) {
     var problem = isDay ? dayProblem(steps[wiz.i], wiz.d) : billProblem(steps[wiz.i], wiz.d);
     if (problem) { error = t('e_' + problem); render(); return; }
+    if (steps[wiz.i] === 'aout' && !wiz.d.back) wiz.d.back = wiz.d.outAt;
     keepDraft();
   }
-  if (wiz.i + by < 0) { go('home'); return; }
+  if (wiz.i + by < 0) { go(wiz.punch ? 'att' : 'home'); return; }
   wiz.i += by;
   go('wizard');
 }
@@ -1454,6 +1600,14 @@ var actions = {
   day: function (v) { openDay(v); window.scrollTo(0, 0); },
   home: function () { go('home'); },
   leave: function () { go('leave'); },
+  att: function () { go('att'); },
+  punchin: function () { withSpot(function (spot) { send('api_punchIn', [code, spot], function () { view = 'att'; }); }); },
+  punchout: function (v) { openPunchOut(v); },
+  awork: function (v) {
+    wiz.d.work = v;
+    if (v === 'field' && (leaveOn(wiz.date) ? ['half'] : ['work', 'ex', 'out']).indexOf(wiz.d.type) < 0) wiz.d.type = '';
+    move(1);
+  },
   lnew: function () { go('leavetype'); },
   ltype: function (v) { var w = leaveWindow(v); wiz = { kind: 'leave', type: v, from: '', to: '', half: false, d: { reason: '' }, special: null, cal: (w.min > data.today ? w.min : data.today).slice(0, 7) }; go('leavedates'); },
   lmonth: function (v) { if (view === 'leavedates') wiz.cal = shiftMonth(wiz.cal, +v); else leaveMonth = shiftMonth(leaveMonth, +v); render(); },
@@ -1466,6 +1620,7 @@ var actions = {
   lday: function () {},
   lsend: function () {
     if (!wiz.from) { error = t('e_need_leave_dates'); render(); return; }
+    if (tooLong()) { error = t('e_casual_row'); render(); return; }
     if (!String(wiz.d.reason || '').trim()) { error = t('e_need_leave_reason'); render(); return; }
     sendLeave();
   },
@@ -1500,7 +1655,8 @@ var actions = {
   delstop: function (v) { wiz.d.stops.splice(Number(v), 1); render(); },
   cameback: function () { wiz.d.returned = !cameBack(wiz.d); render(); },
   save: function () {
-    if (wiz.kind === 'day') saveDay();
+    if (wiz.punch) punchOut();
+    else if (wiz.kind === 'day') saveDay();
     else send('api_addBill', [code, wiz.d], function () { view = 'home'; });
   },
   bill: function () { openBill(); window.scrollTo(0, 0); },
@@ -1547,6 +1703,18 @@ document.getElementById('langbtn').addEventListener('click', function () {
   if (pinState) { before = 'code'; go('lang'); return; } // back through login, which asks for the PIN again
   // a question half answered is kept: choosing a language returns to the same screen
   before = view; go('lang');
+});
+
+// a page left open since yesterday (or for long) gets fresh data when the phone comes back to it
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden || !data || busy || pinState || ['start', 'att', 'home', 'leave'].indexOf(view) < 0 || Date.now() - dataAt < 600000) return;
+  var was = code;
+  call('api_login', [code]).then(function (res) {
+    if (!res.ok || busy || code !== was || ['start', 'att', 'home', 'leave'].indexOf(view) < 0) return;
+    data = known(res.state);
+    if (!monthData(month)) month = data.today.slice(0, 7);
+    render();
+  }, function () {});
 });
 
 if (code) login(code);
