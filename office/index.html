@@ -54,6 +54,7 @@
 
   /* sign in */
   .login { max-width:420px; margin:9vh auto; padding:0 0 26px; overflow:hidden; }
+  .otp #f_otp { border:1.5px solid var(--line-2); border-radius:14px; padding:12px; background:var(--card); color:var(--ink); font-family:inherit; font-size:26px; font-weight:700; letter-spacing:.28em; text-align:center; width:100%; } .otp #f_otp::placeholder { font-size:14px; color:var(--line-2); } .otp form .btn { width:100%; } .otpmore { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; } .otp .linkbtn:disabled { opacity:.55; cursor:default; }
   .login > * { margin-left:28px; margin-right:28px; }
   .login::before { content:''; display:block; height:120px; margin-bottom:22px; background:var(--wave) right -140px top -180px / 420px no-repeat, linear-gradient(135deg,var(--brand),var(--brand-2) 58%,var(--brand-3)); }
   .login h2 { font-family:var(--head); font-size:26px; font-weight:800; margin:2px 28px 6px; letter-spacing:-.025em; }
@@ -468,6 +469,8 @@ var STATUS = { 'Filling': ['Still filling · not sent', 'sheet'], '': ['New', 'n
 var ERRORS = {
   pdf_failed: 'The PDF summary of {n} could not be made. Ask the sheet owner to choose Expense Form > Make the PDF summary again.',
   bad_code: 'This office code is not known or is switched off. Ask the sheet owner for your review desk link.',
+  code_6: 'Type the 6 numbers from the email.',
+  code_old: 'This code does not work any more. Press "Send a new code".',
   not_found: 'This claim is no longer in the Sent list (it may have been reopened for the employee). Go back to the list.',
   no_grade: 'The grade of this employee is not in the Rates tab. Fix it in the sheet first.',
   approved: 'This claim is already approved, so it cannot be changed here.',
@@ -512,11 +515,80 @@ function fmtDate(d) { var x = new Date(d + 'T00:00:00Z'); return isNaN(x) ? d : 
 function fmtMonth(m) { return MONTHS[Number(m.slice(5, 7)) - 1] + ' ' + m.slice(0, 4); }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
+/** This device's key for the desk: given for the right email code, good for some days, sent with every request. */
+function deskKey(v) { return store('office.key.' + code, v) || ''; }
+
+// ── the code by email ─────────────────────────────────────────────────────────────────────────────────────
+var gate = null; // the code screen: {to, problem, until (when another code can be sent), sending, error, note}
+/** The server does not know this device (any more). What was open stays in memory, so nothing typed is lost. */
+function askCode() {
+  if (gate) return;
+  busy = false; opening = null; message = null; turn++;
+  gate = { to: '', problem: '', until: 0, sending: true, error: '', note: '' };
+  closePanels(); render(); sendCode(false);
+}
+function closePanels() { leaveOf = null; routeOf = null; ['leavepop', 'route'].forEach(function (id) { var x = document.getElementById(id); x.hidden = true; x.textContent = ''; }); document.body.classList.remove('panel-open'); }
+function sendCode(again) {
+  var g = gate;
+  g.sending = true; g.error = ''; g.note = ''; render();
+  call('office_sendCode', [code, again]).then(function (res) {
+    if (gate !== g) return;
+    g.sending = false;
+    if (!res.ok) { if (res.errors[0] === 'bad_code') { signOut(); message = { bad: true, text: ERRORS.bad_code }; } else g.error = ERRORS.server; render(); return; }
+    g.to = res.to; g.problem = res.problem; g.until = Date.now() + res.wait * 1000;
+    if (again && res.sent) g.note = 'A new code is on its way. Only the newest one works.';
+    render(); var f = document.getElementById('f_otp'); if (f) f.focus();
+  }).catch(function () { if (gate !== g) return; g.sending = false; g.error = ERRORS.network; render(); });
+}
+function checkCode() {
+  var g = gate, f = document.getElementById('f_otp'), typed = f ? f.value.replace(/\s/g, '') : '';
+  if (!g || busy) return;
+  if (typed.length !== 6) { g.error = ERRORS.code_6; render(); return; }
+  busy = true; g.error = ''; g.note = ''; render();
+  var args = [code, typed];
+  call('office_checkCode', args, ridOf('office_checkCode', args)).then(function (res) {
+    busy = false; lastTry = null;
+    if (gate !== g) return;
+    if (!res.ok) {
+      var e = String(res.errors[0]).split(':');
+      if (e[0] === 'bad_code') { signOut(); message = { bad: true, text: ERRORS.bad_code }; render(); return; }
+      g.error = e[0] === 'code_wrong' ? 'That is not the right code. ' + (e[1] === '1' ? '1 try' : e[1] + ' tries') + ' left.' : ERRORS[e[0]] || ERRORS.server;
+      render(); f = document.getElementById('f_otp'); if (f) { f.value = ''; f.focus(); }
+      return;
+    }
+    gate = null; deskKey(res.key); store('office.code', code);
+    var claimOpen = !!claim; // the key ran out in the middle of a claim: it is still here, with everything typed
+    takeDesk(res); firstView();
+    message = claimOpen ? { text: 'You are signed in again. What you typed is still here: press the button once more.' } : null;
+    render();
+  }).catch(function () { busy = false; if (gate !== g) return; g.error = ERRORS.network; render(); });
+}
+function gateHtml() {
+  var g = gate, wait = Math.max(0, Math.ceil((g.until - Date.now()) / 1000));
+  var line = g.sending ? 'Sending a code to your email…' : g.problem === 'no_email' ? 'There is no email address for you yet. Ask the person who keeps the sheet to type it in the <b>Email</b> column of the Office tab. They can also give you a one-time code.'
+    : g.problem === 'too_many' ? 'Too many codes were sent today. Ask the person who keeps the sheet for a one-time code.'
+    : g.problem === 'wait' ? 'The last code does not work any more. In a moment you can ask for a new one below.'
+    : g.problem === 'mail_failed' ? 'The email could not be sent. Try again in a minute, or ask the person who keeps the sheet for a one-time code.'
+    : g.to ? 'We sent a 6-digit code to <b>' + esc(g.to) + '</b>. It works for 10 minutes. Not there? Look in Spam too.' : 'The code could not be sent.';
+  return '<div class="card login otp"><h2>Type your code</h2><p class="small" role="status">' + line + '</p>' + (g.error ? '<div class="error" role="alert">' + esc(g.error) + '</div>' : '') + (g.note ? '<div class="okmsg">' + esc(g.note) + '</div>' : '') +
+    '<form data-form="otp"><label for="f_otp">Code</label><input type="text" id="f_otp" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="● ● ● ● ● ●"' + (busy ? ' disabled' : '') + '>' +
+    '<p><button class="btn"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Checking…' : 'Open the desk') + '</button></p></form>' +
+    '<p class="small otpmore">' + (g.problem === 'no_email' || g.problem === 'too_many' ? '' : '<button class="linkbtn" data-act="otpagain"' + (g.sending || busy || wait ? ' disabled' : '') + '>Send a new code<span id="otpwait">' + (wait ? ' (in ' + wait + ' s)' : '') + '</span></button>') +
+    '<button class="linkbtn" data-act="logout"' + (busy ? ' disabled' : '') + '>Use another desk link</button></p>' +
+    '<p class="small">Never tell this code to anyone. This device is then remembered, so you type it only now and then.</p></div>';
+}
+setInterval(function () { // the seconds until another code can be sent
+  var w = document.getElementById('otpwait');
+  if (!gate || !w || gate.sending || busy) return;
+  var n = Math.max(0, Math.ceil((gate.until - Date.now()) / 1000));
+  w.textContent = n ? ' (in ' + n + ' s)' : ''; w.parentNode.disabled = !!n;
+}, 1000);
+
 /** Plain text, no cookies. Google now and then answers with its own page instead of ours: ask again, twice at most. */
 function call(name, args, rid, tries) {
   tries = tries || 0;
   var again = function () { return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return call(name, args, rid, tries + 1); }); };
-  return fetch(API, { method: 'POST', body: JSON.stringify({ fn: name, args: args, rid: rid || '' }), credentials: 'omit', redirect: 'follow' })
+  return fetch(API, { method: 'POST', body: JSON.stringify({ fn: name, args: args, rid: rid || '', auth: deskKey() }), credentials: 'omit', redirect: 'follow' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     .then(function (text) { return JSON.parse(text); })
     .catch(function (e) { if (tries >= 2 || navigator.onLine === false) throw e; return again(); });
@@ -536,6 +608,7 @@ function ask(name, args, done) {
     if (res && res.ok) done(res);
     else {
       var e = (res && res.errors && res.errors[0]) || 'server';
+      if (e === 'need_code') { askCode(); return; }
       if (e === 'bad_code') { store('office.code', null); code = ''; me = null; claim = null; }
       if (e === 'rules') { problems = {}; (res.problems || []).forEach(function (p) { (problems[p.id] = problems[p.id] || []).push(p.text); }); }
       message = { bad: true, text: ERRORS[e] || ERRORS.server };
@@ -562,7 +635,7 @@ function login(c) {
   if (code.length < 10) { message = { bad: true, text: 'Type the office code from your review desk link (12 letters and numbers).' }; render(); return; }
   var kept = null;
   try { kept = JSON.parse(sessionStorage.getItem('office.desk') || 'null'); } catch (e) { kept = null; }
-  if (kept && kept.code === code) { // the page was loaded again in the same tab: show what was there, then look for news
+  if (kept && kept.code === code && deskKey()) { // the page was loaded again in the same tab: show what was there, then look for news
     takeDesk(kept.res); firstView(); if (kept.filter) filter = kept.filter; render(); quietRefresh();
     if (kept.open && claims.some(function (c) { return c.reference === kept.open; })) openClaim(kept.open);
     return;
@@ -587,27 +660,27 @@ function keepDesk() {
 var fetching = false;
 /** Looks for news without stopping anybody: nothing is greyed out, and only what changed is drawn again. */
 function quietRefresh() {
-  if (fetching || !me) return;
+  if (fetching || !me || gate) return;
   fetching = true;
   var mine = turn, was = code;
   call('office_login', [code]).then(function (res) {
     fetching = false;
     if (was !== code || !me) return;
-    if (!res.ok) { if (res.errors[0] === 'bad_code') signOut(); return; }
+    if (!res.ok) { if (res.errors[0] === 'bad_code') signOut(); else if (res.errors[0] === 'need_code') askCode(); return; }
     if (mine !== turn || busy) { setTimeout(quietRefresh, 1500); return; } // something was opened or decided meanwhile: ask again, so nothing older is shown
     var same = JSON.stringify(res) === JSON.stringify(deskRes);
     takeDesk(res);
     if (!same && !claim) render(); else keepDesk();
   }, function () { fetching = false; });
 }
-function signOut() { store('office.code', null); code = ''; me = null; claims = []; leaves = []; filed = []; filedMonth = ''; attendance = null; unlocks = []; progress = []; idle = []; leaveOf = null; leaveNote = null; document.getElementById('leavepop').hidden = true; document.body.classList.remove('panel-open'); filter = { month: '', status: 'all', q: '', who: '', view: 'board' }; claim = null; opened = {}; message = null; render(); }
+function signOut() { deskKey(null); gate = null; store('office.code', null); code = ''; me = null; claims = []; leaves = []; filed = []; filedMonth = ''; attendance = null; unlocks = []; progress = []; idle = []; leaveOf = null; leaveNote = null; document.getElementById('leavepop').hidden = true; document.body.classList.remove('panel-open'); filter = { month: '', status: 'all', q: '', who: '', view: 'board' }; claim = null; opened = {}; message = null; render(); }
 
 /** Claims already opened, so going back to one shows it at once. Finishing is always checked by the server again. */
 var opened = {}, triedPdf = {};
 function openedKey(c) { return [c.reference, c.review, c.reviewedAt, c.total].join('|'); }
 /** In quiet moments: gets the next claims ready, and makes a PDF summary that is still missing. */
 function helpers() {
-  if (!me || isManager() || busy) return;
+  if (!me || gate || isManager() || busy) return;
   var next = claims.filter(function (c) { return isMD() ? c.review === 'Waiting for approval' : c.review !== 'Waiting for approval' && c.review !== 'Approved'; }).slice(0, 2).filter(function (c) { return !opened[openedKey(c)]; })[0];
   if (next && !claim) {
     var key = openedKey(next); opened[key] = { at: 0 };
@@ -1227,6 +1300,7 @@ function render() {
   paint(who, me ? '<span class="me"><span class="av" aria-hidden="true">' + esc(initials(me.name)) + '</span><span><b>' + esc(me.name) + '</b><small>' + (isMD() ? 'MD / director' : isManager() ? 'Reporting manager' : 'Accounts team') + '</small></span></span><button data-act="logout">Sign out</button>' : '');
   var msg = message ? '<div class="' + (message.bad ? 'error' : 'okmsg') + '">' + esc(message.text) + '</div>' : '';
   document.body.classList.toggle('loading', !!busy);
+  if (gate) { bar.hidden = true; who.textContent = ''; show(gateHtml(), 'otp'); return; }
   if (!me && busy && code) { bar.hidden = true; show(skeletonList(), 'wait'); return; }   // opening the desk from a link: no sign-in form flash
   if (me && !claim && busy && opening) { bar.hidden = true; show(skeletonClaim(opening), 'opening'); window.scrollTo(0, 0); return; }
   if (!me) {
@@ -1451,6 +1525,7 @@ document.addEventListener('click', function (ev) {
   else if (act === 'back') closeClaim();
   else if (act === 'refresh') refresh();
   else if (act === 'status') { filter.status = v; render(); }
+  else if (act === 'otpagain') sendCode(true);
   else if (act === 'logout') signOut();
   else if (act === 'print') {
     if (claim || isManager()) window.print();
@@ -1491,6 +1566,7 @@ document.addEventListener('change', function (ev) {
 });
 document.addEventListener('submit', function (ev) {
   if (ev.target.getAttribute('data-form') === 'login') { ev.preventDefault(); login(document.getElementById('f_code').value); }
+  if (ev.target.getAttribute('data-form') === 'otp') { ev.preventDefault(); checkCode(); }
 });
 
 // the link carries the code after # (never sent to a web server); it is kept on this computer and removed from the address bar
